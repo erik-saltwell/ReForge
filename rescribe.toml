@@ -1,0 +1,16 @@
+min_visibility = "internal"
+exclude = ["spikes/", "tests/", "evals/", "src/ReScribe.Eval/"]
+
+[llm]
+provider = "anthropic"
+model = "claude-haiku-5-5"
+concurrency = 6
+max_retries = 8
+
+[sections]
+summary = "required"
+param = "required"
+returns = "required"
+typeparam = "required"
+value = "optional"
+exception = "ignore"
