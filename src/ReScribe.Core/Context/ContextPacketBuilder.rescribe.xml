@@ -1,0 +1,60 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="cf719486d2094a63" name="T:ReScribe.Core.Context.ContextPacketOptions">
+      <signature>record ReScribe.Core.Context.ContextPacketOptions(int MaxDepth = 3, int SoftTokenTarget = 4000, int HardTokenCap = 6000)</signature>
+      <documentation>
+        <summary>
+        Immutable options that control the depth and token budget used when building a context packet. <see cref="Default"/> uses the defaults defined by <c>TokenBudgetEstimator</c>.
+        </summary>
+        <param name="MaxDepth"><para>Maximum depth of context to include in the packet.</para></param>
+        <param name="SoftTokenTarget"><para>Preferred token budget for the packet.</para></param>
+        <param name="HardTokenCap"><para>Upper token limit that the packet is not intended to exceed.</para></param>
+      </documentation>
+    </member>
+    <member id="07799ea6e12542e3" name="P:ReScribe.Core.Context.ContextPacketOptions.Default">
+      <signature>public static ReScribe.Core.Context.ContextPacketOptions ReScribe.Core.Context.ContextPacketOptions.Default { get; }</signature>
+      <documentation>
+        <summary>
+        Gets a shared instance of <see cref="ContextPacketOptions"/> constructed with the default maximum depth, soft token target, and hard token cap.
+        </summary>
+      </documentation>
+    </member>
+    <member id="d97373e19e0d41dc" name="T:ReScribe.Core.Context.ContextPacketBuilder">
+      <signature>class ReScribe.Core.Context.ContextPacketBuilder</signature>
+      <documentation>
+        <summary>
+        Builds a prompt-ready context packet for a target member by assembling its declaration, containing type header, referenced fields and properties, inherited contract, and bounded callee expansions. Callee expansion is limited by the token budget in the supplied options, and omitted callees are reported in the payload and dependency entries.
+        </summary>
+      </documentation>
+    </member>
+    <member id="5c063c932b9946fb" name="M:ReScribe.Core.Context.ContextPacketBuilder.Build(ReScribe.Core.Models.TargetMember,Microsoft.CodeAnalysis.SemanticModel,Microsoft.CodeAnalysis.Compilation,System.String,ReScribe.Core.Context.ContextPacketOptions,System.Threading.CancellationToken)">
+      <signature>public ReScribe.Core.Models.ContextPacket ReScribe.Core.Context.ContextPacketBuilder.Build(ReScribe.Core.Models.TargetMember target, Microsoft.CodeAnalysis.SemanticModel semanticModel, Microsoft.CodeAnalysis.Compilation compilation, string? expiredAffirmationReason = null, ReScribe.Core.Context.ContextPacketOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))</signature>
+      <documentation>
+        <summary>
+        Builds a <see cref="ContextPacket"/> for <paramref name="target"/> containing its declaration, containing-type context, inherited contract when applicable, and referenced callee dependencies, using <paramref name="semanticModel"/> and <paramref name="compilation"/> for symbol resolution. Throws <see cref="ArgumentNullException"/> if <paramref name="target"/>, <paramref name="semanticModel"/>, or <paramref name="compilation"/> is <see langword="null"/>.
+        </summary>
+        <param name="target">
+        The target member whose declaration, managed XML elements, and structural findings are included in the packet.
+        </param>
+        <param name="semanticModel">
+        The semantic model used to resolve symbols referenced by the target member and its callees.
+        </param>
+        <param name="compilation">
+        The compilation used to resolve inherited documentation and to supply per-compilation caches for callee expansion.
+        </param>
+        <param name="expiredAffirmationReason">
+        An optional reason appended as an expired affirmation hint when it is not empty or white space; it is trimmed before inclusion.
+        </param>
+        <param name="options">
+        The token budget and traversal limits applied to callee expansion, or <see langword="null"/> to use the default options.
+        </param>
+        <param name="cancellationToken">
+        A token that cancels callee traversal; cancellation is observed during expansion and throws <see cref="System.OperationCanceledException"/>.
+        </param>
+        <returns>
+        A <see cref="ContextPacket"/> containing the prompt payload, canonical target code and existing XML, sorted dependency entries, and whether callee expansion was truncated for the token budget.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

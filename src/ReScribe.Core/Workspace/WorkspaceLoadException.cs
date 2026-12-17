@@ -2,21 +2,10 @@ using ReScribe.Core.Models;
 
 namespace ReScribe.Core.Workspace;
 
-/// <summary>
-/// Exception thrown when a workspace fails to load, optionally identifying the file that failed through <see cref="FilePath"/>. <see cref="ToOperationalError"/> converts it to an <see cref="OperationalError"/> carrying <see cref="DiagnosticId"/> and the original message.
-/// </summary>
+/// <include file="WorkspaceLoadException.rescribe.xml" path="doc/members/member[@id='d790ac7480274f5c']/documentation/*" />
 public sealed class WorkspaceLoadException : Exception
 {
-    /// <summary>
-    /// Creates a workspace load exception with the specified <paramref name="message"/>, optionally associated with <paramref name="filePath"/> and wrapping <paramref name="innerException"/>.
-    /// </summary>
-    /// <param name="message">The description of the load failure, passed to the base exception.</param>
-    /// <param name="filePath">
-    /// The path of the workspace file that caused the failure, or <see langword="null"/> if no specific file is associated. Exposed through <see cref="FilePath"/>.
-    /// </param>
-    /// <param name="innerException">
-    /// The exception that caused this failure, or <see langword="null"/> if there is none.
-    /// </param>
+    /// <include file="WorkspaceLoadException.rescribe.xml" path="doc/members/member[@id='28d5b798bdb74d57']/documentation/*" />
     public WorkspaceLoadException(
         string message,
         string? filePath = null,
@@ -26,22 +15,13 @@ public sealed class WorkspaceLoadException : Exception
         FilePath = filePath;
     }
 
-    /// <summary>
-    /// Gets the diagnostic identifier of the workspace load failure diagnostic, which is <c>RS9002</c>.
-    /// </summary>
+    /// <include file="WorkspaceLoadException.rescribe.xml" path="doc/members/member[@id='db2d0aa05d82456f']/documentation/*" />
     public string DiagnosticId => DiagnosticCatalog.WorkspaceLoadFailure.Id;
 
-    /// <summary>
-    /// Gets the path of the workspace file that caused the load failure, or <see langword="null"/> if no specific file is associated with the exception.
-    /// </summary>
+    /// <include file="WorkspaceLoadException.rescribe.xml" path="doc/members/member[@id='1d15aaf18d754d86']/documentation/*" />
     public string? FilePath { get; }
 
-    /// <summary>
-    /// Converts this exception into an <see cref="OperationalError"/> that carries <see cref="DiagnosticId"/>, <see cref="FilePath"/>, and <see cref="System.Exception.Message"/>, with no member association.
-    /// </summary>
-    /// <returns>
-    /// An <see cref="OperationalError"/> whose file is <see cref="FilePath"/> and whose <c>Member</c> is <see langword="null"/>.
-    /// </returns>
+    /// <include file="WorkspaceLoadException.rescribe.xml" path="doc/members/member[@id='4ce458800ff443c5']/documentation/*" />
     public OperationalError ToOperationalError() =>
         new(DiagnosticId, FilePath, Member: null, Message: Message);
 }

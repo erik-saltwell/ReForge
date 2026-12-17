@@ -1,0 +1,67 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="190d89a5dd0f4df4" name="T:ReScribe.Core.Roslyn.XmlDocInspectionResult">
+      <signature>record ReScribe.Core.Roslyn.XmlDocInspectionResult(System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Models.ManagedDocElement&gt; ManagedElements, System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Models.StructuralFinding&gt; StructuralFindings, bool HasMalformedXml, bool HasIncludeDirective, ReScribe.Core.Roslyn.InheritDocResolution InheritDoc)</signature>
+      <documentation>
+        <summary>
+        Represents the result of inspecting an existing XML documentation block, including managed elements, structural findings, and flags for malformed XML, include directives, and inheritdoc resolution.
+        </summary>
+        <param name="ManagedElements"><para>
+        The existing managed XML documentation elements found for the inspected member.
+        </para></param>
+        <param name="StructuralFindings"><para>
+        The deterministic structural findings reported for the inspected documentation.
+        </para></param>
+        <param name="HasMalformedXml"><para>Indicates whether the inspected documentation contains malformed XML.</para></param>
+        <param name="HasIncludeDirective"><para>
+        Indicates whether the inspected documentation contains an include directive.
+        </para></param>
+        <param name="InheritDoc"><para>The inheritdoc resolution state for the inspected member.</para></param>
+      </documentation>
+    </member>
+    <member id="4936cba9f2c04668" name="T:ReScribe.Core.Roslyn.XmlDocInspector">
+      <signature>class ReScribe.Core.Roslyn.XmlDocInspector</signature>
+      <documentation>
+        <summary>
+        Inspects the XML documentation of a single declared symbol, reporting structural findings for malformed XML, prohibited, obsolete, or invalid managed tags, unresolved or ambiguous <inheritdoc/> references, and missing required sections under a resolved configuration. Throws no exceptions for malformed documentation, which is reported as a finding instead.
+        </summary>
+      </documentation>
+    </member>
+    <member id="bf28303ef2d24c07" name="M:ReScribe.Core.Roslyn.XmlDocInspector.#ctor(ReScribe.Core.Roslyn.InheritDocResolver)">
+      <signature>public ReScribe.Core.Roslyn.XmlDocInspector.XmlDocInspector(ReScribe.Core.Roslyn.InheritDocResolver? inheritDocResolver = null)</signature>
+      <documentation>
+        <summary>
+        Creates an inspector that uses <paramref name="inheritDocResolver"/> to resolve inherited XML documentation, or a default <see cref="InheritDocResolver"/> when <paramref name="inheritDocResolver"/> is <see langword="null"/>.
+        </summary>
+        <param name="inheritDocResolver">
+        The resolver used for inherited documentation lookups, or <see langword="null"/> to use a default resolver.
+        </param>
+      </documentation>
+    </member>
+    <member id="701e62b54feb4bd1" name="M:ReScribe.Core.Roslyn.XmlDocInspector.Inspect(Microsoft.CodeAnalysis.ISymbol,Microsoft.CodeAnalysis.SyntaxNode,Microsoft.CodeAnalysis.SemanticModel,Microsoft.CodeAnalysis.Compilation,ReScribe.Core.Models.ResolvedFileConfig,System.Collections.Generic.IReadOnlyList{Microsoft.CodeAnalysis.Diagnostic})">
+      <signature>public ReScribe.Core.Roslyn.XmlDocInspectionResult ReScribe.Core.Roslyn.XmlDocInspector.Inspect(Microsoft.CodeAnalysis.ISymbol symbol, Microsoft.CodeAnalysis.SyntaxNode declarationNode, Microsoft.CodeAnalysis.SemanticModel semanticModel, Microsoft.CodeAnalysis.Compilation compilation, ReScribe.Core.Models.ResolvedFileConfig effectiveConfig, System.Collections.Generic.IReadOnlyList&lt;Microsoft.CodeAnalysis.Diagnostic&gt; treeDiagnostics)</signature>
+      <documentation>
+        <summary>
+        Inspects the XML documentation comment of <paramref name="symbol"/>'s declaration and returns the managed section elements, structural findings, and <c>&lt;inheritdoc/&gt;</c> resolution for it. When the declaration has no documentation comment, reports missing required sections based on the applicable section requirements and the effective configuration. Returns a malformed-XML finding without further inspection when the comment is malformed, and reports <c>&lt;include&gt;</c> presence and prohibited, obsolete, duplicate, or invalid tags found in the comment.
+        </summary>
+        <param name="symbol">
+        The symbol whose declaration is inspected; used for applicability analysis, <c>&lt;inheritdoc/&gt;</c> resolution, and finding messages.
+        </param>
+        <param name="declarationNode">
+        The syntax node declaring <paramref name="symbol"/>; its leading documentation comment is inspected and its location is used for missing-section findings.
+        </param>
+        <param name="semanticModel">The semantic model used to resolve <c>&lt;inheritdoc/&gt;</c> targets.</param>
+        <param name="compilation">The compilation used to resolve <c>&lt;inheritdoc/&gt;</c> targets.</param>
+        <param name="effectiveConfig">
+        The resolved file configuration whose section policies determine whether sections are managed, ignored, or prohibited.
+        </param>
+        <param name="treeDiagnostics">
+        Compiler diagnostics for the syntax tree; used to detect malformed documentation comments (CS1570).
+        </param>
+        <returns>
+        An <see cref="XmlDocInspectionResult"/> containing the managed elements, structural findings, malformed-XML and include flags, and the resolved <c>&lt;inheritdoc/&gt;</c> state.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

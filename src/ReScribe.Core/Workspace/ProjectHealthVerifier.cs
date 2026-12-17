@@ -2,9 +2,7 @@ using Microsoft.CodeAnalysis;
 
 namespace ReScribe.Core.Workspace;
 
-/// <summary>
-/// Verifies that a loaded <see cref="Project"/> is usable for analysis by checking for missing metadata references, an empty document set when <paramref name="selectedTrees"/> is non-empty, and blocking compilation errors in the selected trees or fatal missing-reference diagnostics. Throws <see cref="WorkspaceLoadException"/> when any of these conditions is detected.
-/// </summary>
+/// <include file="ProjectHealthVerifier.rescribe.xml" path="doc/members/member[@id='3d037ebdcd504083']/documentation/*" />
 public sealed class ProjectHealthVerifier
 {
     private static readonly HashSet<string> FatalReferenceErrorIds = new(StringComparer.OrdinalIgnoreCase)
@@ -16,21 +14,7 @@ public sealed class ProjectHealthVerifier
         "CS0518"  // Predefined type is not defined or imported
     };
 
-    /// <summary>
-    /// Verifies that <paramref name="project"/> loaded usable metadata references and documents and that <paramref name="compilation"/> has no blocking error diagnostics for <paramref name="selectedTrees"/> or fatal missing-reference errors, ignoring XML documentation diagnostics. Throws <see cref="WorkspaceLoadException"/> if any check fails.
-    /// </summary>
-    /// <param name="project">
-    /// The project to verify. A <see cref="WorkspaceLoadException"/> is thrown if it has no metadata references, or if it has no documents while <paramref name="selectedTrees"/> is non-empty.
-    /// </param>
-    /// <param name="compilation">
-    /// The compilation whose error diagnostics are checked. Errors are blocking if they are fatal missing-reference errors or are located in a tree within <paramref name="selectedTrees"/>.
-    /// </param>
-    /// <param name="selectedTrees">
-    /// The syntax trees targeted for analysis. Their error diagnostics block verification.
-    /// </param>
-    /// <param name="workspaceDiagnostics">
-    /// Workspace load diagnostic messages. The first message referencing the project file name or project name is appended to the exception message when a load failure is reported.
-    /// </param>
+    /// <include file="ProjectHealthVerifier.rescribe.xml" path="doc/members/member[@id='1d13010cfafc4d43']/documentation/*" />
     public void VerifyTargetProjectHealth(
         Project project,
         Compilation compilation,
@@ -156,15 +140,7 @@ public sealed class ProjectHealthVerifier
         }
     }
 
-    /// <summary>
-    /// Determines whether <paramref name="id"/> is a C# compiler XML documentation diagnostic identifier, meaning a <c>CS</c> code in the range CS1570 through CS1591 or CS1710 through CS1735.
-    /// </summary>
-    /// <param name="id">
-    /// The diagnostic identifier to test, such as <c>CS1591</c>. The <c>CS</c> prefix is matched case-insensitively.
-    /// </param>
-    /// <returns>
-    /// <see langword="true"/> if <paramref name="id"/> is six characters long, begins with <c>CS</c>, and its numeric part falls within one of the documented ranges; otherwise, <see langword="false"/>.
-    /// </returns>
+    /// <include file="ProjectHealthVerifier.rescribe.xml" path="doc/members/member[@id='5cf41855c7464196']/documentation/*" />
     public static bool IsXmlDocDiagnostic(string id)
     {
         if (!id.StartsWith("CS", StringComparison.OrdinalIgnoreCase) || id.Length != 6)

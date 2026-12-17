@@ -1,0 +1,56 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="2f95272565e44019" name="T:ReScribe.Core.Pipeline.CheckRunner">
+      <signature>class ReScribe.Core.Pipeline.CheckRunner</signature>
+      <documentation>
+        <summary>
+        Runs the structural and semantic documentation check over a loaded workspace, returning a <see cref="RunReport"/> with the collected findings, operational errors, and run summary. Structural findings are always reported, while semantic analysis runs only when <paramref name="chatClientFactory"/> is supplied and cancellation is reported as an incomplete run rather than thrown. Throws <see cref="ArgumentNullException"/> if <paramref name="workspace"/> or <paramref name="configResolver"/> is <see langword="null"/>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="b4e5e03c4499425a" name="M:ReScribe.Core.Pipeline.CheckRunner.#ctor(ReScribe.Core.Roslyn.MemberCollector,ReScribe.Core.Context.ContextPacketBuilder)">
+      <signature>public ReScribe.Core.Pipeline.CheckRunner.CheckRunner(ReScribe.Core.Roslyn.MemberCollector? memberCollector = null, ReScribe.Core.Context.ContextPacketBuilder? packetBuilder = null)</signature>
+      <documentation>
+        <summary>
+        Creates a check runner that uses <paramref name="memberCollector"/> to collect target members and <paramref name="packetBuilder"/> to build context packets. When an argument is <see langword="null"/>, a default instance is created for it.
+        </summary>
+        <param name="memberCollector">
+        The member collector to use, or <see langword="null"/> to use a default <see cref="MemberCollector"/> instance.
+        </param>
+        <param name="packetBuilder">
+        The context packet builder to use, or <see langword="null"/> to use a default <see cref="ContextPacketBuilder"/> instance.
+        </param>
+      </documentation>
+    </member>
+    <member id="95fe38bcd3fe42f4" name="M:ReScribe.Core.Pipeline.CheckRunner.RunAsync(ReScribe.Core.Workspace.LoadedWorkspace,ReScribe.Core.Config.ConfigResolver,System.Func{Microsoft.Extensions.AI.IChatClient},ReScribe.Core.Caching.SqliteCacheStore,ReScribe.Core.Affirmations.AffirmationsStore,ReScribe.Core.Pipeline.IProgressReporter,System.Threading.CancellationToken)">
+      <signature>public System.Threading.Tasks.Task&lt;ReScribe.Core.Models.RunReport&gt; ReScribe.Core.Pipeline.CheckRunner.RunAsync(ReScribe.Core.Workspace.LoadedWorkspace workspace, ReScribe.Core.Config.ConfigResolver configResolver, System.Func&lt;Microsoft.Extensions.AI.IChatClient&gt;? chatClientFactory = null, ReScribe.Core.Caching.SqliteCacheStore? cacheStore = null, ReScribe.Core.Affirmations.AffirmationsStore? affirmationsStore = null, ReScribe.Core.Pipeline.IProgressReporter? progress = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))</signature>
+      <documentation>
+        <summary>
+        Collects structural findings from <paramref name="workspace"/> and, when <paramref name="chatClientFactory"/> is supplied, runs semantic claim analysis on members with managed existing documentation. Throws <see cref="ArgumentNullException"/> if <paramref name="workspace"/> or <paramref name="configResolver"/> is <see langword="null"/>. Cancellation does not propagate as an exception; it is reported as an operational error and the report is marked incomplete.
+        </summary>
+        <param name="workspace">The loaded workspace whose members and target documents are checked.</param>
+        <param name="configResolver">
+        The resolver supplying project and LLM settings used for collection and semantic analysis.
+        </param>
+        <param name="chatClientFactory">
+        Factory invoked once to create the chat client for semantic analysis. When <see langword="null"/>, semantic analysis is skipped.
+        </param>
+        <param name="cacheStore">
+        Optional cache store used for manual-edit checks and usage run recording. When <see langword="null"/>, neither occurs.
+        </param>
+        <param name="affirmationsStore">
+        Optional store whose expired affirmation reasons are added to the analysis context of affected members.
+        </param>
+        <param name="progress">
+        Optional progress reporter notified of stages and member completion. When <see langword="null"/>, progress is not reported.
+        </param>
+        <param name="cancellationToken">
+        Token that cancels collection and analysis. Cancellation yields a report with <c>Complete</c> set to <see langword="false"/>.
+        </param>
+        <returns>
+        A run report containing findings sorted by file, line, column, diagnostic ID, and message, operational errors sorted by file, member, and diagnostic ID, and summary counts. <c>Complete</c> is <see langword="false"/> when the run was cancelled or any operational error occurred.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

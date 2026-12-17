@@ -1,0 +1,10 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="cb3af32d8d514f98" name="T:ReScribe.Core.Sidecars.SidecarSession">
+      <signature>class ReScribe.Core.Sidecars.SidecarSession</signature>
+      <documentation>
+        <summary>Maintains the physical snapshots for one logical Roslyn solution.</summary>
+      </documentation>
+    </member>
+  </members>
+</doc>

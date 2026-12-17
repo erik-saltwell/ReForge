@@ -1,0 +1,140 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="13bc2144c52f47cb" name="T:ReScribe.Core.Llm.GeneratedDocSection">
+      <signature>record ReScribe.Core.Llm.GeneratedDocSection(string Tag, string? Name, string Content)</signature>
+      <documentation>
+        <summary>
+        Represents a single XML documentation section generated for a C# member, identified by its section tag and optional target name, with the section's text content.
+        </summary>
+        <param name="Tag"><para>
+        The XML documentation tag name of the section, such as <c>summary</c> or <c>param</c>.
+        </para></param>
+        <param name="Name"><para>
+        The name of the parameter or type parameter the section documents, or <see langword="null"/> when the section has no target name.
+        </para></param>
+        <param name="Content"><para>The text body of the section.</para></param>
+      </documentation>
+    </member>
+    <member id="27ff3de7e579495b" name="T:ReScribe.Core.Llm.GenerateDocResponse">
+      <signature>record ReScribe.Core.Llm.GenerateDocResponse(System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Llm.GeneratedDocSection&gt; Sections, bool UseInheritDoc)</signature>
+      <documentation>
+        <summary>
+        Represents the result of a documentation generation request, containing the generated XML documentation sections and whether the member should use an inheritdoc tag instead.
+        </summary>
+        <param name="Sections"><para>The generated documentation sections for the target member.</para></param>
+        <param name="UseInheritDoc"><para>
+        <see langword="true"/> if the target member should be documented with an inheritdoc tag instead of the generated sections; otherwise, <see langword="false"/>.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="096a1c27ad834aea" name="T:ReScribe.Core.Llm.AnalyzedClaim">
+      <signature>record ReScribe.Core.Llm.AnalyzedClaim(string ElementId, string ClaimText, string Judgment, string? ObservedBehavior, string Evidence, string? Recommendation)</signature>
+      <documentation>
+        <summary>
+        Represents a single analyzed claim produced by the LLM, identifying the claim under review and its judgment, observed behavior, supporting evidence, and recommended action.
+        </summary>
+        <param name="ElementId"><para>
+        The identifier of the code element the claim applies to, serialized as <c>element_id</c>.
+        </para></param>
+        <param name="ClaimText"><para>The text of the claim being evaluated, serialized as <c>claim_text</c>.</para></param>
+        <param name="Judgment"><para>The verdict assigned to the claim, serialized as <c>judgment</c>.</para></param>
+        <param name="ObservedBehavior"><para>
+        The behavior observed in the code that the claim was compared against, or <see langword="null"/> when none is reported; serialized as <c>observed_behavior</c>.
+        </para></param>
+        <param name="Evidence"><para>The supporting evidence cited for the judgment, serialized as <c>evidence</c>.</para></param>
+        <param name="Recommendation"><para>
+        The suggested corrective action, or <see langword="null"/> when none is reported; serialized as <c>recommendation</c>.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="f093fc5e57194329" name="T:ReScribe.Core.Llm.ProposedDocEdit">
+      <signature>record ReScribe.Core.Llm.ProposedDocEdit(string Action, string? TargetElementId, string Tag, string? Name, string? Content, string Classification, string Reason)</signature>
+      <documentation>
+        <summary>
+        Represents a documentation edit proposed by an LLM, identifying the action, target element, XML tag, optional name and content, classification, and rationale.
+        </summary>
+        <param name="Action"><para>The edit action to perform, as reported by the model.</para></param>
+        <param name="TargetElementId"><para>
+        The identifier of the existing element to edit, or <see langword="null"/> when no existing element is targeted.
+        </para></param>
+        <param name="Tag"><para>The XML documentation tag to be written or modified.</para></param>
+        <param name="Name"><para>The name attribute for the tag, or <see langword="null"/> when none applies.</para></param>
+        <param name="Content"><para>
+        The proposed inner content for the tag, or <see langword="null"/> when none is provided.
+        </para></param>
+        <param name="Classification"><para>The classification assigned to the proposed edit.</para></param>
+        <param name="Reason"><para>The justification for the proposed edit.</para></param>
+      </documentation>
+    </member>
+    <member id="617485f2744143ff" name="T:ReScribe.Core.Llm.AnalyzeDocResponse">
+      <signature>record ReScribe.Core.Llm.AnalyzeDocResponse(System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Llm.AnalyzedClaim&gt; Claims, System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Llm.ProposedDocEdit&gt; ProposedEdits)</signature>
+      <documentation>
+        <summary>
+        Represents the LLM response to a documentation analysis request, containing the analyzed claims and the proposed documentation edits.
+        </summary>
+        <param name="Claims"><para>
+        The claims extracted from the analyzed documentation, deserialized from the <c>claims</c> JSON property.
+        </para></param>
+        <param name="ProposedEdits"><para>
+        The documentation edits proposed for the analyzed member, deserialized from the <c>proposed_edits</c> JSON property.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="6e936f8a20904fb8" name="T:ReScribe.Core.Llm.ResponseSchemas">
+      <signature>class ReScribe.Core.Llm.ResponseSchemas</signature>
+      <documentation>
+        <summary>
+        Provides the JSON schemas, response formats, and serializer options used to request structured generation and analysis responses from the language model. Exposes the current schema version identifier, the shared <see cref="System.Text.Json.JsonSerializerOptions"/> configuration, and the parsed schema elements and <see cref="ChatResponseFormatJson"/> instances for documentation generation and analysis requests.
+        </summary>
+      </documentation>
+    </member>
+    <member id="1adc7cdc93654aa6" name="F:ReScribe.Core.Llm.ResponseSchemas.CurrentSchemaVersion">
+      <signature>public const string ReScribe.Core.Llm.ResponseSchemas.CurrentSchemaVersion</signature>
+      <documentation>
+        <summary>
+        Identifies the current version of the LLM response schema as <c>schema-v2</c>. Responses that declare a different schema version are not guaranteed to conform to the current contract.
+        </summary>
+      </documentation>
+    </member>
+    <member id="cea30b941f8c4c93" name="F:ReScribe.Core.Llm.ResponseSchemas.SerializerOptions">
+      <signature>public static readonly System.Text.Json.JsonSerializerOptions ReScribe.Core.Llm.ResponseSchemas.SerializerOptions</signature>
+      <documentation>
+        <summary>
+        Shared <see cref="System.Text.Json.JsonSerializerOptions"/> configuration for response schema serialization that compares property names case-insensitively during deserialization, never ignores properties with default values, and writes compact (non-indented) JSON.
+        </summary>
+      </documentation>
+    </member>
+    <member id="557d3309597840ba" name="P:ReScribe.Core.Llm.ResponseSchemas.GenerateDocSchemaElement">
+      <signature>public static System.Text.Json.JsonElement ReScribe.Core.Llm.ResponseSchemas.GenerateDocSchemaElement { get; }</signature>
+      <documentation>
+        <summary>
+        Gets a <see cref="System.Text.Json.JsonElement"/> representing the root of the built-in documentation response schema, parsed from the embedded JSON definition and cloned so it remains valid independently of the source document.
+        </summary>
+      </documentation>
+    </member>
+    <member id="2c578e5ec75d41b0" name="P:ReScribe.Core.Llm.ResponseSchemas.AnalyzeDocSchemaElement">
+      <signature>public static System.Text.Json.JsonElement ReScribe.Core.Llm.ResponseSchemas.AnalyzeDocSchemaElement { get; }</signature>
+      <documentation>
+        <summary>
+        Gets the JSON schema describing the expected structure of an analyze-doc LLM response, parsed once from the embedded schema definition into a cloned, document-independent <see cref="System.Text.Json.JsonElement"/>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="efe46a6ca86d4522" name="P:ReScribe.Core.Llm.ResponseSchemas.GenerateDocResponseFormat">
+      <signature>public static Microsoft.Extensions.AI.ChatResponseFormatJson ReScribe.Core.Llm.ResponseSchemas.GenerateDocResponseFormat { get; }</signature>
+      <documentation>
+        <summary>
+        Provides a <see cref="Microsoft.Extensions.AI.ChatResponseFormatJson"/> that requests structured output conforming to the built-in documentation generation schema, named <c>rescribe_generate_doc</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="e1d8d60c9953405a" name="P:ReScribe.Core.Llm.ResponseSchemas.AnalyzeDocResponseFormat">
+      <signature>public static Microsoft.Extensions.AI.ChatResponseFormatJson ReScribe.Core.Llm.ResponseSchemas.AnalyzeDocResponseFormat { get; }</signature>
+      <documentation>
+        <summary>
+        Gets the structured-output response format that constrains LLM analyze-doc responses to the <c>rescribe_analyze_doc</c> JSON schema, built from <see cref="AnalyzeDocSchemaElement"/>.
+        </summary>
+      </documentation>
+    </member>
+  </members>
+</doc>

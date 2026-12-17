@@ -8,23 +8,10 @@ using ReScribe.Core.Roslyn;
 
 namespace ReScribe.Core.Editing;
 
-/// <summary>
-/// Plans and applies approved XML documentation span edits to a <see cref="SourceText"/> for a set of target members, returning a <see cref="SplicePlanResult"/> that contains the original text, the updated text, the merged text changes, protected spans, and the applied edits. Returns the original text unchanged when no edits apply, and throws <see cref="ArgumentNullException"/> if <paramref name="originalText"/> or <paramref name="memberEdits"/> is <see langword="null"/>.
-/// </summary>
+/// <include file="XmlSpanSplicer.rescribe.xml" path="doc/members/member[@id='b84b0de8197345e4']/documentation/*" />
 public sealed class XmlSpanSplicer
 {
-    /// <summary>
-    /// Plans splice edits for each member whose edit list is non-empty and whose <see cref="ReScribe.Core.Models.TargetMember.HasMalformedXml"/> flag is <see langword="false"/>, then applies the coalesced, position-sorted text changes to <paramref name="originalText"/>. Throws <see cref="System.ArgumentNullException"/> if <paramref name="originalText"/> or <paramref name="memberEdits"/> is <see langword="null"/>, or <see cref="System.InvalidOperationException"/> if planned edit spans overlap.
-    /// </summary>
-    /// <param name="originalText">
-    /// The source text to splice. Returned unchanged in the result's original text when no changes are planned.
-    /// </param>
-    /// <param name="memberEdits">
-    /// Pairs of target member and its approved span edits. Members with no edits or malformed existing XML documentation are skipped.
-    /// </param>
-    /// <returns>
-    /// A <see cref="ReScribe.Core.Editing.SplicePlanResult"/> containing the original text, the updated text, the applied text changes, the protected spans, and the applied edits.
-    /// </returns>
+    /// <include file="XmlSpanSplicer.rescribe.xml" path="doc/members/member[@id='7806d77d0ed94ee3']/documentation/*" />
     public SplicePlanResult ApplyEdits(
         SourceText originalText,
         IReadOnlyList<(TargetMember Member, IReadOnlyList<ApprovedSpanEdit> Edits)> memberEdits)
@@ -81,14 +68,24 @@ public sealed class XmlSpanSplicer
         // Case 1: Brand-new documentation block (no existing doc comment).
         if (docTrivia is null)
         {
-            var insertPos = hostStartLine.Start;
+            var sharesLine = hostNode.SpanStart > hostStartLine.Start + indent.Length;
+            var insertPos = sharesLine ? hostNode.SpanStart : hostStartLine.Start;
+            var end = insertPos;
+            if (sharesLine)
+            {
+                while (insertPos > hostStartLine.Start && originalText[insertPos - 1] is ' ' or '\t')
+                    insertPos--;
+                indent += "    ";
+            }
+            var insertion = TextSpan.FromBounds(insertPos, end);
+            string Place(string block) => sharesLine ? eol + block + indent : block;
             const string docPrefix = "/// ";
 
             var inheritDocEdit = edits.FirstOrDefault(e => e.Operation == DocEditOperation.InsertInheritDoc);
             if (inheritDocEdit is not null)
             {
                 var line = WriteTimeNormalizer.FormatInheritDocLine(inheritDocEdit.TargetName, indent, docPrefix, eol);
-                changes.Add(new TextChange(new TextSpan(insertPos, 0), line));
+                changes.Add(new TextChange(insertion, Place(line)));
                 appliedEdits.Add(new AppliedEdit(
                     member.FilePath,
                     member.DocId,
@@ -131,7 +128,7 @@ public sealed class XmlSpanSplicer
                     edit.Category));
             }
 
-            changes.Add(new TextChange(new TextSpan(insertPos, 0), sb.ToString()));
+            changes.Add(new TextChange(insertion, Place(sb.ToString())));
             return;
         }
 

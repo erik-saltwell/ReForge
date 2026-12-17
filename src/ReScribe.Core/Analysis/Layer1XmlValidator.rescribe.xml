@@ -1,0 +1,58 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="37df1fd62a9b4ced" name="T:ReScribe.Core.Analysis.Layer1ValidationResult">
+      <signature>record ReScribe.Core.Analysis.Layer1ValidationResult(bool IsValid, System.Collections.Generic.IReadOnlyList&lt;string&gt; Errors)</signature>
+      <documentation>
+        <summary>
+        Represents the outcome of Layer 1 validation for a candidate XML documentation block, indicating whether validation passed and listing any reported error messages.
+        </summary>
+        <param name="IsValid"><para>
+        <see langword="true"/> if Layer 1 validation passed; otherwise, <see langword="false"/>.
+        </para></param>
+        <param name="Errors"><para>The validation error messages reported by Layer 1 validation.</para></param>
+      </documentation>
+    </member>
+    <member id="2080a2c8a1e2482f" name="T:ReScribe.Core.Analysis.Layer1XmlValidator">
+      <signature>class ReScribe.Core.Analysis.Layer1XmlValidator</signature>
+      <documentation>
+        <summary>
+        Validates generated and analyzed documentation responses against per-member applicability rules and section policies, returning a <see cref="Layer1ValidationResult"/> that lists any violations. Validation covers section tags, required and duplicate sections, parameter and type parameter names, allowlisting of langword keyword values, and Roslyn XML diagnostics on rendered output.
+        </summary>
+      </documentation>
+    </member>
+    <member id="0a550ccc39844e16" name="M:ReScribe.Core.Analysis.Layer1XmlValidator.ValidateGenerateResponse(ReScribe.Core.Models.TargetMember,ReScribe.Core.Llm.GenerateDocResponse)">
+      <signature>public ReScribe.Core.Analysis.Layer1ValidationResult ReScribe.Core.Analysis.Layer1XmlValidator.ValidateGenerateResponse(ReScribe.Core.Models.TargetMember member, ReScribe.Core.Llm.GenerateDocResponse response)</signature>
+      <documentation>
+        <summary>
+        Validates a generated documentation response for <paramref name="member"/> against its applicable sections and effective section policies, reporting every violation found. Throws <see cref="ArgumentNullException"/> if <paramref name="member"/> or <paramref name="response"/> is <see langword="null"/>.
+        </summary>
+        <param name="member">
+        The target member whose symbol, declaration, and effective section policies determine which sections are permitted and required.
+        </param>
+        <param name="response">
+        The generated documentation response to validate, including its <c>use_inheritdoc</c> flag and sections.
+        </param>
+        <returns>
+        A <see cref="Layer1ValidationResult"/> whose <c>IsValid</c> is <see langword="true"/> only when no validation errors were found, with all error messages listed in <c>Errors</c>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="dd9cc3978c954663" name="M:ReScribe.Core.Analysis.Layer1XmlValidator.ValidateAnalyzeResponse(ReScribe.Core.Models.TargetMember,ReScribe.Core.Llm.AnalyzeDocResponse)">
+      <signature>public ReScribe.Core.Analysis.Layer1ValidationResult ReScribe.Core.Analysis.Layer1XmlValidator.ValidateAnalyzeResponse(ReScribe.Core.Models.TargetMember member, ReScribe.Core.Llm.AnalyzeDocResponse response)</signature>
+      <documentation>
+        <summary>
+        Validates the claims and proposed edits in <paramref name="response"/> against the applicability rules, managed element identifiers, section policies, and XML fragment rules for <paramref name="member"/>. Returns a result that is valid only when no validation errors are reported.
+        </summary>
+        <param name="member">
+        The target member whose applicable sections, managed element identifiers, and effective section policies are used for validation. Must not be <see langword="null"/>; otherwise <see cref="ArgumentNullException"/> is thrown.
+        </param>
+        <param name="response">
+        The analysis response containing claims and proposed edits to validate. Must not be <see langword="null"/>; otherwise <see cref="ArgumentNullException"/> is thrown.
+        </param>
+        <returns>
+        A <see cref="Layer1ValidationResult"/> whose <c>IsValid</c> is <see langword="true"/> when no errors were found, and whose errors list describes each rejected claim or edit.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

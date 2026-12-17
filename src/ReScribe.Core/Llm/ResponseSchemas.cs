@@ -4,47 +4,29 @@ using Microsoft.Extensions.AI;
 
 namespace ReScribe.Core.Llm;
 
-/// <summary>
-/// Represents a single XML documentation section generated for a C# member, identified by its section tag and optional target name, with the section's text content.
-/// </summary>
-/// <param name="Tag">
-/// The XML documentation tag name of the section, such as <c>summary</c> or <c>param</c>.
-/// </param>
-/// <param name="Name">
-/// The name of the parameter or type parameter the section documents, or <see langword="null"/> when the section has no target name.
-/// </param>
-/// <param name="Content">The text body of the section.</param>
+/// <include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='13bc2144c52f47cb']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="Tag"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='13bc2144c52f47cb']/documentation/param[@name='Tag']/*" /></param>
+/// <param name="Name"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='13bc2144c52f47cb']/documentation/param[@name='Name']/*" /></param>
+/// <param name="Content"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='13bc2144c52f47cb']/documentation/param[@name='Content']/*" /></param>
 public sealed record GeneratedDocSection(
     [property: JsonPropertyName("tag")] string Tag,
     [property: JsonPropertyName("name")] string? Name,
     [property: JsonPropertyName("content")] string Content);
 
-/// <summary>
-/// Represents the result of a documentation generation request, containing the generated XML documentation sections and whether the member should use an inheritdoc tag instead.
-/// </summary>
-/// <param name="Sections">The generated documentation sections for the target member.</param>
-/// <param name="UseInheritDoc">
-/// <see langword="true"/> if the target member should be documented with an inheritdoc tag instead of the generated sections; otherwise, <see langword="false"/>.
-/// </param>
+/// <include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='27ff3de7e579495b']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="Sections"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='27ff3de7e579495b']/documentation/param[@name='Sections']/*" /></param>
+/// <param name="UseInheritDoc"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='27ff3de7e579495b']/documentation/param[@name='UseInheritDoc']/*" /></param>
 public sealed record GenerateDocResponse(
     [property: JsonPropertyName("sections")] IReadOnlyList<GeneratedDocSection> Sections,
     [property: JsonPropertyName("use_inheritdoc")] bool UseInheritDoc);
 
-/// <summary>
-/// Represents a single analyzed claim produced by the LLM, identifying the claim under review and its judgment, observed behavior, supporting evidence, and recommended action.
-/// </summary>
-/// <param name="ElementId">
-/// The identifier of the code element the claim applies to, serialized as <c>element_id</c>.
-/// </param>
-/// <param name="ClaimText">The text of the claim being evaluated, serialized as <c>claim_text</c>.</param>
-/// <param name="Judgment">The verdict assigned to the claim, serialized as <c>judgment</c>.</param>
-/// <param name="ObservedBehavior">
-/// The behavior observed in the code that the claim was compared against, or <see langword="null"/> when none is reported; serialized as <c>observed_behavior</c>.
-/// </param>
-/// <param name="Evidence">The supporting evidence cited for the judgment, serialized as <c>evidence</c>.</param>
-/// <param name="Recommendation">
-/// The suggested corrective action, or <see langword="null"/> when none is reported; serialized as <c>recommendation</c>.
-/// </param>
+/// <include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='096a1c27ad834aea']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="ElementId"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='096a1c27ad834aea']/documentation/param[@name='ElementId']/*" /></param>
+/// <param name="ClaimText"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='096a1c27ad834aea']/documentation/param[@name='ClaimText']/*" /></param>
+/// <param name="Judgment"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='096a1c27ad834aea']/documentation/param[@name='Judgment']/*" /></param>
+/// <param name="ObservedBehavior"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='096a1c27ad834aea']/documentation/param[@name='ObservedBehavior']/*" /></param>
+/// <param name="Evidence"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='096a1c27ad834aea']/documentation/param[@name='Evidence']/*" /></param>
+/// <param name="Recommendation"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='096a1c27ad834aea']/documentation/param[@name='Recommendation']/*" /></param>
 public sealed record AnalyzedClaim(
     [property: JsonPropertyName("element_id")] string ElementId,
     [property: JsonPropertyName("claim_text")] string ClaimText,
@@ -53,20 +35,14 @@ public sealed record AnalyzedClaim(
     [property: JsonPropertyName("evidence")] string Evidence,
     [property: JsonPropertyName("recommendation")] string? Recommendation);
 
-/// <summary>
-/// Represents a documentation edit proposed by an LLM, identifying the action, target element, XML tag, optional name and content, classification, and rationale.
-/// </summary>
-/// <param name="Action">The edit action to perform, as reported by the model.</param>
-/// <param name="TargetElementId">
-/// The identifier of the existing element to edit, or <see langword="null"/> when no existing element is targeted.
-/// </param>
-/// <param name="Tag">The XML documentation tag to be written or modified.</param>
-/// <param name="Name">The name attribute for the tag, or <see langword="null"/> when none applies.</param>
-/// <param name="Content">
-/// The proposed inner content for the tag, or <see langword="null"/> when none is provided.
-/// </param>
-/// <param name="Classification">The classification assigned to the proposed edit.</param>
-/// <param name="Reason">The justification for the proposed edit.</param>
+/// <include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='f093fc5e57194329']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="Action"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='f093fc5e57194329']/documentation/param[@name='Action']/*" /></param>
+/// <param name="TargetElementId"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='f093fc5e57194329']/documentation/param[@name='TargetElementId']/*" /></param>
+/// <param name="Tag"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='f093fc5e57194329']/documentation/param[@name='Tag']/*" /></param>
+/// <param name="Name"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='f093fc5e57194329']/documentation/param[@name='Name']/*" /></param>
+/// <param name="Content"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='f093fc5e57194329']/documentation/param[@name='Content']/*" /></param>
+/// <param name="Classification"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='f093fc5e57194329']/documentation/param[@name='Classification']/*" /></param>
+/// <param name="Reason"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='f093fc5e57194329']/documentation/param[@name='Reason']/*" /></param>
 public sealed record ProposedDocEdit(
     [property: JsonPropertyName("action")] string Action,
     [property: JsonPropertyName("target_element_id")] string? TargetElementId,
@@ -76,32 +52,20 @@ public sealed record ProposedDocEdit(
     [property: JsonPropertyName("classification")] string Classification,
     [property: JsonPropertyName("reason")] string Reason);
 
-/// <summary>
-/// Represents the LLM response to a documentation analysis request, containing the analyzed claims and the proposed documentation edits.
-/// </summary>
-/// <param name="Claims">
-/// The claims extracted from the analyzed documentation, deserialized from the <c>claims</c> JSON property.
-/// </param>
-/// <param name="ProposedEdits">
-/// The documentation edits proposed for the analyzed member, deserialized from the <c>proposed_edits</c> JSON property.
-/// </param>
+/// <include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='617485f2744143ff']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="Claims"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='617485f2744143ff']/documentation/param[@name='Claims']/*" /></param>
+/// <param name="ProposedEdits"><include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='617485f2744143ff']/documentation/param[@name='ProposedEdits']/*" /></param>
 public sealed record AnalyzeDocResponse(
     [property: JsonPropertyName("claims")] IReadOnlyList<AnalyzedClaim> Claims,
     [property: JsonPropertyName("proposed_edits")] IReadOnlyList<ProposedDocEdit> ProposedEdits);
 
-/// <summary>
-/// Provides the JSON schemas, response formats, and serializer options used to request structured generation and analysis responses from the language model. Exposes the current schema version identifier, the shared <see cref="System.Text.Json.JsonSerializerOptions"/> configuration, and the parsed schema elements and <see cref="ChatResponseFormatJson"/> instances for documentation generation and analysis requests.
-/// </summary>
+/// <include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='6e936f8a20904fb8']/documentation/*" />
 public static class ResponseSchemas
 {
-    /// <summary>
-    /// Identifies the current version of the LLM response schema as <c>schema-v2</c>. Responses that declare a different schema version are not guaranteed to conform to the current contract.
-    /// </summary>
+    /// <include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='1adc7cdc93654aa6']/documentation/*" />
     public const string CurrentSchemaVersion = "schema-v2";
 
-    /// <summary>
-    /// Shared <see cref="System.Text.Json.JsonSerializerOptions"/> configuration for response schema serialization that compares property names case-insensitively during deserialization, never ignores properties with default values, and writes compact (non-indented) JSON.
-    /// </summary>
+    /// <include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='cea30b941f8c4c93']/documentation/*" />
     public static readonly JsonSerializerOptions SerializerOptions = new()
     {
         PropertyNameCaseInsensitive = true,
@@ -207,28 +171,20 @@ public static class ResponseSchemas
         }
         """;
 
-    /// <summary>
-    /// Gets a <see cref="System.Text.Json.JsonElement"/> representing the root of the built-in documentation response schema, parsed from the embedded JSON definition and cloned so it remains valid independently of the source document.
-    /// </summary>
+    /// <include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='557d3309597840ba']/documentation/*" />
     public static JsonElement GenerateDocSchemaElement { get; } = ParseElement(GenerateDocSchemaJson);
 
-    /// <summary>
-    /// Gets the JSON schema describing the expected structure of an analyze-doc LLM response, parsed once from the embedded schema definition into a cloned, document-independent <see cref="System.Text.Json.JsonElement"/>.
-    /// </summary>
+    /// <include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='2c578e5ec75d41b0']/documentation/*" />
     public static JsonElement AnalyzeDocSchemaElement { get; } = ParseElement(AnalyzeDocSchemaJson);
 
-    /// <summary>
-    /// Provides a <see cref="Microsoft.Extensions.AI.ChatResponseFormatJson"/> that requests structured output conforming to the built-in documentation generation schema, named <c>rescribe_generate_doc</c>.
-    /// </summary>
+    /// <include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='efe46a6ca86d4522']/documentation/*" />
     public static ChatResponseFormatJson GenerateDocResponseFormat { get; } =
         ChatResponseFormat.ForJsonSchema(
             GenerateDocSchemaElement,
             schemaName: "rescribe_generate_doc",
             schemaDescription: "Generated C# XML documentation sections for an undocumented member.");
 
-    /// <summary>
-    /// Gets the structured-output response format that constrains LLM analyze-doc responses to the <c>rescribe_analyze_doc</c> JSON schema, built from <see cref="AnalyzeDocSchemaElement"/>.
-    /// </summary>
+    /// <include file="ResponseSchemas.rescribe.xml" path="doc/members/member[@id='e1d8d60c9953405a']/documentation/*" />
     public static ChatResponseFormatJson AnalyzeDocResponseFormat { get; } =
         ChatResponseFormat.ForJsonSchema(
             AnalyzeDocSchemaElement,

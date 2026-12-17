@@ -4,56 +4,30 @@ using ReScribe.Core.Models;
 
 namespace ReScribe.Core.Analysis;
 
-/// <summary>
-/// Represents the result of evaluating a proposed documentation edit against the guard policy, indicating whether the edit is permitted and why.
-/// </summary>
-/// <param name="ProposedEdit">The documentation edit that was evaluated.</param>
-/// <param name="Allowed">
-/// <see langword="true"/> if the proposed edit is permitted to be applied; otherwise, <see langword="false"/>.
-/// </param>
-/// <param name="Category">The category assigned to the applied edit.</param>
-/// <param name="Reason">A text explanation of the guard decision.</param>
+/// <include file="DeterministicEditGuard.rescribe.xml" path="doc/members/member[@id='dbda65b348a842b2']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="ProposedEdit"><include file="DeterministicEditGuard.rescribe.xml" path="doc/members/member[@id='dbda65b348a842b2']/documentation/param[@name='ProposedEdit']/*" /></param>
+/// <param name="Allowed"><include file="DeterministicEditGuard.rescribe.xml" path="doc/members/member[@id='dbda65b348a842b2']/documentation/param[@name='Allowed']/*" /></param>
+/// <param name="Category"><include file="DeterministicEditGuard.rescribe.xml" path="doc/members/member[@id='dbda65b348a842b2']/documentation/param[@name='Category']/*" /></param>
+/// <param name="Reason"><include file="DeterministicEditGuard.rescribe.xml" path="doc/members/member[@id='dbda65b348a842b2']/documentation/param[@name='Reason']/*" /></param>
 public sealed record GuardedEditOutcome(
     ProposedDocEdit ProposedEdit,
     bool Allowed,
     AppliedEditCategory Category,
     string Reason);
 
-/// <summary>
-/// Represents the outcome of evaluating proposed span edits against edit guard rules, carrying the approved edits, the findings raised during evaluation, and the per-edit guard decisions.
-/// </summary>
-/// <param name="ApprovedEdits">The span edits that passed evaluation.</param>
-/// <param name="Findings">The findings raised during evaluation.</param>
-/// <param name="Decisions">The guard decision recorded for each evaluated edit.</param>
+/// <include file="DeterministicEditGuard.rescribe.xml" path="doc/members/member[@id='85e71d1c4245457b']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="ApprovedEdits"><include file="DeterministicEditGuard.rescribe.xml" path="doc/members/member[@id='85e71d1c4245457b']/documentation/param[@name='ApprovedEdits']/*" /></param>
+/// <param name="Findings"><include file="DeterministicEditGuard.rescribe.xml" path="doc/members/member[@id='85e71d1c4245457b']/documentation/param[@name='Findings']/*" /></param>
+/// <param name="Decisions"><include file="DeterministicEditGuard.rescribe.xml" path="doc/members/member[@id='85e71d1c4245457b']/documentation/param[@name='Decisions']/*" /></param>
 public sealed record EditGuardEvaluation(
     IReadOnlyList<ApprovedSpanEdit> ApprovedEdits,
     IReadOnlyList<FindingItem> Findings,
     IReadOnlyList<GuardedEditOutcome> Decisions);
 
-/// <summary>
-/// Decides which proposed documentation edits for a member may be applied, withholding edits that are unsupported, unmanaged, no-op, contract changes, or that target contradicted elements unless <c>allowUnsafe</c> is <see langword="true"/>. Also produces RS1001 contradiction findings for Contradicted claims that are not resolved by an allowed edit.
-/// </summary>
+/// <include file="DeterministicEditGuard.rescribe.xml" path="doc/members/member[@id='45de9744903f4592']/documentation/*" />
 public sealed class DeterministicEditGuard
 {
-    /// <summary>
-    /// Evaluates the proposed edits and Contradicted claims in <paramref name="analysis"/> against the guard rules for <paramref name="member"/>, producing approved span edits, RS1001 contradicted-claim findings, and per-edit decisions. Throws <see cref="ArgumentNullException"/> if <paramref name="member"/> or <paramref name="analysis"/> is <see langword="null"/>, or <see cref="InvalidOperationException"/> if a proposed edit has an action other than add_section, update_section, or remove_section and is allowed by the guard rules. When <paramref name="isCheckOnly"/> is <see langword="true"/>, no edits are evaluated or approved, and only findings are produced.
-    /// </summary>
-    /// <param name="member">
-    /// The target member whose managed elements, effective section policies, and declaration location are used to evaluate edits.
-    /// </param>
-    /// <param name="analysis">The analysis response containing the proposed edits and claims to evaluate.</param>
-    /// <param name="allowUnsafe">
-    /// When <see langword="true"/>, permits edits classified as unsafe or targeting Contradicted elements to be approved; when <see langword="false"/>, those edits are withheld.
-    /// </param>
-    /// <param name="isCheckOnly">
-    /// When <see langword="true"/>, skips edit evaluation and approval, so only findings for contradicted claims are produced.
-    /// </param>
-    /// <param name="existingRunFindingIds">
-    /// Finding IDs already issued in the current run, used to ensure generated finding IDs are unique.
-    /// </param>
-    /// <returns>
-    /// An <see cref="EditGuardEvaluation"/> containing the approved span edits, RS1001 findings for unresolved Contradicted claims, and the guard decision for each proposed edit. When <paramref name="isCheckOnly"/> is <see langword="true"/>, the approved edits and decisions are empty.
-    /// </returns>
+    /// <include file="DeterministicEditGuard.rescribe.xml" path="doc/members/member[@id='1c70d713cbcf4815']/documentation/*" />
     public EditGuardEvaluation Evaluate(
         TargetMember member,
         AnalyzeDocResponse analysis,

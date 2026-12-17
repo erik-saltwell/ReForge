@@ -225,7 +225,8 @@ Walk the full containing-symbol chain from the member up to the outermost type a
 - Only these 9 names + `all` are valid selectors; anything else fails with `RS9001` (exit `2`).
 - Unknown/custom top-level XML tags (`<response>`, `<permission>`, `<note>`, etc.) are always preserved untouched.
 - `<inheritdoc>` and `<include>` are structural directives, never configurable/removable by section policies or `all`.
-- If a member's doc comment contains `<include>`, ReScribe preserves it untouched and treats the member's documentation as externally supplied (no missing-section `RS2001` findings).
+- Expand owned `*.rescribe.xml` links before analysis. Apply the same section, inheritance, hashing and review rules to their contents. Other includes remain externally supplied and exempt from missing-section findings.
+- On update, [migrate selected declarations to sidecars](README.md#working-with-sidecars), including existing documentation outside the generation visibility threshold. Preserve the declaration's persistent entry ID and refresh its current symbol name, signature and resolvable inheritance target. Reject ambiguous ownership before overwriting content.
 
 ### 5.3 Deterministic Applicability Matrix (Roslyn Symbol Shape)
 

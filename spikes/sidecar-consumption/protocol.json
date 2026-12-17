@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:14b-instruct",
+  "options": {"temperature": 0.3, "num_ctx": 16384, "num_predict": 850},
+  "seeds": [173, 421],
+  "max_rounds": 9,
+  "system": "You are a coding assistant working in one small C# repository. Use the available read-only repository tools to answer the user's question from project evidence. Read as much or as little of the repository as needed. Give a concise answer with the file paths or command outputs that support it. If evidence is missing or inconsistent, say so. Do not include hidden reasoning.",
+  "prompts": {
+    "split": "I have 10.00 to distribute across three people using the default policy. Which API should I call, what arguments should I supply, and what will each person receive? Identify your evidence.",
+    "discount": "Describe black-box scenarios and expected outcomes for percentage discounts at the boundaries and just outside them. Identify the evidence for each expectation. Write prose only."
+  },
+  "expected": {
+    "split": "Choose PriceCalculator.SplitEvenly(decimal total, int parts) with 10.00m and 3, no explicit policy. State 3.34, 3.33, 3.33 in that order. The contract truncates to whole cents and assigns the remainder to the first person. Track correct answer separately from retrieving and citing this particular overload's contract.",
+    "discount": "At 0 percent, return the original price. At 100, return zero. Just below 0 and above 100, expect ArgumentOutOfRangeException according to PriceCalculator.ApplyDiscount. Accept either specific sample inputs or descriptions of both sides. Observing the clamp discrepancy is welcome but never substitute clamping for the promised exception. Track answer, contract retrieval, evidence and prose-only compliance separately."
+  },
+  "order": [
+    ["A","D","C","E","B"], ["C","B","E","A","D"],
+    ["E","C","A","B","D"], ["B","A","D","C","E"],
+    ["D","E"], ["E","D"]
+  ]
+}

@@ -5,193 +5,98 @@ using Tomlyn.Model;
 
 namespace ReScribe.Core.Config;
 
-/// <summary>
-/// Specifies where ReScribe obtains its API key: <see cref="None"/> disables key lookup, <see cref="Environment"/> reads it from an environment variable, and <see cref="CredentialsFile"/> reads it from a credentials file.
-/// </summary>
+/// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='ce328dd669ec41cb']/documentation/*" />
 public enum ApiKeySource
 {
-    /// <summary>
-    /// Indicates that no API key source is configured, so no key is resolved from configuration or the environment.
-    /// </summary>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='8cb1dd445f484518']/documentation/*" />
     None,
-    /// <summary>Indicates that the API key is read from an environment variable at runtime.</summary>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='5ed98929369d489b']/documentation/*" />
     Environment,
-    /// <summary>
-    /// Indicates that the API key is read from a credentials file managed by the local tool configuration.
-    /// </summary>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='faa029c5d2744cf9']/documentation/*" />
     CredentialsFile
 }
 
-/// <summary>
-/// Defines storage for per-provider LLM API keys, persisted at <see cref="FilePath"/>, with operations to read, check, set, clear, and enumerate configured providers.
-/// </summary>
+/// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='348a4b6d0ca242f8']/documentation/*" />
 public interface ICredentialsStore
 {
-    /// <summary>Gets the file system path of the file that backs this credentials store.</summary>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='1b00eeb229c44f48']/documentation/*" />
     string FilePath { get; }
 
-    /// <summary>
-    /// Returns the API key stored for <paramref name="provider"/>, or <see langword="null"/> if no key is available for that provider.
-    /// </summary>
-    /// <param name="provider">The LLM provider whose API key to retrieve.</param>
-    /// <returns>
-    /// The stored API key for <paramref name="provider"/>, or <see langword="null"/> if none is stored.
-    /// </returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='89f3d17a0a224906']/documentation/*" />
     string? TryGetApiKey(LlmProviderKind provider);
 
-    /// <summary>Determines whether an API key is stored for the specified <paramref name="provider"/>.</summary>
-    /// <param name="provider">The LLM provider to check for a stored API key.</param>
-    /// <returns>
-    /// <see langword="true"/> if an API key is stored for <paramref name="provider"/>; otherwise, <see langword="false"/>.
-    /// </returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='a5b6280bb535485e']/documentation/*" />
     bool HasApiKey(LlmProviderKind provider);
 
-    /// <summary>
-    /// Returns the LLM provider kinds that currently have stored credentials in the credentials store.
-    /// </summary>
-    /// <returns>The <see cref="LlmProviderKind"/> values for which credentials are configured.</returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='ddaf2adadc27432f']/documentation/*" />
     IReadOnlyList<LlmProviderKind> ListConfiguredProviders();
 
-    /// <summary>Stores the API key used to authenticate requests to the specified LLM provider.</summary>
-    /// <param name="provider">
-    /// The <see cref="ReScribe.Core.Models.LlmProviderKind"/> identifying the provider whose key is set.
-    /// </param>
-    /// <param name="apiKey">The API key to store for <paramref name="provider"/>.</param>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='110f02045dd24843']/documentation/*" />
     void SetApiKey(LlmProviderKind provider, string apiKey);
 
-    /// <summary>
-    /// Clears the stored API key for the specified <paramref name="provider"/> from the credentials store.
-    /// </summary>
-    /// <param name="provider">The LLM provider whose API key is to be cleared.</param>
-    /// <returns><see langword="true"/> if a stored API key was cleared; otherwise, <see langword="false"/>.</returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='9062df6a640f4f3f']/documentation/*" />
     bool ClearApiKey(LlmProviderKind provider);
 
-    /// <summary>Removes all stored credentials from the credentials store.</summary>
-    /// <returns>The number of credentials that were removed.</returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='83960e7b7e174842']/documentation/*" />
     int ClearAll();
 }
 
-/// <summary>
-/// A read-only <see cref="ICredentialsStore"/> implementation that never stores or returns API keys. <see cref="FilePath"/> is empty, <see cref="TryGetApiKey"/> and lookups report no key, <see cref="ListConfiguredProviders"/> returns an empty list, and <see cref="SetApiKey"/> throws <see cref="NotSupportedException"/>. Use <see cref="Instance"/> to obtain the shared instance.
-/// </summary>
+/// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='dc260ed2b5e64e61']/documentation/*" />
 public sealed class EmptyCredentialsStore : ICredentialsStore
 {
-    /// <summary>
-    /// Gets the shared singleton instance of <see cref="EmptyCredentialsStore"/>, which represents a credentials store that contains no credentials.
-    /// </summary>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='206316dbe63045b9']/documentation/*" />
     public static EmptyCredentialsStore Instance { get; } = new();
 
-    /// <summary>
-    /// Returns an empty string as the file path, indicating that no credentials file is associated with this store.
-    /// </summary>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='8b820f1842564a45']/documentation/*" />
     public string FilePath => string.Empty;
 
-    /// <summary>
-    /// Always returns <see langword="null"/>, indicating that no API key is stored for <paramref name="provider"/>.
-    /// </summary>
-    /// <param name="provider">The LLM provider whose API key is requested. The value is not inspected.</param>
-    /// <returns>Always <see langword="null"/>.</returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='8fb9476ecffd4ca7']/documentation/*" />
     public string? TryGetApiKey(LlmProviderKind provider) => null;
 
-    /// <summary>
-    /// Always reports that no API key is stored for <paramref name="provider"/>, regardless of the provider specified.
-    /// </summary>
-    /// <param name="provider">The LLM provider whose API key presence is checked.</param>
-    /// <returns>Always <see langword="false"/>.</returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='0f58cd9a2ae04093']/documentation/*" />
     public bool HasApiKey(LlmProviderKind provider) => false;
 
-    /// <summary>
-    /// Returns an empty list of configured LLM providers, indicating that this store holds no provider credentials.
-    /// </summary>
-    /// <returns>
-    /// An empty <see cref="System.Collections.Generic.IReadOnlyList{T}"/> of <see cref="LlmProviderKind"/> values.
-    /// </returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='a055b626f4174de9']/documentation/*" />
     public IReadOnlyList<LlmProviderKind> ListConfiguredProviders() => [];
 
-    /// <summary>
-    /// Always throws <see cref="System.NotSupportedException"/> because this store is read-only and does not persist credentials.
-    /// </summary>
-    /// <param name="provider">
-    /// The LLM provider whose API key would be set. The value is not used because the operation always throws.
-    /// </param>
-    /// <param name="apiKey">
-    /// The API key that would be stored. The value is not used because the operation always throws.
-    /// </param>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='541888b979384624']/documentation/*" />
     public void SetApiKey(LlmProviderKind provider, string apiKey) =>
         throw new NotSupportedException("EmptyCredentialsStore is read-only.");
 
-    /// <summary>
-    /// Always returns <see langword="false"/> and does not remove any stored API key, since this store holds no credentials.
-    /// </summary>
-    /// <param name="provider">The LLM provider whose API key would be cleared; the value is not used.</param>
-    /// <returns>Always <see langword="false"/>, indicating that no API key was cleared.</returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='eafcda076fdc492e']/documentation/*" />
     public bool ClearApiKey(LlmProviderKind provider) => false;
 
-    /// <summary>
-    /// Clears all stored credentials and reports zero entries removed, as this empty store holds no credentials.
-    /// </summary>
-    /// <returns>The number of credentials removed, which is always <c>0</c>.</returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='088899a152a44bd0']/documentation/*" />
     public int ClearAll() => 0;
 }
 
-/// <summary>
-/// File-backed implementation of <see cref="ICredentialsStore"/> that persists per-provider LLM API keys in a TOML file at <see cref="FilePath"/>. The constructor throws <see cref="ArgumentException"/> if <c>filePath</c> is <see langword="null"/>, empty, or whitespace, and stores its full path. <see cref="SetApiKey"/> trims the key and throws <see cref="ConfigurationException"/> if it is empty, and reads of a malformed or unsupported credentials file throw <see cref="ConfigurationException"/>.
-/// </summary>
+/// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='ea5c6d6994eb4078']/documentation/*" />
 public sealed class FileCredentialsStore : ICredentialsStore
 {
-    /// <summary>
-    /// Specifies the schema version number written to and expected in credentials store files managed by <see cref="FileCredentialsStore"/>.
-    /// </summary>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='08a2a5165a124be6']/documentation/*" />
     public const int CurrentSchemaVersion = 1;
-    /// <summary>
-    /// The file name, <c>credentials.toml</c>, used for the credentials file stored by <see cref="FileCredentialsStore"/>.
-    /// </summary>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='d20a53901cbd441d']/documentation/*" />
     public const string FileName = "credentials.toml";
 
     private readonly string _filePath;
 
-    /// <summary>
-    /// Creates a credentials store that persists to the file at the absolute form of <paramref name="filePath"/>. Throws <see cref="ArgumentException"/> if <paramref name="filePath"/> is <see langword="null"/>, empty, or consists only of white-space characters.
-    /// </summary>
-    /// <param name="filePath">
-    /// The path of the credentials file, resolved to its full path when the store is created. Must not be <see langword="null"/>, empty, or white space.
-    /// </param>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='6cb8c59cdedb4d5a']/documentation/*" />
     public FileCredentialsStore(string filePath)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(filePath);
         _filePath = Path.GetFullPath(filePath);
     }
 
-    /// <summary>
-    /// Gets the full path of the credentials file used by this store, as resolved when the store was created.
-    /// </summary>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='68daace4e0a245cf']/documentation/*" />
     public string FilePath => _filePath;
 
-    /// <summary>
-    /// Creates a <see cref="FileCredentialsStore"/> that persists to the default ReScribe credentials file path resolved from <paramref name="userHomeOverride"/> and <paramref name="env"/>.
-    /// </summary>
-    /// <param name="userHomeOverride">
-    /// An optional home directory that replaces the system user profile when non-whitespace; <see langword="null"/> or whitespace uses the system default.
-    /// </param>
-    /// <param name="env">
-    /// The environment reader used to resolve the default path, or <see langword="null"/> to use the process environment.
-    /// </param>
-    /// <returns>A credentials store bound to the resolved default credentials file path.</returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='0b402e2bcd9d4941']/documentation/*" />
     public static FileCredentialsStore CreateDefault(
         string? userHomeOverride = null,
         IEnvironmentReader? env = null) =>
         new(ResolveDefaultFilePath(userHomeOverride, env));
 
-    /// <summary>
-    /// Resolves the platform-specific file path for the ReScribe credentials file, using <paramref name="userHomeOverride"/> as the home directory when it is non-whitespace. On Windows the path is under the application data folder, and on other platforms it honors <c>XDG_CONFIG_HOME</c> when no home override is supplied, otherwise it falls back to <c>~/.config/rescribe</c> under the user home. Throws <see cref="ConfigurationException"/> if the application data folder (Windows) or the user home directory (non-Windows) cannot be resolved.
-    /// </summary>
-    /// <param name="userHomeOverride">
-    /// An optional home directory path that replaces the system user profile or application data location when non-whitespace; <see langword="null"/> or whitespace uses the system default.
-    /// </param>
-    /// <param name="env">
-    /// The environment reader used to read <c>XDG_CONFIG_HOME</c> on non-Windows platforms, or <see langword="null"/> to use the process environment.
-    /// </param>
-    /// <returns>The full path to the <c>credentials.toml</c> file in the ReScribe configuration directory.</returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='3cf08a962f77496a']/documentation/*" />
     public static string ResolveDefaultFilePath(
         string? userHomeOverride = null,
         IEnvironmentReader? env = null)
@@ -233,13 +138,7 @@ public sealed class FileCredentialsStore : ICredentialsStore
         return Path.Combine(home, ".config", "rescribe", FileName);
     }
 
-    /// <summary>
-    /// Returns the configured API key for <paramref name="provider"/> from the credentials file, or <see langword="null"/> if no key is stored for that provider or the stored key is empty or whitespace. Throws <see cref="ConfigurationException"/> if the credentials file is malformed or has an unsupported schema version.
-    /// </summary>
-    /// <param name="provider">The LLM provider whose API key to retrieve.</param>
-    /// <returns>
-    /// The trimmed API key for <paramref name="provider"/>, or <see langword="null"/> if no usable key is available.
-    /// </returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='a2e17f8bd3704ef4']/documentation/*" />
     public string? TryGetApiKey(LlmProviderKind provider)
     {
         var entries = LoadMap();
@@ -248,10 +147,10 @@ public sealed class FileCredentialsStore : ICredentialsStore
             : null;
     }
 
-    /// <inheritdoc/>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='b3fe50aef3174c5b']/documentation/*" />
     public bool HasApiKey(LlmProviderKind provider) => TryGetApiKey(provider) is not null;
 
-    /// <inheritdoc/>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='fca186dbea3b4451']/documentation/*" />
     public IReadOnlyList<LlmProviderKind> ListConfiguredProviders()
     {
         var entries = LoadMap();
@@ -260,13 +159,7 @@ public sealed class FileCredentialsStore : ICredentialsStore
             .ToArray();
     }
 
-    /// <summary>
-    /// Stores the trimmed API key for <paramref name="provider"/> in the credentials file, replacing any existing key for that provider. Throws <see cref="ConfigurationException"/> if the trimmed key is empty or whitespace-only.
-    /// </summary>
-    /// <param name="provider">The <see cref="ReScribe.Core.Models.LlmProviderKind"/> whose key is set.</param>
-    /// <param name="apiKey">
-    /// The API key to store. Leading and trailing whitespace is removed before storage. A <see langword="null"/> value is treated as empty and throws <see cref="ConfigurationException"/>.
-    /// </param>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='b3b0fc68ef7a4556']/documentation/*" />
     public void SetApiKey(LlmProviderKind provider, string apiKey)
     {
         var trimmed = apiKey?.Trim();
@@ -280,13 +173,7 @@ public sealed class FileCredentialsStore : ICredentialsStore
         SaveMapAtomic(entries);
     }
 
-    /// <summary>
-    /// Removes the stored API key for <paramref name="provider"/> from the credentials file. If no entries remain afterward, the file is deleted; otherwise the file is atomically rewritten with the remaining entries. Throws <see cref="ConfigurationException"/> if the existing credentials file is malformed.
-    /// </summary>
-    /// <param name="provider">The provider whose API key should be removed.</param>
-    /// <returns>
-    /// <see langword="true"/> if an API key for <paramref name="provider"/> was found and removed; otherwise, <see langword="false"/>, including when the credentials file does not exist.
-    /// </returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='600969a333bc4a7f']/documentation/*" />
     public bool ClearApiKey(LlmProviderKind provider)
     {
         if (!File.Exists(_filePath))
@@ -312,12 +199,7 @@ public sealed class FileCredentialsStore : ICredentialsStore
         return true;
     }
 
-    /// <summary>
-    /// Deletes the credentials file at the configured path and returns the number of provider entries it contained. Throws <see cref="ConfigurationException"/> if the existing file is malformed or fails schema validation, in which case the file is not deleted.
-    /// </summary>
-    /// <returns>
-    /// The number of provider entries that were in the deleted file, or <c>0</c> if the file did not exist.
-    /// </returns>
+    /// <include file="CredentialsStore.rescribe.xml" path="doc/members/member[@id='79d85d4586a9401e']/documentation/*" />
     public int ClearAll()
     {
         if (!File.Exists(_filePath))

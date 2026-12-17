@@ -1,0 +1,203 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="bde1fe54fc2b4e37" name="T:ReScribe.Core.Models.DiagnosticFamily">
+      <signature>enum ReScribe.Core.Models.DiagnosticFamily</signature>
+      <documentation>
+        <summary>
+        Identifies the category of a ReScribe diagnostic finding: <c>Semantic</c> for meaning or content issues, <c>Policy</c> for documentation policy violations, <c>Structural</c> for XML structure problems, <c>Inheritance</c> for inheritdoc and override-related issues, and <c>Operational</c> for tool execution failures.
+        </summary>
+      </documentation>
+    </member>
+    <member id="b03e7b6a85514be2" name="F:ReScribe.Core.Models.DiagnosticFamily.Semantic">
+      <signature>ReScribe.Core.Models.DiagnosticFamily.Semantic</signature>
+      <documentation>
+        <summary>
+        Identifies diagnostics that report semantic-level findings, such as mismatches between documentation and the member's declared signature or behavior.
+        </summary>
+      </documentation>
+    </member>
+    <member id="8b0958aa216f4e24" name="F:ReScribe.Core.Models.DiagnosticFamily.Policy">
+      <signature>ReScribe.Core.Models.DiagnosticFamily.Policy</signature>
+      <documentation>
+        <summary>
+        Identifies the policy category that a diagnostic family belongs to, used to group related diagnostics for filtering and reporting.
+        </summary>
+      </documentation>
+    </member>
+    <member id="a2f2c2d2ac094981" name="F:ReScribe.Core.Models.DiagnosticFamily.Structural">
+      <signature>ReScribe.Core.Models.DiagnosticFamily.Structural</signature>
+      <documentation>
+        <summary>
+        Identifies diagnostics that report structural problems in the XML documentation, such as missing or malformed required sections for a member.
+        </summary>
+      </documentation>
+    </member>
+    <member id="59999fda0c754b04" name="F:ReScribe.Core.Models.DiagnosticFamily.Inheritance">
+      <signature>ReScribe.Core.Models.DiagnosticFamily.Inheritance</signature>
+      <documentation>
+        <summary>Diagnostic family for findings about type inheritance and base-member contract conformance.</summary>
+      </documentation>
+    </member>
+    <member id="2a32167487144830" name="F:ReScribe.Core.Models.DiagnosticFamily.Operational">
+      <signature>ReScribe.Core.Models.DiagnosticFamily.Operational</signature>
+      <documentation>
+        <summary>
+        Identifies diagnostics in the operational category, which report run-time or environment-related problems rather than defects in the documented member's structure.
+        </summary>
+      </documentation>
+    </member>
+    <member id="da7bda5449934360" name="T:ReScribe.Core.Models.DiagnosticDescriptor">
+      <signature>record ReScribe.Core.Models.DiagnosticDescriptor(string Id, ReScribe.Core.Models.DiagnosticFamily Family, string Title, int DefaultExitCode)</signature>
+      <documentation>
+        <summary>
+        Describes a diagnostic rule by its identifier, <see cref="DiagnosticFamily"/>, title, and default process exit code.
+        </summary>
+        <param name="Id"><para>The unique identifier of the diagnostic.</para></param>
+        <param name="Family"><para>The <see cref="DiagnosticFamily"/> that the diagnostic belongs to.</para></param>
+        <param name="Title"><para>The short human-readable title of the diagnostic.</para></param>
+        <param name="DefaultExitCode"><para>The process exit code associated with the diagnostic by default.</para></param>
+      </documentation>
+    </member>
+    <member id="1d537a0956b8483a" name="T:ReScribe.Core.Models.DiagnosticCatalog">
+      <signature>class ReScribe.Core.Models.DiagnosticCatalog</signature>
+      <documentation>
+        <summary>
+        Provides the catalog of named diagnostic descriptors emitted by ReScribe, including their identifiers, families, and titles, and enumerates them through <see cref="All"/>. Use <see cref="TryGetById(string, out DiagnosticDescriptor)"/> to resolve a diagnostic by identifier case-insensitively and <see cref="IsOperational(string)"/> to test whether an identifier belongs to the operational family.
+        </summary>
+      </documentation>
+    </member>
+    <member id="326d5a40913f408e" name="P:ReScribe.Core.Models.DiagnosticCatalog.ContradictedClaim">
+      <signature>public static ReScribe.Core.Models.DiagnosticDescriptor ReScribe.Core.Models.DiagnosticCatalog.ContradictedClaim { get; }</signature>
+      <documentation>
+        <summary>
+        Diagnostic descriptor for rule <c>RS1001</c>, the contradicted behavioral claim rule, in the <see cref="DiagnosticFamily"/>.Semantic family with default exit code <c>1</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="9ea4a9d1cc4e4b7a" name="P:ReScribe.Core.Models.DiagnosticCatalog.MissingRequiredSection">
+      <signature>public static ReScribe.Core.Models.DiagnosticDescriptor ReScribe.Core.Models.DiagnosticCatalog.MissingRequiredSection { get; }</signature>
+      <documentation>
+        <summary>
+        Diagnostic descriptor for the <c>RS2001</c> rule, reporting a missing required documentation section in the <c>Policy</c> family with a default exit code of <c>1</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="a13f537115f143a2" name="P:ReScribe.Core.Models.DiagnosticCatalog.ProhibitedSectionPresent">
+      <signature>public static ReScribe.Core.Models.DiagnosticDescriptor ReScribe.Core.Models.DiagnosticCatalog.ProhibitedSectionPresent { get; }</signature>
+      <documentation>
+        <summary>
+        Describes the RS2002 diagnostic rule reported when a documentation section that is prohibited by policy is present in a member's XML documentation.
+        </summary>
+      </documentation>
+    </member>
+    <member id="d8a56543682248dd" name="P:ReScribe.Core.Models.DiagnosticCatalog.ObsoleteOrInvalidTag">
+      <signature>public static ReScribe.Core.Models.DiagnosticDescriptor ReScribe.Core.Models.DiagnosticCatalog.ObsoleteOrInvalidTag { get; }</signature>
+      <documentation>
+        <summary>
+        Diagnostic descriptor for rule <c>RS2003</c>, reporting use of an obsolete or invalid managed documentation tag, in the <see cref="DiagnosticFamily.Structural"/> family with a default exit code of <c>1</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="289bbbd42ade4389" name="P:ReScribe.Core.Models.DiagnosticCatalog.MalformedXml">
+      <signature>public static ReScribe.Core.Models.DiagnosticDescriptor ReScribe.Core.Models.DiagnosticCatalog.MalformedXml { get; }</signature>
+      <documentation>
+        <summary>
+        Diagnostic descriptor for rule <c>RS2004</c>, reporting that an existing XML documentation block is malformed. Its default exit code is <c>1</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="e2acf531a99d4f3d" name="P:ReScribe.Core.Models.DiagnosticCatalog.AmbiguousInheritDoc">
+      <signature>public static ReScribe.Core.Models.DiagnosticDescriptor ReScribe.Core.Models.DiagnosticCatalog.AmbiguousInheritDoc { get; }</signature>
+      <documentation>
+        <summary>
+        Diagnostic descriptor for the <c>RS2005</c> rule, which reports an ambiguous inheritdoc target, in the <see cref="DiagnosticFamily.Inheritance"/> family with a default exit code of <c>1</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="47cd3144dda44755" name="P:ReScribe.Core.Models.DiagnosticCatalog.UnresolvedInheritDoc">
+      <signature>public static ReScribe.Core.Models.DiagnosticDescriptor ReScribe.Core.Models.DiagnosticCatalog.UnresolvedInheritDoc { get; }</signature>
+      <documentation>
+        <summary>
+        Diagnostic descriptor for the <c>RS2006</c> rule, which reports an unresolved <c>inheritdoc</c> target and belongs to <see cref="ReScribe.Core.Models.DiagnosticFamily.Inheritance"/>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="946947759a064918" name="P:ReScribe.Core.Models.DiagnosticCatalog.DuplicatePartialSummary">
+      <signature>public static ReScribe.Core.Models.DiagnosticDescriptor ReScribe.Core.Models.DiagnosticCatalog.DuplicatePartialSummary { get; }</signature>
+      <documentation>
+        <summary>
+        Diagnostic descriptor for the duplicate summary rule <c>RS2007</c>, which flags a <c>&lt;summary&gt;</c> repeated across partial type declarations. Its family is <see cref="DiagnosticFamily.Structural"/> and its default exit code is <c>1</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="21a88595b5b64156" name="P:ReScribe.Core.Models.DiagnosticCatalog.ConfigurationError">
+      <signature>public static ReScribe.Core.Models.DiagnosticDescriptor ReScribe.Core.Models.DiagnosticCatalog.ConfigurationError { get; }</signature>
+      <documentation>
+        <summary>
+        Diagnostic descriptor for configuration or invocation errors, identified as <c>RS9001</c> with the <see cref="DiagnosticFamily"/> operational family and a default exit code of <c>2</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="30530a63dcf94ede" name="P:ReScribe.Core.Models.DiagnosticCatalog.WorkspaceLoadFailure">
+      <signature>public static ReScribe.Core.Models.DiagnosticDescriptor ReScribe.Core.Models.DiagnosticCatalog.WorkspaceLoadFailure { get; }</signature>
+      <documentation>
+        <summary>
+        Diagnostic descriptor for workspace, restore, or project load failures, identified as <c>RS9002</c> with the <c>Operational</c> family and a default exit code of <c>2</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="8ffe858504a24ba1" name="P:ReScribe.Core.Models.DiagnosticCatalog.AnalysisOrProviderFailure">
+      <signature>public static ReScribe.Core.Models.DiagnosticDescriptor ReScribe.Core.Models.DiagnosticCatalog.AnalysisOrProviderFailure { get; }</signature>
+      <documentation>
+        <summary>
+        Diagnostic descriptor for the operational failure rule <c>RS9003</c>, raised when LLM analysis or the underlying provider fails; it belongs to the <see cref="DiagnosticFamily.Operational"/> family and has a default exit code of <c>2</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="6288fd3d283246ef" name="P:ReScribe.Core.Models.DiagnosticCatalog.PostEditVerificationFailure">
+      <signature>public static ReScribe.Core.Models.DiagnosticDescriptor ReScribe.Core.Models.DiagnosticCatalog.PostEditVerificationFailure { get; }</signature>
+      <documentation>
+        <summary>
+        Diagnostic descriptor for the post-edit verification gate failure, identified as <c>RS9004</c>, in the <see cref="DiagnosticFamily.Operational"/> family, with default exit code <c>2</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="6d93cd3f74634749" name="P:ReScribe.Core.Models.DiagnosticCatalog.All">
+      <signature>public static System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Models.DiagnosticDescriptor&gt; ReScribe.Core.Models.DiagnosticCatalog.All { get; }</signature>
+      <documentation>
+        <summary>
+        Gets the ordered catalog of all predefined <see cref="DiagnosticDescriptor"/> rules used by ReScribe, in the order they are declared in <see cref="DiagnosticCatalog"/>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="632ae71722d04f82" name="M:ReScribe.Core.Models.DiagnosticCatalog.TryGetById(System.String,ReScribe.Core.Models.DiagnosticDescriptor@)">
+      <signature>public static bool ReScribe.Core.Models.DiagnosticCatalog.TryGetById(string id, out ReScribe.Core.Models.DiagnosticDescriptor? descriptor)</signature>
+      <documentation>
+        <summary>
+        Looks up a diagnostic descriptor by its identifier using case-insensitive ordinal matching, and returns <see langword="true"/> if a match is found.
+        </summary>
+        <param name="id">The diagnostic identifier to look up. Matching ignores case.</param>
+        <param name="descriptor">
+        When this method returns, contains the matching <see cref="DiagnosticDescriptor"/> if found; otherwise, <see langword="null"/>.
+        </param>
+        <returns>
+        <see langword="true"/> if a diagnostic with the specified identifier exists in the catalog; otherwise, <see langword="false"/>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="c18abda7ff394e3a" name="M:ReScribe.Core.Models.DiagnosticCatalog.IsOperational(System.String)">
+      <signature>public static bool ReScribe.Core.Models.DiagnosticCatalog.IsOperational(string id)</signature>
+      <documentation>
+        <summary>
+        Returns <see langword="true"/> if the diagnostic identified by <paramref name="id"/> is in the catalog and belongs to <see cref="T:ReScribe.Core.Models.DiagnosticFamily"/> <c>Operational</c>; otherwise, <see langword="false"/>. Lookup is case-insensitive.
+        </summary>
+        <param name="id">
+        The diagnostic identifier to look up, matched using ordinal, case-insensitive comparison.
+        </param>
+        <returns>
+        <see langword="true"/> if a catalog diagnostic with the specified identifier has the operational family; otherwise, <see langword="false"/>.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

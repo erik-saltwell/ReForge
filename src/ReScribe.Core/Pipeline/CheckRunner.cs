@@ -7,6 +7,7 @@ using ReScribe.Core.Analysis;
 using ReScribe.Core.Caching;
 using ReScribe.Core.Canonicalization;
 using ReScribe.Core.Config;
+using ReScribe.Core.Sidecars;
 using ReScribe.Core.Context;
 using ReScribe.Core.Llm;
 using ReScribe.Core.Models;
@@ -15,23 +16,13 @@ using ReScribe.Core.Workspace;
 
 namespace ReScribe.Core.Pipeline;
 
-/// <summary>
-/// Runs the structural and semantic documentation check over a loaded workspace, returning a <see cref="RunReport"/> with the collected findings, operational errors, and run summary. Structural findings are always reported, while semantic analysis runs only when <paramref name="chatClientFactory"/> is supplied and cancellation is reported as an incomplete run rather than thrown. Throws <see cref="ArgumentNullException"/> if <paramref name="workspace"/> or <paramref name="configResolver"/> is <see langword="null"/>.
-/// </summary>
+/// <include file="CheckRunner.rescribe.xml" path="doc/members/member[@id='2f95272565e44019']/documentation/*" />
 public sealed class CheckRunner
 {
     private readonly MemberCollector _memberCollector;
     private readonly ContextPacketBuilder _packetBuilder;
 
-    /// <summary>
-    /// Creates a check runner that uses <paramref name="memberCollector"/> to collect target members and <paramref name="packetBuilder"/> to build context packets. When an argument is <see langword="null"/>, a default instance is created for it.
-    /// </summary>
-    /// <param name="memberCollector">
-    /// The member collector to use, or <see langword="null"/> to use a default <see cref="MemberCollector"/> instance.
-    /// </param>
-    /// <param name="packetBuilder">
-    /// The context packet builder to use, or <see langword="null"/> to use a default <see cref="ContextPacketBuilder"/> instance.
-    /// </param>
+    /// <include file="CheckRunner.rescribe.xml" path="doc/members/member[@id='b4e5e03c4499425a']/documentation/*" />
     public CheckRunner(
         MemberCollector? memberCollector = null,
         ContextPacketBuilder? packetBuilder = null)
@@ -40,31 +31,7 @@ public sealed class CheckRunner
         _packetBuilder = packetBuilder ?? new ContextPacketBuilder();
     }
 
-    /// <summary>
-    /// Collects structural findings from <paramref name="workspace"/> and, when <paramref name="chatClientFactory"/> is supplied, runs semantic claim analysis on members with managed existing documentation. Throws <see cref="ArgumentNullException"/> if <paramref name="workspace"/> or <paramref name="configResolver"/> is <see langword="null"/>. Cancellation does not propagate as an exception; it is reported as an operational error and the report is marked incomplete.
-    /// </summary>
-    /// <param name="workspace">The loaded workspace whose members and target documents are checked.</param>
-    /// <param name="configResolver">
-    /// The resolver supplying project and LLM settings used for collection and semantic analysis.
-    /// </param>
-    /// <param name="chatClientFactory">
-    /// Factory invoked once to create the chat client for semantic analysis. When <see langword="null"/>, semantic analysis is skipped.
-    /// </param>
-    /// <param name="cacheStore">
-    /// Optional cache store used for manual-edit checks and usage run recording. When <see langword="null"/>, neither occurs.
-    /// </param>
-    /// <param name="affirmationsStore">
-    /// Optional store whose expired affirmation reasons are added to the analysis context of affected members.
-    /// </param>
-    /// <param name="progress">
-    /// Optional progress reporter notified of stages and member completion. When <see langword="null"/>, progress is not reported.
-    /// </param>
-    /// <param name="cancellationToken">
-    /// Token that cancels collection and analysis. Cancellation yields a report with <c>Complete</c> set to <see langword="false"/>.
-    /// </param>
-    /// <returns>
-    /// A run report containing findings sorted by file, line, column, diagnostic ID, and message, operational errors sorted by file, member, and diagnostic ID, and summary counts. <c>Complete</c> is <see langword="false"/> when the run was cancelled or any operational error occurred.
-    /// </returns>
+    /// <include file="CheckRunner.rescribe.xml" path="doc/members/member[@id='95fe38bcd3fe42f4']/documentation/*" />
     public async Task<RunReport> RunAsync(
         LoadedWorkspace workspace,
         ConfigResolver configResolver,
@@ -76,6 +43,10 @@ public sealed class CheckRunner
     {
         ArgumentNullException.ThrowIfNull(workspace);
         ArgumentNullException.ThrowIfNull(configResolver);
+
+        var sidecars = await SidecarSession.OpenAsync(workspace.Solution, workspace.TargetDocuments.Select(t => t.Document.Id),
+            configResolver.ProjectConfig, cancellationToken).ConfigureAwait(false);
+        workspace = await sidecars.ExpandedWorkspaceAsync(workspace, cancellationToken).ConfigureAwait(false);
 
         var reporter = progress ?? NullProgressReporter.Instance;
         var findings = new ConcurrentBag<FindingItem>();
@@ -243,7 +214,7 @@ public sealed class CheckRunner
             reporter.Finish();
         }
 
-        var sortedFindings = findings.ToList();
+        var sortedFindings = findings.Select(sidecars.Locate).ToList();
         sortedFindings.Sort((a, b) =>
         {
             var cmp = StringComparer.Ordinal.Compare(a.File, b.File);

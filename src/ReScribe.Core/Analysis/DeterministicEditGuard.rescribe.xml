@@ -1,0 +1,61 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="dbda65b348a842b2" name="T:ReScribe.Core.Analysis.GuardedEditOutcome">
+      <signature>record ReScribe.Core.Analysis.GuardedEditOutcome(ReScribe.Core.Llm.ProposedDocEdit ProposedEdit, bool Allowed, ReScribe.Core.Models.AppliedEditCategory Category, string Reason)</signature>
+      <documentation>
+        <summary>
+        Represents the result of evaluating a proposed documentation edit against the guard policy, indicating whether the edit is permitted and why.
+        </summary>
+        <param name="ProposedEdit"><para>The documentation edit that was evaluated.</para></param>
+        <param name="Allowed"><para>
+        <see langword="true"/> if the proposed edit is permitted to be applied; otherwise, <see langword="false"/>.
+        </para></param>
+        <param name="Category"><para>The category assigned to the applied edit.</para></param>
+        <param name="Reason"><para>A text explanation of the guard decision.</para></param>
+      </documentation>
+    </member>
+    <member id="85e71d1c4245457b" name="T:ReScribe.Core.Analysis.EditGuardEvaluation">
+      <signature>record ReScribe.Core.Analysis.EditGuardEvaluation(System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Editing.ApprovedSpanEdit&gt; ApprovedEdits, System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Models.FindingItem&gt; Findings, System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Analysis.GuardedEditOutcome&gt; Decisions)</signature>
+      <documentation>
+        <summary>
+        Represents the outcome of evaluating proposed span edits against edit guard rules, carrying the approved edits, the findings raised during evaluation, and the per-edit guard decisions.
+        </summary>
+        <param name="ApprovedEdits"><para>The span edits that passed evaluation.</para></param>
+        <param name="Findings"><para>The findings raised during evaluation.</para></param>
+        <param name="Decisions"><para>The guard decision recorded for each evaluated edit.</para></param>
+      </documentation>
+    </member>
+    <member id="45de9744903f4592" name="T:ReScribe.Core.Analysis.DeterministicEditGuard">
+      <signature>class ReScribe.Core.Analysis.DeterministicEditGuard</signature>
+      <documentation>
+        <summary>
+        Decides which proposed documentation edits for a member may be applied, withholding edits that are unsupported, unmanaged, no-op, contract changes, or that target contradicted elements unless <c>allowUnsafe</c> is <see langword="true"/>. Also produces RS1001 contradiction findings for Contradicted claims that are not resolved by an allowed edit.
+        </summary>
+      </documentation>
+    </member>
+    <member id="1c70d713cbcf4815" name="M:ReScribe.Core.Analysis.DeterministicEditGuard.Evaluate(ReScribe.Core.Models.TargetMember,ReScribe.Core.Llm.AnalyzeDocResponse,System.Boolean,System.Boolean,System.Collections.Generic.ISet{System.String})">
+      <signature>public ReScribe.Core.Analysis.EditGuardEvaluation ReScribe.Core.Analysis.DeterministicEditGuard.Evaluate(ReScribe.Core.Models.TargetMember member, ReScribe.Core.Llm.AnalyzeDocResponse analysis, bool allowUnsafe, bool isCheckOnly = false, System.Collections.Generic.ISet&lt;string&gt;? existingRunFindingIds = null)</signature>
+      <documentation>
+        <summary>
+        Evaluates the proposed edits and Contradicted claims in <paramref name="analysis"/> against the guard rules for <paramref name="member"/>, producing approved span edits, RS1001 contradicted-claim findings, and per-edit decisions. Throws <see cref="ArgumentNullException"/> if <paramref name="member"/> or <paramref name="analysis"/> is <see langword="null"/>, or <see cref="InvalidOperationException"/> if a proposed edit has an action other than add_section, update_section, or remove_section and is allowed by the guard rules. When <paramref name="isCheckOnly"/> is <see langword="true"/>, no edits are evaluated or approved, and only findings are produced.
+        </summary>
+        <param name="member">
+        The target member whose managed elements, effective section policies, and declaration location are used to evaluate edits.
+        </param>
+        <param name="analysis">The analysis response containing the proposed edits and claims to evaluate.</param>
+        <param name="allowUnsafe">
+        When <see langword="true"/>, permits edits classified as unsafe or targeting Contradicted elements to be approved; when <see langword="false"/>, those edits are withheld.
+        </param>
+        <param name="isCheckOnly">
+        When <see langword="true"/>, skips edit evaluation and approval, so only findings for contradicted claims are produced.
+        </param>
+        <param name="existingRunFindingIds">
+        Finding IDs already issued in the current run, used to ensure generated finding IDs are unique.
+        </param>
+        <returns>
+        An <see cref="EditGuardEvaluation"/> containing the approved span edits, RS1001 findings for unresolved Contradicted claims, and the guard decision for each proposed edit. When <paramref name="isCheckOnly"/> is <see langword="true"/>, the approved edits and decisions are empty.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

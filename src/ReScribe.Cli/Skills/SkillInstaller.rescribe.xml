@@ -1,0 +1,177 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="768e0e754c364044" name="T:ReScribe.Cli.Skills.SkillInstallResult">
+      <signature>record ReScribe.Cli.Skills.SkillInstallResult(string TargetFilePath, string Version, bool OverwroteExisting)</signature>
+      <documentation>
+        <summary>
+        Represents the result of installing a skill file, identifying the written target path and skill version and whether an existing file was replaced.
+        </summary>
+        <param name="TargetFilePath"><para>The path of the skill file that was written.</para></param>
+        <param name="Version"><para>The version of the installed skill.</para></param>
+        <param name="OverwroteExisting"><para>
+        <see langword="true"/> if an existing file at <see cref="TargetFilePath"/> was replaced; otherwise, <see langword="false"/>.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="bf110bcf059c4530" name="T:ReScribe.Cli.Skills.SkillInstaller">
+      <signature>class ReScribe.Cli.Skills.SkillInstaller</signature>
+      <documentation>
+        <summary>
+        Provides static operations for installing the bundled <c>rescribe-review</c> agent skill markdown into project-scoped, custom, or user-level skill directories, and for detecting whether that skill is already installed.
+        </summary>
+      </documentation>
+    </member>
+    <member id="da84b70f72ef445f" name="F:ReScribe.Cli.Skills.SkillInstaller.SkillDirectoryName">
+      <signature>public const string ReScribe.Cli.Skills.SkillInstaller.SkillDirectoryName</signature>
+      <documentation>
+        <summary>
+        Gets the name of the directory, <c>rescribe-review</c>, under which the ReScribe review skill is installed.
+        </summary>
+      </documentation>
+    </member>
+    <member id="77f48fc57cd94d9a" name="F:ReScribe.Cli.Skills.SkillInstaller.SkillFileName">
+      <signature>public const string ReScribe.Cli.Skills.SkillInstaller.SkillFileName</signature>
+      <documentation>
+        <summary>
+        The file name, <c>SKILL.md</c>, used for the skill definition file written into an installed skill directory.
+        </summary>
+      </documentation>
+    </member>
+    <member id="9f9cee5ac79d45b0" name="M:ReScribe.Cli.Skills.SkillInstaller.GetCliVersion">
+      <signature>public static string ReScribe.Cli.Skills.SkillInstaller.GetCliVersion()</signature>
+      <documentation>
+        <summary>
+        Returns the assembly's informational version with any <c>+</c> build metadata suffix removed, falling back to the assembly version's first three components when no informational version is present.
+        </summary>
+        <returns>
+        The CLI version string derived from the containing assembly's <see cref="T:System.Reflection.AssemblyInformationalVersionAttribute"/>, or the first three components of its version, or <c>0.1.0</c> if neither is available.
+        </returns>
+      </documentation>
+    </member>
+    <member id="f94c6154d47448ce" name="M:ReScribe.Cli.Skills.SkillInstaller.RenderBundledSkillMarkdown(System.String)">
+      <signature>public static string ReScribe.Cli.Skills.SkillInstaller.RenderBundledSkillMarkdown(string? versionOverride = null)</signature>
+      <documentation>
+        <summary>
+        Returns the embedded <c>rescribe-review</c> skill markdown template with its version placeholder replaced by the supplied version or the CLI version. Throws <see cref="InvalidOperationException"/> if the embedded skill resource cannot be found.
+        </summary>
+        <param name="versionOverride">
+        The version to substitute for the version placeholder after trimming, or <see langword="null"/>, empty, or whitespace to use the CLI version.
+        </param>
+        <returns>
+        The skill markdown with every occurrence of the version placeholder replaced by the resolved version string.
+        </returns>
+      </documentation>
+    </member>
+    <member id="2bbd40991fe0467d" name="M:ReScribe.Cli.Skills.SkillInstaller.ResolveInstallFilePath(System.String,System.Boolean,System.String,System.String)">
+      <signature>public static string ReScribe.Cli.Skills.SkillInstaller.ResolveInstallFilePath(string workspaceRoot, bool projectScope, string? customBaseDir, string? userHomeOverride = null)</signature>
+      <documentation>
+        <summary>
+        Resolves the full path of the skill install file (<c>rescribe-review/SKILL.md</c>) under the skills directory selected by the scope and location arguments. Throws <see cref="ConfigurationException"/> if <paramref name="projectScope"/> is <see langword="true"/> and <paramref name="customBaseDir"/> is not blank, or if no user home directory can be determined for a user-scope install.
+        </summary>
+        <param name="workspaceRoot">
+        Workspace root directory. Used as the base for project-scoped installs and for resolving a relative <paramref name="customBaseDir"/>.
+        </param>
+        <param name="projectScope">
+        <see langword="true"/> to install under <c>.agents/skills</c> within <paramref name="workspaceRoot"/>; <see langword="false"/> to install under the user home directory. Cannot be combined with a non-blank <paramref name="customBaseDir"/>.
+        </param>
+        <param name="customBaseDir">
+        Optional base skills directory. Rooted paths are normalized as given; relative paths are resolved against <paramref name="workspaceRoot"/>. <see langword="null"/>, empty, or white-space values are ignored.
+        </param>
+        <param name="userHomeOverride">
+        Optional home directory used for user-scope installs in place of the user profile folder. Ignored when blank or when a project or custom location is used.
+        </param>
+        <returns>
+        The full file path to <c>SKILL.md</c> inside the resolved <c>rescribe-review</c> skill directory.
+        </returns>
+      </documentation>
+    </member>
+    <member id="8b4b1fe160f04bcf" name="M:ReScribe.Cli.Skills.SkillInstaller.ResolveInstallFilePaths(System.String,System.Boolean,System.String,System.String)">
+      <signature>public static System.Collections.Generic.IReadOnlyList&lt;string&gt; ReScribe.Cli.Skills.SkillInstaller.ResolveInstallFilePaths(string workspaceRoot, bool projectScope, string? customBaseDir, string? userHomeOverride = null)</signature>
+      <documentation>
+        <summary>
+        Returns the primary skill install file path from <see cref="ResolveInstallFilePath"/>, followed by <c>rescribe-review/SKILL.md</c> paths under the <c>.claude</c>, <c>.cursor</c>, and <c>.codex</c> agent directories that exist beneath the resolved root directory. Returns only the primary path when <paramref name="customBaseDir"/> is not blank. Throws <see cref="ConfigurationException"/> under the conditions documented by <see cref="ResolveInstallFilePath"/>.
+        </summary>
+        <param name="workspaceRoot">
+        Workspace root directory used as the root for project-scoped searches and for resolving a relative <paramref name="customBaseDir"/>.
+        </param>
+        <param name="projectScope">
+        <see langword="true"/> to search agent directories under the full path of <paramref name="workspaceRoot"/>; <see langword="false"/> to search under the user home directory.
+        </param>
+        <param name="customBaseDir">
+        Optional custom base skills directory. When not blank, only the primary path is returned and no agent directories are probed.
+        </param>
+        <param name="userHomeOverride">
+        Optional home directory used in place of the user profile folder for user-scope searches. Ignored when blank.
+        </param>
+        <returns>
+        Read-only list of full file paths to <c>SKILL.md</c>, with the primary path first and no duplicate entries.
+        </returns>
+      </documentation>
+    </member>
+    <member id="9b72fb5140af4df5" name="M:ReScribe.Cli.Skills.SkillInstaller.InstallAllAsync(System.String,System.Boolean,System.String,System.String,System.Threading.CancellationToken)">
+      <signature>public static System.Threading.Tasks.Task&lt;System.Collections.Generic.IReadOnlyList&lt;ReScribe.Cli.Skills.SkillInstallResult&gt;&gt; ReScribe.Cli.Skills.SkillInstaller.InstallAllAsync(string workspaceRoot, bool projectScope, string? customBaseDir, string? userHomeOverride = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))</signature>
+      <documentation>
+        <summary>
+        Installs the bundled <c>rescribe-review</c> skill markdown, rendered with the current CLI version, to every target path resolved by <see cref="ResolveInstallFilePaths"/> and returns one result per written file. Existing files at target paths are replaced, and missing parent directories are created.
+        </summary>
+        <param name="workspaceRoot">Workspace root directory used to resolve project-scoped install locations.</param>
+        <param name="projectScope">
+        <see langword="true"/> to install under the workspace root; <see langword="false"/> to install under the user home directory.
+        </param>
+        <param name="customBaseDir">
+        Optional custom base skills directory. When not blank, only the primary install path is written.
+        </param>
+        <param name="userHomeOverride">
+        Optional home directory used in place of the user profile folder for user-scope installs. Ignored when blank.
+        </param>
+        <param name="cancellationToken">
+        The token to monitor for cancellation requests during the write operations.
+        </param>
+        <returns>
+        Read-only list of <see cref="SkillInstallResult"/> values, one per target path in resolution order, each indicating whether an existing file was overwritten.
+        </returns>
+      </documentation>
+    </member>
+    <member id="d481520ed8eb4a91" name="M:ReScribe.Cli.Skills.SkillInstaller.InstallAsync(System.String,System.Boolean,System.String,System.String,System.Threading.CancellationToken)">
+      <signature>public static System.Threading.Tasks.Task&lt;ReScribe.Cli.Skills.SkillInstallResult&gt; ReScribe.Cli.Skills.SkillInstaller.InstallAsync(string workspaceRoot, bool projectScope, string? customBaseDir, string? userHomeOverride = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))</signature>
+      <documentation>
+        <summary>
+        Writes the bundled <c>rescribe-review</c> skill markdown to the install path resolved from the scope and location arguments, creating missing directories and replacing any existing file. Throws <see cref="ConfigurationException"/> if the scope and location arguments are invalid, as reported by path resolution.
+        </summary>
+        <param name="workspaceRoot">
+        The workspace root directory used as the base for project-scoped installs and for resolving a relative <paramref name="customBaseDir"/>.
+        </param>
+        <param name="projectScope">
+        <see langword="true"/> to install under <c>.agents/skills</c> within <paramref name="workspaceRoot"/>; <see langword="false"/> to install under the user home directory. Cannot be combined with a non-blank <paramref name="customBaseDir"/>.
+        </param>
+        <param name="customBaseDir">
+        Optional base skills directory. Relative paths are resolved against <paramref name="workspaceRoot"/>; <see langword="null"/>, empty, or white-space values are ignored.
+        </param>
+        <param name="userHomeOverride">
+        Optional home directory used for user-scope installs in place of the user profile folder. Ignored when blank or when a project or custom location is used.
+        </param>
+        <param name="cancellationToken">The token to monitor for cancellation requests during the file write.</param>
+        <returns>
+        A <see cref="SkillInstallResult"/> containing the written file path, the CLI version embedded in the skill, and whether an existing file was replaced.
+        </returns>
+      </documentation>
+    </member>
+    <member id="1e721ca732774370" name="M:ReScribe.Cli.Skills.SkillInstaller.IsAnySkillInstalled(System.String,System.String)">
+      <signature>public static bool ReScribe.Cli.Skills.SkillInstaller.IsAnySkillInstalled(string workspaceRoot, string? userHomeOverride = null)</signature>
+      <documentation>
+        <summary>
+        Returns <see langword="true"/> if a ReScribe skill file is installed under <paramref name="workspaceRoot"/> or under the user home directory, checking the workspace first. The home directory is <paramref name="userHomeOverride"/> when it is non-blank, otherwise the current user's profile folder. Throws <see cref="System.ArgumentNullException"/> if <paramref name="workspaceRoot"/> is <see langword="null"/>.
+        </summary>
+        <param name="workspaceRoot">
+        The workspace root directory to check. It is resolved to an absolute path before the check.
+        </param>
+        <param name="userHomeOverride">
+        An optional home directory to check instead of the current user's profile folder. Ignored when <see langword="null"/>, empty, or whitespace-only; otherwise resolved to an absolute path.
+        </param>
+        <returns>
+        <see langword="true"/> if a skill file is found under the workspace or home root; otherwise, <see langword="false"/>.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

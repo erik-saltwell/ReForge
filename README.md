@@ -10,7 +10,7 @@ ReForge is a suite of CLI tools and coding-agent skills. Each tool has its own d
 
 | Tool / Skill | Status | Description | Install | Documentation |
 | --- | --- | --- | --- | --- |
-| **ReScribe** | Available | Roslyn-verified C# XML documentation maintenance CLI and bundled `rescribe-review` agent skill. | `dotnet tool install -g ReScribe` | [ReScribe docs](docs/rescribe/README.md) |
+| **ReScribe** | Available | Maintains C# XML sidecars with standard compiler includes and bundled `rescribe-contracts` and `rescribe-review` agent skills. | `dotnet tool install -g ReScribe` | [ReScribe docs](docs/rescribe/README.md) |
 | **Unit test CLI** | Planned | Automated unit test generation for human-led code. | — | — |
 | **Spike & prototype skills** | Planned | Agent skills for targeted spikes, experiments, and throwaway prototypes. | — | — |
 | **Review & diagnosis skills** | Planned | Agent skills for functional code review and failure diagnosis. | — | — |

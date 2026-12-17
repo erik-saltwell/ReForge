@@ -23,7 +23,7 @@ If the installed CLI version differs, tell the developer and suggest updating th
 ### 2. Run `rescribe update` (or `rescribe verify`) `--output-format json` to a Temp File
 Choose the command and scope first:
 - **Command:** Use `rescribe update --output-format json` by default. If the developer explicitly asks to verify or audit existing comments (e.g., "verify all existing comments"), use `rescribe verify --output-format json` instead (read-only; forces a fresh verification pass and caches the resulting findings).
-- **Scope:** If the developer specified paths, pass them. Otherwise check whether there are staged C# files (`git diff --cached --name-only --diff-filter=ACM -- '*.cs'`); if so, pass `--staged` and briefly note to the developer that the review is scoped to staged files. If nothing is staged, scan the whole workspace.
+- **Scope:** If the developer specified paths, pass them. Otherwise check whether there are staged sources or sidecars (`git diff --cached --name-only --diff-filter=ACMR -- '*.cs' '*.rescribe.xml'`); if so, pass `--staged` and briefly note to the developer that the review is scoped to staged files. If nothing is staged, scan the whole workspace.
 
 JSON output is often too large for shell stdout buffers. Always redirect stdout to a temporary file in the OS temp directory (never inside the repository) and capture the exit code immediately:
 
@@ -47,7 +47,8 @@ Handle the exit code strictly:
 Iterate through `findings[]` one item at a time.
 
 Before presenting a finding:
-- Read the source code at `file` (`line`:`column`), including the member implementation, its XML documentation, and nearby context (callers or tests if relevant).
+- Read the declaration at `file`, `line` and `column` and inspect the implementation and relevant callers.
+- Read the complete matching member in `sidecar_file` at `sidecar_line`. If those fields are absent, follow the include relative to the C# file and match its exact member ID. Check the signature and any inherited contract. Apply approved prose changes inside `documentation` in the XML file. Keep the link, ID and generated signature intact.
 - Treat ReScribe's `evidence` and `recommendation` fields as starting hints only—verify them against the actual code to form your own concrete recommendation and rationale.
 - Check whether simplifying the comment is the right resolution: ask whether the flagged claim is an internal mechanic or an overly specific/fragile detail that could change in a valid refactor without breaking callers. If so, consider recommending **Simplify comment** rather than rewriting the doc to match the fiddly detail or changing the code. Keep any simplified wording grounded in the member's core behavioral contract (purpose, key inputs/outputs, meaningful guarantees) rather than collapsing into vague boilerplate or signature restatement.
 - Keep `finding_id`, `diagnostic_id`, and ReScribe's raw `recommendation` internally for executing `rescribe accept` and writing the resolution log.

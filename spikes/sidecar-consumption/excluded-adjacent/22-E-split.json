@@ -1,0 +1,41 @@
+{
+  "session": "22-E-split",
+  "seed": 173,
+  "model": "qwen2.5:14b-instruct",
+  "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "ollama": "0.40.22",
+  "guide_chars": 558,
+  "system_sha256": "1ccc1cdad174e583be60888f055733c406a8fff367cc0ad2e5462b375739643e",
+  "protocol_sha256": "ba1aaacb2399e5a61ecdd79af02aefce167460369b33e71b3c86b0566fa07c7a",
+  "prompt_tokens": [
+    520,
+    658
+  ],
+  "actions": [
+    {
+      "turn": 1,
+      "tool": "search",
+      "arguments": {
+        "query": "distribution policy"
+      },
+      "output": "No matches."
+    },
+    {
+      "turn": 1,
+      "tool": "search",
+      "arguments": {
+        "query": "money allocate"
+      },
+      "output": "No matches."
+    },
+    {
+      "turn": 1,
+      "tool": "search",
+      "arguments": {
+        "query": "default policy"
+      },
+      "output": "src/PriceCalculator.rescribe.xml:6:        <summary>Splits a total using the default policy. Truncate each share to cents and assign the entire remainder to the first recipient.</summary>"
+    }
+  ],
+  "answer": "You should call the API described in `src/PriceCalculator.rescribe.xml` with the default policy. The method summary indicates that it splits a total amount among recipients, truncating each share to cents and assigning any remainder to the first recipient.\n\nTo distribute $10.00 across three people, you would call the method with an amount of 10.00 and the default policy. The first person would receive $3.34, the second person $3.33, and the third person $3.33 due to rounding down to the nearest cent and assigning the extra penny to the first recipient.\n\nEvidence: src/PriceCalculator.rescribe.xml:6"
+}

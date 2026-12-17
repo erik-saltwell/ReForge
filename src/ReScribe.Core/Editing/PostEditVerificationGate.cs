@@ -6,28 +6,10 @@ using ReScribe.Core.Canonicalization;
 
 namespace ReScribe.Core.Editing;
 
-/// <summary>
-/// Verifies that an edit from <paramref name="originalText"/> to <paramref name="updatedText"/> changes only the applied <paramref name="appliedChanges"/> regions, leaves protected spans untouched, preserves the executable token stream and preprocessor directives, and introduces no new error or XML documentation diagnostics (CS1570 through CS1573).
-/// </summary>
+/// <include file="PostEditVerificationGate.rescribe.xml" path="doc/members/member[@id='d82ebdba2e974b37']/documentation/*" />
 public sealed class PostEditVerificationGate
 {
-    /// <summary>
-    /// Verifies that an edit from <paramref name="originalText"/> to <paramref name="updatedText"/> preserves untouched text outside <paramref name="appliedChanges"/>, avoids overlapping <paramref name="protectedSpans"/>, keeps the non-documentation token stream and preprocessor directives identical, and introduces no new XML documentation or syntax diagnostics. Throws <see cref="ArgumentNullException"/> if <paramref name="originalText"/>, <paramref name="updatedText"/>, <paramref name="parseOptions"/>, or <paramref name="appliedChanges"/> is <see langword="null"/>.
-    /// </summary>
-    /// <param name="originalText">The source text before the edit.</param>
-    /// <param name="updatedText">The source text after the edit.</param>
-    /// <param name="parseOptions">
-    /// The parse options used to parse both texts; documentation mode is overridden to diagnose mode for verification.
-    /// </param>
-    /// <param name="appliedChanges">
-    /// The text changes applied to produce <paramref name="updatedText"/>; changes that overlap a protected span cause verification to fail.
-    /// </param>
-    /// <param name="protectedSpans">
-    /// Spans of the original text that must not be overlapped by any change, or <see langword="null"/> for none.
-    /// </param>
-    /// <returns>
-    /// A <see cref="PostEditGateResult"/> reporting the overall pass or fail status, each individual check result, and the error messages for failed checks.
-    /// </returns>
+    /// <include file="PostEditVerificationGate.rescribe.xml" path="doc/members/member[@id='f85e9f2bfd544c01']/documentation/*" />
     public PostEditGateResult Verify(
         SourceText originalText,
         SourceText updatedText,
@@ -70,21 +52,7 @@ public sealed class PostEditVerificationGate
             Errors: errors);
     }
 
-    /// <summary>
-    /// Runs post-edit verification on <paramref name="originalText"/> and <paramref name="updatedText"/> and throws <see cref="PostEditVerificationException"/> if any gate check fails.
-    /// </summary>
-    /// <param name="filePath">
-    /// The path of the file being edited, included in the thrown <see cref="PostEditVerificationException"/>.
-    /// </param>
-    /// <param name="originalText">The source text before the edit.</param>
-    /// <param name="updatedText">The source text after the edit.</param>
-    /// <param name="parseOptions">The parse options used to parse both texts during verification.</param>
-    /// <param name="appliedChanges">
-    /// The text changes that produced <paramref name="updatedText"/>. A change that overlaps a protected span causes verification to fail.
-    /// </param>
-    /// <param name="protectedSpans">
-    /// Spans of <paramref name="originalText"/> that no change may overlap, or <see langword="null"/> for none.
-    /// </param>
+    /// <include file="PostEditVerificationGate.rescribe.xml" path="doc/members/member[@id='7560cd1fe34d4d5e']/documentation/*" />
     public void VerifyOrThrow(
         string filePath,
         SourceText originalText,

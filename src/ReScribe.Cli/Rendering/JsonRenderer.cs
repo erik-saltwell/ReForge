@@ -6,17 +6,15 @@ using ReScribe.Core.Pipeline;
 
 namespace ReScribe.Cli.Rendering;
 
-/// <summary>
-/// Represents aggregate counts for a completed analysis run, serialized with snake_case JSON property names.
-/// </summary>
-/// <param name="FilesChecked">The number of source files examined during the run.</param>
-/// <param name="MembersAnalyzed">The number of members analyzed during the run.</param>
-/// <param name="CacheHits">The number of members whose results were served from the analysis cache.</param>
-/// <param name="AppliedSafe">The number of safe fixes applied during the run.</param>
-/// <param name="AppliedUnsafe">The number of unsafe fixes applied during the run.</param>
-/// <param name="ReviewRequired">The number of items flagged as requiring human review.</param>
-/// <param name="FindingsTotal">The total number of findings reported during the run.</param>
-/// <param name="ErrorsTotal">The total number of errors encountered during the run.</param>
+/// <include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='53326b7bc7cb4932']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="FilesChecked"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='53326b7bc7cb4932']/documentation/param[@name='FilesChecked']/*" /></param>
+/// <param name="MembersAnalyzed"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='53326b7bc7cb4932']/documentation/param[@name='MembersAnalyzed']/*" /></param>
+/// <param name="CacheHits"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='53326b7bc7cb4932']/documentation/param[@name='CacheHits']/*" /></param>
+/// <param name="AppliedSafe"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='53326b7bc7cb4932']/documentation/param[@name='AppliedSafe']/*" /></param>
+/// <param name="AppliedUnsafe"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='53326b7bc7cb4932']/documentation/param[@name='AppliedUnsafe']/*" /></param>
+/// <param name="ReviewRequired"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='53326b7bc7cb4932']/documentation/param[@name='ReviewRequired']/*" /></param>
+/// <param name="FindingsTotal"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='53326b7bc7cb4932']/documentation/param[@name='FindingsTotal']/*" /></param>
+/// <param name="ErrorsTotal"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='53326b7bc7cb4932']/documentation/param[@name='ErrorsTotal']/*" /></param>
 public sealed record JsonRunSummaryDto(
     [property: JsonPropertyName("files_checked")] int FilesChecked,
     [property: JsonPropertyName("members_analyzed")] int MembersAnalyzed,
@@ -27,42 +25,20 @@ public sealed record JsonRunSummaryDto(
     [property: JsonPropertyName("findings_total")] int FindingsTotal,
     [property: JsonPropertyName("errors_total")] int ErrorsTotal);
 
-/// <summary>
-/// Represents a single finding in JSON output, with each property serialized under a snake_case name such as <c>diagnostic_id</c> or <c>observed_behavior</c>. Optional text properties are <see langword="null"/> when not applicable.
-/// </summary>
-/// <param name="DiagnosticId">
-/// Identifier of the diagnostic that produced the finding, serialized as <c>diagnostic_id</c>.
-/// </param>
-/// <param name="FindingId">
-/// Optional identifier of the finding, serialized as <c>finding_id</c>, or <see langword="null"/> when none is assigned.
-/// </param>
-/// <param name="Kind">Kind label of the finding, serialized as <c>kind</c>.</param>
-/// <param name="File">Path of the source file in which the finding applies, serialized as <c>file</c>.</param>
-/// <param name="Line">
-/// Line number of the finding within <paramref name="File"/>, serialized as <c>line</c>.
-/// </param>
-/// <param name="Column">
-/// Column number of the finding within <paramref name="File"/>, serialized as <c>column</c>.
-/// </param>
-/// <param name="Member">
-/// Documentation ID or name of the member to which the finding applies, serialized as <c>member</c>.
-/// </param>
-/// <param name="Section">
-/// Optional XML documentation section associated with the finding, serialized as <c>section</c>, or <see langword="null"/> when not applicable.
-/// </param>
-/// <param name="Message">Human-readable message describing the finding, serialized as <c>message</c>.</param>
-/// <param name="Claim">
-/// Optional documentation claim that the finding evaluates, serialized as <c>claim</c>, or <see langword="null"/> when absent.
-/// </param>
-/// <param name="ObservedBehavior">
-/// Optional description of the behavior observed in code for the finding, serialized as <c>observed_behavior</c>, or <see langword="null"/> when absent.
-/// </param>
-/// <param name="Evidence">
-/// Optional supporting evidence for the finding, serialized as <c>evidence</c>, or <see langword="null"/> when absent.
-/// </param>
-/// <param name="Recommendation">
-/// Optional suggested remediation for the finding, serialized as <c>recommendation</c>, or <see langword="null"/> when absent.
-/// </param>
+/// <include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="DiagnosticId"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/param[@name='DiagnosticId']/*" /></param>
+/// <param name="FindingId"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/param[@name='FindingId']/*" /></param>
+/// <param name="Kind"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/param[@name='Kind']/*" /></param>
+/// <param name="File"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/param[@name='File']/*" /></param>
+/// <param name="Line"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/param[@name='Line']/*" /></param>
+/// <param name="Column"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/param[@name='Column']/*" /></param>
+/// <param name="Member"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/param[@name='Member']/*" /></param>
+/// <param name="Section"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/param[@name='Section']/*" /></param>
+/// <param name="Message"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/param[@name='Message']/*" /></param>
+/// <param name="Claim"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/param[@name='Claim']/*" /></param>
+/// <param name="ObservedBehavior"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/param[@name='ObservedBehavior']/*" /></param>
+/// <param name="Evidence"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/param[@name='Evidence']/*" /></param>
+/// <param name="Recommendation"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='292c616098ea49a8']/documentation/param[@name='Recommendation']/*" /></param>
 public sealed record JsonFindingDto(
     [property: JsonPropertyName("diagnostic_id")] string DiagnosticId,
     [property: JsonPropertyName("finding_id")] string? FindingId,
@@ -76,16 +52,21 @@ public sealed record JsonFindingDto(
     [property: JsonPropertyName("claim")] string? Claim,
     [property: JsonPropertyName("observed_behavior")] string? ObservedBehavior,
     [property: JsonPropertyName("evidence")] string? Evidence,
-    [property: JsonPropertyName("recommendation")] string? Recommendation);
+    [property: JsonPropertyName("recommendation")] string? Recommendation)
+{
+    [JsonPropertyName("sidecar_file"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? SidecarFile { get; init; }
 
-/// <summary>
-/// Represents a single applied edit to a member's documentation section in JSON output, identifying the target file, member, section, action, and category.
-/// </summary>
-/// <param name="File">The path of the file containing the edited member.</param>
-/// <param name="Member">The identifier of the documented member that was edited.</param>
-/// <param name="Section">The name of the XML documentation section that was modified.</param>
-/// <param name="Action">The kind of change applied to the section.</param>
-/// <param name="Category">The classification of the applied edit.</param>
+    [JsonPropertyName("sidecar_line"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? SidecarLine { get; init; }
+}
+
+/// <include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='a842091b429b4e2c']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="File"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='a842091b429b4e2c']/documentation/param[@name='File']/*" /></param>
+/// <param name="Member"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='a842091b429b4e2c']/documentation/param[@name='Member']/*" /></param>
+/// <param name="Section"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='a842091b429b4e2c']/documentation/param[@name='Section']/*" /></param>
+/// <param name="Action"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='a842091b429b4e2c']/documentation/param[@name='Action']/*" /></param>
+/// <param name="Category"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='a842091b429b4e2c']/documentation/param[@name='Category']/*" /></param>
 public sealed record JsonAppliedEditDto(
     [property: JsonPropertyName("file")] string File,
     [property: JsonPropertyName("member")] string Member,
@@ -93,35 +74,25 @@ public sealed record JsonAppliedEditDto(
     [property: JsonPropertyName("action")] string Action,
     [property: JsonPropertyName("category")] string Category);
 
-/// <summary>
-/// Represents an operational error entry for JSON output, carrying the diagnostic identifier, the optional source file and member, and the error message.
-/// </summary>
-/// <param name="DiagnosticId">The diagnostic identifier, serialized as <c>diagnostic_id</c>.</param>
-/// <param name="File">
-/// The source file associated with the error, or <see langword="null"/> when none applies; serialized as <c>file</c>.
-/// </param>
-/// <param name="Member">
-/// The member associated with the error, or <see langword="null"/> when none applies; serialized as <c>member</c>.
-/// </param>
-/// <param name="Message">The error message, serialized as <c>message</c>.</param>
+/// <include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='82ff9550e9914fd9']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="DiagnosticId"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='82ff9550e9914fd9']/documentation/param[@name='DiagnosticId']/*" /></param>
+/// <param name="File"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='82ff9550e9914fd9']/documentation/param[@name='File']/*" /></param>
+/// <param name="Member"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='82ff9550e9914fd9']/documentation/param[@name='Member']/*" /></param>
+/// <param name="Message"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='82ff9550e9914fd9']/documentation/param[@name='Message']/*" /></param>
 public sealed record JsonOperationalErrorDto(
     [property: JsonPropertyName("diagnostic_id")] string DiagnosticId,
     [property: JsonPropertyName("file")] string? File,
     [property: JsonPropertyName("member")] string? Member,
     [property: JsonPropertyName("message")] string Message);
 
-/// <summary>
-/// Represents the top-level JSON envelope for a run report, containing the schema version, command name, completion state, run summary, and the findings, applied edits, and operational errors collected during the run.
-/// </summary>
-/// <param name="SchemaVersion">
-/// The version of the JSON report schema, serialized as <c>schema_version</c>.
-/// </param>
-/// <param name="Command">The name of the command that produced the report, serialized as <c>command</c>.</param>
-/// <param name="Complete"><see langword="true"/> if the run finished, serialized as <c>complete</c>.</param>
-/// <param name="Summary">The aggregate run summary, serialized as <c>summary</c>.</param>
-/// <param name="Findings">The findings reported by the run, serialized as <c>findings</c>.</param>
-/// <param name="Applied">The edits applied during the run, serialized as <c>applied</c>.</param>
-/// <param name="Errors">The operational errors recorded during the run, serialized as <c>errors</c>.</param>
+/// <include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='ca54418f3cac41bf']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="SchemaVersion"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='ca54418f3cac41bf']/documentation/param[@name='SchemaVersion']/*" /></param>
+/// <param name="Command"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='ca54418f3cac41bf']/documentation/param[@name='Command']/*" /></param>
+/// <param name="Complete"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='ca54418f3cac41bf']/documentation/param[@name='Complete']/*" /></param>
+/// <param name="Summary"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='ca54418f3cac41bf']/documentation/param[@name='Summary']/*" /></param>
+/// <param name="Findings"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='ca54418f3cac41bf']/documentation/param[@name='Findings']/*" /></param>
+/// <param name="Applied"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='ca54418f3cac41bf']/documentation/param[@name='Applied']/*" /></param>
+/// <param name="Errors"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='ca54418f3cac41bf']/documentation/param[@name='Errors']/*" /></param>
 public sealed record JsonRunReportEnvelopeDto(
     [property: JsonPropertyName("schema_version")] int SchemaVersion,
     [property: JsonPropertyName("command")] string Command,
@@ -129,44 +100,26 @@ public sealed record JsonRunReportEnvelopeDto(
     [property: JsonPropertyName("summary")] JsonRunSummaryDto Summary,
     [property: JsonPropertyName("findings")] JsonFindingDto[] Findings,
     [property: JsonPropertyName("applied")] JsonAppliedEditDto[] Applied,
-    [property: JsonPropertyName("errors")] JsonOperationalErrorDto[] Errors);
+    [property: JsonPropertyName("errors")] JsonOperationalErrorDto[] Errors)
+{
+    [JsonPropertyName("written_files"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string[]? WrittenFiles { get; init; }
+}
 
-/// <summary>
-/// Immutable JSON-serializable snapshot of ReScribe cache and review statistics, with each property serialized under a snake_case name for the CLI's JSON stats output.
-/// </summary>
-/// <param name="SchemaVersion">Version of the JSON stats schema, serialized as <c>schema_version</c>.</param>
-/// <param name="CacheDir">
-/// Path of the cache directory the statistics were gathered from, serialized as <c>cache_dir</c>.
-/// </param>
-/// <param name="CacheExists">
-/// Indicates whether the cache directory existed when the statistics were gathered, serialized as <c>cache_exists</c>.
-/// </param>
-/// <param name="TotalRuns">Number of recorded runs, serialized as <c>total_runs</c>.</param>
-/// <param name="MembersEvaluated">
-/// Number of members evaluated across recorded runs, serialized as <c>members_evaluated</c>.
-/// </param>
-/// <param name="CacheHits">Number of cache hits recorded, serialized as <c>cache_hits</c>.</param>
-/// <param name="CacheHitRate">
-/// Cache hit rate reported for the statistics, serialized as <c>cache_hit_rate</c>.
-/// </param>
-/// <param name="TotalReviewItems">
-/// Total number of review items recorded, serialized as <c>total_review_items</c>.
-/// </param>
-/// <param name="AvgReviewItemsPerRun">
-/// Average number of review items per run, serialized as <c>avg_review_items_per_run</c>.
-/// </param>
-/// <param name="AffirmationsAccepted">
-/// Number of accepted affirmations, serialized as <c>affirmations_accepted</c>.
-/// </param>
-/// <param name="GeneratedDocsTracked">
-/// Number of generated documentation entries being tracked, serialized as <c>generated_docs_tracked</c>.
-/// </param>
-/// <param name="ManuallyEditedWithoutCodeChange">
-/// Number of generated documentation entries manually edited without a corresponding code change, serialized as <c>manually_edited_without_code_change</c>.
-/// </param>
-/// <param name="ManualEditRate">
-/// Manual edit rate reported for the statistics, serialized as <c>manual_edit_rate</c>.
-/// </param>
+/// <include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="SchemaVersion"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/param[@name='SchemaVersion']/*" /></param>
+/// <param name="CacheDir"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/param[@name='CacheDir']/*" /></param>
+/// <param name="CacheExists"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/param[@name='CacheExists']/*" /></param>
+/// <param name="TotalRuns"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/param[@name='TotalRuns']/*" /></param>
+/// <param name="MembersEvaluated"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/param[@name='MembersEvaluated']/*" /></param>
+/// <param name="CacheHits"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/param[@name='CacheHits']/*" /></param>
+/// <param name="CacheHitRate"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/param[@name='CacheHitRate']/*" /></param>
+/// <param name="TotalReviewItems"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/param[@name='TotalReviewItems']/*" /></param>
+/// <param name="AvgReviewItemsPerRun"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/param[@name='AvgReviewItemsPerRun']/*" /></param>
+/// <param name="AffirmationsAccepted"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/param[@name='AffirmationsAccepted']/*" /></param>
+/// <param name="GeneratedDocsTracked"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/param[@name='GeneratedDocsTracked']/*" /></param>
+/// <param name="ManuallyEditedWithoutCodeChange"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/param[@name='ManuallyEditedWithoutCodeChange']/*" /></param>
+/// <param name="ManualEditRate"><include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='71d54873b4064aeb']/documentation/param[@name='ManualEditRate']/*" /></param>
 public sealed record JsonStatsReportDto(
     [property: JsonPropertyName("schema_version")] int SchemaVersion,
     [property: JsonPropertyName("cache_dir")] string CacheDir,
@@ -182,9 +135,7 @@ public sealed record JsonStatsReportDto(
     [property: JsonPropertyName("manually_edited_without_code_change")] long ManuallyEditedWithoutCodeChange,
     [property: JsonPropertyName("manual_edit_rate")] double ManualEditRate);
 
-/// <summary>
-/// Source-generated <see cref="System.Text.Json.Serialization.JsonSerializerContext"/> that provides serialization metadata for <see cref="JsonRunReportEnvelopeDto"/> and <see cref="JsonStatsReportDto"/> with indented output and no ignored properties by default.
-/// </summary>
+/// <include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='4f09e33373f54c1f']/documentation/*" />
 [JsonSourceGenerationOptions(
     WriteIndented = true,
     DefaultIgnoreCondition = JsonIgnoreCondition.Never)]
@@ -192,19 +143,10 @@ public sealed record JsonStatsReportDto(
 [JsonSerializable(typeof(JsonStatsReportDto))]
 public partial class RescribeJsonContext : JsonSerializerContext;
 
-/// <summary>
-/// Renders run reports, operational errors, and statistics as JSON documents written to a <see cref="System.IO.TextWriter"/>, one serialized document per line. Directory-dependent file paths are shown relative to the supplied working directory when one is provided.
-/// </summary>
+/// <include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='c09f427efdd64cdd']/documentation/*" />
 public static class JsonRenderer
 {
-    /// <summary>
-    /// Serializes <paramref name="report"/> to a single-line JSON document using the run report envelope schema and writes it, followed by a line terminator, to <paramref name="stdout"/>. File paths in findings, applied edits, and errors are rendered relative to <paramref name="workingDirectory"/> when it is provided.
-    /// </summary>
-    /// <param name="stdout">The text writer that receives the serialized JSON document.</param>
-    /// <param name="report">The run report to serialize.</param>
-    /// <param name="workingDirectory">
-    /// The optional root directory used to format file paths, or <see langword="null"/> to emit paths unchanged.
-    /// </param>
+    /// <include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='710f4a2d363941a4']/documentation/*" />
     public static void RenderRunReport(TextWriter stdout, RunReport report, string? workingDirectory)
     {
         var dto = ToDto(report, workingDirectory);
@@ -212,12 +154,7 @@ public static class JsonRenderer
         stdout.WriteLine(json);
     }
 
-    /// <summary>
-    /// Writes a run report to <paramref name="stdout"/> as a JSON document describing a failed, incomplete run for <paramref name="commandName"/> whose only content is <paramref name="error"/>.
-    /// </summary>
-    /// <param name="stdout">The text writer that receives the serialized JSON document.</param>
-    /// <param name="commandName">The name of the command that failed, recorded in the report's command field.</param>
-    /// <param name="error">The operational error reported as the sole entry in the report's errors list.</param>
+    /// <include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='1106a74d93c44b8b']/documentation/*" />
     public static void RenderOperationalError(TextWriter stdout, string commandName, OperationalError error)
     {
         var report = new RunReport(
@@ -232,16 +169,7 @@ public static class JsonRenderer
         RenderRunReport(stdout, report, workingDirectory: null);
     }
 
-    /// <summary>
-    /// Writes a JSON document describing the cache and review statistics in <paramref name="result"/> to <paramref name="stdout"/> as a single line. The cache directory is shown relative to <paramref name="workingDirectory"/> when one is provided, and rates are rounded to four fractional digits.
-    /// </summary>
-    /// <param name="stdout">The writer that receives the serialized JSON followed by a line terminator.</param>
-    /// <param name="result">
-    /// The stats run result whose cache directory, cache existence flag, and usage statistics are serialized.
-    /// </param>
-    /// <param name="workingDirectory">
-    /// The directory used to format the cache directory path, or <see langword="null"/> to emit the cache directory unchanged.
-    /// </param>
+    /// <include file="JsonRenderer.rescribe.xml" path="doc/members/member[@id='cedf4ff9c758456d']/documentation/*" />
     public static void RenderStats(TextWriter stdout, StatsRunResult result, string? workingDirectory)
     {
         var displayCache = workingDirectory is not null
@@ -306,7 +234,12 @@ public static class JsonRenderer
                 ReviewRecommendation.LikelyDefect => "likely_defect",
                 ReviewRecommendation.Uncertain => "uncertain",
                 _ => null
-            })).ToArray();
+            })
+        {
+            SidecarFile = f.SidecarFile is not null && workingDirectory is not null
+                ? ConfigParsingHelpers.FormatDisplayPath(f.SidecarFile, workingDirectory) : f.SidecarFile,
+            SidecarLine = f.SidecarLine
+        }).ToArray();
 
         var applied = report.Applied.Select(a => new JsonAppliedEditDto(
             File: workingDirectory is not null
@@ -332,6 +265,11 @@ public static class JsonRenderer
             Summary: summary,
             Findings: findings,
             Applied: applied,
-            Errors: errors);
+            Errors: errors)
+        {
+            WrittenFiles = report.Command == "update"
+                ? report.WrittenFiles.Select(path => ConfigParsingHelpers.FormatDisplayPath(path, workingDirectory)).ToArray()
+                : null
+        };
     }
 }

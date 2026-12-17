@@ -1,0 +1,10 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="3483445c77c2419c" name="T:ReScribe.Core.Sidecars.SidecarXml">
+      <signature>class ReScribe.Core.Sidecars.SidecarXml</signature>
+      <documentation>
+        <summary>Index owned elements by source span so editing one entry preserves its siblings and authored XML.</summary>
+      </documentation>
+    </member>
+  </members>
+</doc>

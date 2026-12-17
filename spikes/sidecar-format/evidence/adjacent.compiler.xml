@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Demo</name>
+    </assembly>
+    <members>
+        <member name="T:Demo.Caller">
+            <summary>Uses the calculator.</summary>
+        </member>
+        <member name="M:Demo.Caller.First">
+            <summary>Gets the first share.</summary><returns>The amount.</returns>
+        </member>
+        <member name="M:Demo.Caller.Unrelated">
+            <summary>Returns a constant.</summary><returns>Seven.</returns>
+        </member>
+        <member name="T:Demo.IDiscount">
+            <summary>Provides a percentage.</summary>
+        </member>
+        <member name="M:Demo.IDiscount.Discount(System.Int32)">
+            <summary>Gets the discount.</summary><param name="percent">Requested percentage.</param><returns>The validated percentage.</returns>
+        </member>
+        <member name="T:Demo.PriceCalculator">
+            <summary>Shares prices between customers.</summary>
+        </member>
+        <member name="M:Demo.PriceCalculator.Discount(System.Int32)">
+            <inheritdoc />
+        </member>
+        <member name="M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)">
+            <summary>
+        Splits a total. VERSION_ONE. The first share receives the remainder.
+        </summary><param name="total">The amount in dollars &amp; cents.</param><param name="parts">The number of shares.</param><returns>All shares.</returns><exception cref="T:System.ArgumentOutOfRangeException">The count is nonpositive.</exception><custom marker="keep">A &amp; B <see cref="T:Demo.IDiscount" /></custom>
+        </member>
+        <member name="M:Demo.PriceCalculator.SplitEvenly(System.Decimal)">
+            <summary>Splits equally between exactly two people.</summary><param name="total">Amount to halve.</param><returns>Two shares.</returns>
+        </member>
+        <member name="M:Demo.PriceCalculator.Swap``1(``0@,``0)">
+            <summary>Swaps a nullable value.</summary><typeparam name="T">Reference type.</typeparam><param name="item">The old value, replaced in place.</param><param name="next">An optional replacement.</param><returns>The previous value.</returns>
+        </member>
+        <member name="M:Demo.PriceCalculator.Validate(System.Int32)">
+            <summary>Throws if the percent is outside 0 to 100.</summary><param name="percent">Requested discount.</param><returns>The percentage.</returns>
+        </member>
+    </members>
+</doc>

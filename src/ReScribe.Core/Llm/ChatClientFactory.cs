@@ -4,27 +4,14 @@ using ReScribe.Core.Models;
 
 namespace ReScribe.Core.Llm;
 
-/// <summary>
-/// Creates <see cref="IChatClient"/> instances for configured LLM providers, resolving API keys from the environment, the credentials store, or the configured store fallback. Each created client uses the optional shared <see cref="HttpClient"/> when one was supplied to the constructor.
-/// </summary>
+/// <include file="ChatClientFactory.rescribe.xml" path="doc/members/member[@id='94694533be454c17']/documentation/*" />
 public sealed class ChatClientFactory
 {
     private readonly IEnvironmentReader _environmentReader;
     private readonly ICredentialsStore _credentialsStore;
     private readonly HttpClient? _sharedHttpClient;
 
-    /// <summary>
-    /// Creates a <see cref="ChatClientFactory"/> that resolves its dependencies, defaulting <paramref name="environmentReader"/> to the process environment and <paramref name="credentialsStore"/> to the default file-backed store when the process environment is used, otherwise to an empty store.
-    /// </summary>
-    /// <param name="environmentReader">
-    /// The environment reader used by the factory, or <see langword="null"/> to use the shared process environment reader.
-    /// </param>
-    /// <param name="sharedHttpClient">
-    /// The HTTP client to share with created chat clients, or <see langword="null"/> to not supply one.
-    /// </param>
-    /// <param name="credentialsStore">
-    /// The credentials store to use, or <see langword="null"/> to use the default file-backed store when <paramref name="environmentReader"/> resolves to the process environment, or an empty store otherwise.
-    /// </param>
+    /// <include file="ChatClientFactory.rescribe.xml" path="doc/members/member[@id='5a4359d6c86b4c51']/documentation/*" />
     public ChatClientFactory(
         IEnvironmentReader? environmentReader = null,
         HttpClient? sharedHttpClient = null,
@@ -38,15 +25,7 @@ public sealed class ChatClientFactory
                                 : EmptyCredentialsStore.Instance);
     }
 
-    /// <summary>
-    /// Creates an <see cref="Microsoft.Extensions.AI.IChatClient"/> for the LLM settings resolved by <paramref name="configResolver"/> after validating that the configuration is ready for analysis. Throws <see cref="System.ArgumentNullException"/> if <paramref name="configResolver"/> is <see langword="null"/>, and propagates <see cref="ReScribe.Core.Config.ConfigurationException"/> from the readiness validation when the LLM provider, model, endpoint, or API key is not ready.
-    /// </summary>
-    /// <param name="configResolver">
-    /// The resolver supplying the project configuration whose LLM settings determine the provider, model, endpoint, and API key used to create the client.
-    /// </param>
-    /// <returns>
-    /// An <see cref="Microsoft.Extensions.AI.IChatClient"/> configured for the resolved LLM provider and model.
-    /// </returns>
+    /// <include file="ChatClientFactory.rescribe.xml" path="doc/members/member[@id='e31a20a8a20147c5']/documentation/*" />
     public IChatClient Create(ConfigResolver configResolver)
     {
         ArgumentNullException.ThrowIfNull(configResolver);
@@ -57,15 +36,7 @@ public sealed class ChatClientFactory
         return Create(configResolver.ProjectConfig.Llm);
     }
 
-    /// <summary>
-    /// Creates an <see cref="IChatClient"/> for the provider and model in <paramref name="llmConfig"/>, resolving the API key from the environment variable named by its ApiKeyEnv value and then from the credentials store. Throws <see cref="ConfigurationException"/> if the provider or model is missing, the provider is undefined, or a required API key cannot be found.
-    /// </summary>
-    /// <param name="llmConfig">
-    /// The resolved LLM configuration supplying the provider, model, endpoint, timeout, and API key environment variable name. Throws <see cref="ArgumentNullException"/> if <see langword="null"/>. An API key is required for every provider except <c>OpenAiCompatible</c> when the ApiKeyEnv value comes from the default layer.
-    /// </param>
-    /// <returns>
-    /// An <see cref="OpenAiCompatibleChatClient"/> for OpenAI, Azure OpenAI, and OpenAI-compatible providers, an <see cref="AnthropicChatClient"/> for Anthropic, or a <see cref="GeminiChatClient"/> for Gemini.
-    /// </returns>
+    /// <include file="ChatClientFactory.rescribe.xml" path="doc/members/member[@id='38a8a61ba35a4428']/documentation/*" />
     public IChatClient Create(ResolvedLlmConfig llmConfig)
     {
         ArgumentNullException.ThrowIfNull(llmConfig);
@@ -141,15 +112,7 @@ public sealed class ChatClientFactory
         };
     }
 
-    /// <summary>
-    /// Returns a composite identity string of the form <c>provider:model:endpoint</c> for the resolved LLM configuration, substituting <c>none</c> for an unresolved provider or model and an empty string for an unresolved endpoint.
-    /// </summary>
-    /// <param name="llmConfig">
-    /// The resolved LLM configuration to describe. Provider identifiers are formatted through the configuration parsing helper.
-    /// </param>
-    /// <returns>
-    /// The colon-delimited identity string combining the provider identifier, model name, and endpoint URI text.
-    /// </returns>
+    /// <include file="ChatClientFactory.rescribe.xml" path="doc/members/member[@id='2e157642cae84777']/documentation/*" />
     public static string BuildModelIdentity(ResolvedLlmConfig llmConfig)
     {
         var provider = llmConfig.Provider.Value is { } p

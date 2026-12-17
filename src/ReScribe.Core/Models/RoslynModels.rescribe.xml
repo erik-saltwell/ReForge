@@ -1,0 +1,132 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="7101b2f178fb4b1c" name="T:ReScribe.Core.Models.ManagedDocElement">
+      <signature>record ReScribe.Core.Models.ManagedDocElement(string ElementId, ReScribe.Core.Models.DocSection Section, string? TargetName, Microsoft.CodeAnalysis.Text.TextSpan Span, string RawXml, string ContentHash)</signature>
+      <documentation>
+        <summary>
+        Represents an existing managed XML documentation element, including its identifier, owning <see cref="DocSection"/>, source <see cref="TextSpan"/>, raw XML text, and content hash.
+        </summary>
+        <param name="ElementId"><para>Identifier of the managed XML documentation element.</para></param>
+        <param name="Section"><para>The <see cref="DocSection"/> that the element belongs to.</para></param>
+        <param name="TargetName"><para>
+        Name of the documented target associated with the element, or <see langword="null"/> when none applies.
+        </para></param>
+        <param name="Span"><para>The <see cref="TextSpan"/> locating the element in its source text.</para></param>
+        <param name="RawXml"><para>The original XML text of the element.</para></param>
+        <param name="ContentHash"><para>Hash value identifying the element's content.</para></param>
+      </documentation>
+    </member>
+    <member id="15f38d79100c479e" name="T:ReScribe.Core.Models.StructuralFindingKind">
+      <signature>enum ReScribe.Core.Models.StructuralFindingKind</signature>
+      <documentation>
+        <summary>
+        Identifies the category of a structural validation issue found in generated or existing XML documentation, such as a missing required section, a prohibited section, malformed XML, or an ambiguous or unresolved <c>inheritdoc</c> reference.
+        </summary>
+      </documentation>
+    </member>
+    <member id="dd43da3610fc4dfa" name="F:ReScribe.Core.Models.StructuralFindingKind.MissingRequiredSection">
+      <signature>ReScribe.Core.Models.StructuralFindingKind.MissingRequiredSection</signature>
+      <documentation>
+        <summary>Indicates that a required XML documentation section is absent from the documented member.</summary>
+      </documentation>
+    </member>
+    <member id="68c5964111ab404d" name="F:ReScribe.Core.Models.StructuralFindingKind.ProhibitedSectionPresent">
+      <signature>ReScribe.Core.Models.StructuralFindingKind.ProhibitedSectionPresent</signature>
+      <documentation>
+        <summary>
+        Indicates that a documentation section is present on a member for which the applicable policy prohibits it.
+        </summary>
+      </documentation>
+    </member>
+    <member id="4900a7306059410b" name="F:ReScribe.Core.Models.StructuralFindingKind.ObsoleteTag">
+      <signature>ReScribe.Core.Models.StructuralFindingKind.ObsoleteTag</signature>
+      <documentation>
+        <summary>
+        Identifies a structural finding indicating that the documented member carries an obsolete tag or uses an obsolete XML documentation element that should be removed or replaced.
+        </summary>
+      </documentation>
+    </member>
+    <member id="a947d8e0f0664c99" name="F:ReScribe.Core.Models.StructuralFindingKind.MalformedXml">
+      <signature>ReScribe.Core.Models.StructuralFindingKind.MalformedXml</signature>
+      <documentation>
+        <summary>
+        Identifies a structural finding where the generated XML documentation for a member is not well-formed XML.
+        </summary>
+      </documentation>
+    </member>
+    <member id="ad6fff2c16504f2e" name="F:ReScribe.Core.Models.StructuralFindingKind.AmbiguousInheritDoc">
+      <signature>ReScribe.Core.Models.StructuralFindingKind.AmbiguousInheritDoc</signature>
+      <documentation>
+        <summary>
+        Indicates that a member's <c>inheritdoc</c> reference is ambiguous because it cannot be resolved to a single base member contract.
+        </summary>
+      </documentation>
+    </member>
+    <member id="19b73fe7c74b45da" name="F:ReScribe.Core.Models.StructuralFindingKind.UnresolvedInheritDoc">
+      <signature>ReScribe.Core.Models.StructuralFindingKind.UnresolvedInheritDoc</signature>
+      <documentation>
+        <summary>
+        Identifies a structural finding where an <c>inheritdoc</c> reference cannot be resolved to an inherited base member contract.
+        </summary>
+      </documentation>
+    </member>
+    <member id="adc10e5bd5c94815" name="F:ReScribe.Core.Models.StructuralFindingKind.DuplicatePartialSummary">
+      <signature>ReScribe.Core.Models.StructuralFindingKind.DuplicatePartialSummary</signature>
+      <documentation>
+        <summary>
+        Identifies a structural finding reported when more than one partial declaration of the same member carries a <c>&lt;summary&gt;</c> element.
+        </summary>
+      </documentation>
+    </member>
+    <member id="ca7f6d235a2744f0" name="T:ReScribe.Core.Models.StructuralFinding">
+      <signature>record ReScribe.Core.Models.StructuralFinding(string DiagnosticId, ReScribe.Core.Models.StructuralFindingKind Kind, ReScribe.Core.Models.DocSection? Section, string? TargetName, string? ElementId, string Message, Microsoft.CodeAnalysis.Text.LinePositionSpan Location)</signature>
+      <documentation>
+        <summary>
+        Represents a structural documentation issue detected for a member, identified by its diagnostic ID and classified by <see cref="Kind"/>.
+        </summary>
+        <param name="DiagnosticId"><para>Identifier of the diagnostic rule that produced the finding.</para></param>
+        <param name="Kind"><para>Category of structural issue the finding reports.</para></param>
+        <param name="Section"><para>
+        Documentation section the finding applies to, or <see langword="null"/> when the finding is not tied to a specific section.
+        </para></param>
+        <param name="TargetName"><para>
+        Name of the member or element the finding concerns, or <see langword="null"/> when no name applies.
+        </para></param>
+        <param name="ElementId"><para>
+        Identifier of the XML documentation element the finding concerns, or <see langword="null"/> when no element applies.
+        </para></param>
+        <param name="Message"><para>Human-readable description of the finding.</para></param>
+        <param name="Location"><para>Source position span where the finding was detected.</para></param>
+      </documentation>
+    </member>
+    <member id="6077ab38c9c946a9" name="T:ReScribe.Core.Models.TargetMember">
+      <signature>record ReScribe.Core.Models.TargetMember(string DocId, string FilePath, Microsoft.CodeAnalysis.DocumentId DocumentId, Microsoft.CodeAnalysis.SyntaxNode DeclarationNode, Microsoft.CodeAnalysis.ISymbol Symbol, Microsoft.CodeAnalysis.Text.LinePositionSpan Location, ReScribe.Core.Models.ResolvedFileConfig EffectiveConfig, System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Models.ManagedDocElement&gt; ManagedElements, System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Models.StructuralFinding&gt; StructuralFindings, bool HasMalformedXml, bool HasIncludeDirective)</signature>
+      <documentation>
+        <summary>
+        Represents a documentation target member resolved from source, including its Roslyn identity, declaration syntax, source location, effective configuration, and the managed documentation and structural analysis state used to generate its XML documentation.
+        </summary>
+        <param name="DocId"><para>The Roslyn documentation comment identifier of the target member.</para></param>
+        <param name="FilePath"><para>The path of the source file that declares the target member.</para></param>
+        <param name="DocumentId"><para>
+        The Roslyn document identifier of the source file that declares the target member.
+        </para></param>
+        <param name="DeclarationNode"><para>The syntax node that declares the target member.</para></param>
+        <param name="Symbol"><para>The semantic symbol of the target member.</para></param>
+        <param name="Location"><para>
+        The line and character span of the target member's declaration within its source file.
+        </para></param>
+        <param name="EffectiveConfig"><para>The resolved file-level configuration applied to the target member.</para></param>
+        <param name="ManagedElements"><para>The existing XML documentation elements managed for the target member.</para></param>
+        <param name="StructuralFindings"><para>
+        The deterministic structural findings reported for the target member's documentation.
+        </para></param>
+        <param name="HasMalformedXml"><para>
+        Indicates whether the target member's existing XML documentation is malformed.
+        </para></param>
+        <param name="HasIncludeDirective"><para>
+        Indicates whether the target member's existing XML documentation contains an include directive.
+        </para></param>
+      </documentation>
+    </member>
+  </members>
+</doc>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <RoslynRoot>$(MSBuildToolsPath)/DotnetTools/dotnet-format</RoslynRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Reference Include="$(RoslynRoot)/Microsoft.*.dll" />
+    <Reference Include="$(RoslynRoot)/System.Composition*.dll" />
+  </ItemGroup>
+</Project>

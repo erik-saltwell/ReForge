@@ -1,0 +1,312 @@
+{
+  "symbols": [
+    {
+      "DocId": "T:Demo.Caller",
+      "HasIncludeDirective": false,
+      "HasMalformedXml": false
+    },
+    {
+      "DocId": "M:Demo.Caller.First",
+      "HasIncludeDirective": false,
+      "HasMalformedXml": false
+    },
+    {
+      "DocId": "M:Demo.Caller.Unrelated",
+      "HasIncludeDirective": false,
+      "HasMalformedXml": false
+    },
+    {
+      "DocId": "T:Demo.IDiscount",
+      "HasIncludeDirective": false,
+      "HasMalformedXml": false
+    },
+    {
+      "DocId": "M:Demo.IDiscount.Discount(System.Int32)",
+      "HasIncludeDirective": false,
+      "HasMalformedXml": false
+    },
+    {
+      "DocId": "M:Demo.PriceCalculator.SplitEvenly(System.Decimal)",
+      "HasIncludeDirective": false,
+      "HasMalformedXml": false
+    },
+    {
+      "DocId": "M:Demo.PriceCalculator.Discount(System.Int32)",
+      "HasIncludeDirective": false,
+      "HasMalformedXml": false
+    },
+    {
+      "DocId": "T:Demo.PriceCalculator",
+      "HasIncludeDirective": false,
+      "HasMalformedXml": false
+    },
+    {
+      "DocId": "M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)",
+      "HasIncludeDirective": false,
+      "HasMalformedXml": false
+    },
+    {
+      "DocId": "M:Demo.PriceCalculator.Validate(System.Int32)",
+      "HasIncludeDirective": false,
+      "HasMalformedXml": false
+    }
+  ],
+  "check": {
+    "SchemaVersion": 1,
+    "Command": "check",
+    "Complete": true,
+    "Summary": {
+      "FilesChecked": 4,
+      "MembersAnalyzed": 10,
+      "CacheHits": 0,
+      "AppliedSafe": 0,
+      "AppliedUnsafe": 0,
+      "ReviewRequired": 0,
+      "FindingsTotal": 1,
+      "ErrorsTotal": 0
+    },
+    "Findings": [
+      {
+        "DiagnosticId": "RS2001",
+        "FindingId": null,
+        "Kind": 2,
+        "File": "$SRC/Other.cs",
+        "Line": 5,
+        "Column": 5,
+        "Member": "M:Demo.PriceCalculator.SplitEvenly(System.Decimal)",
+        "Section": "summary",
+        "Message": "Missing \u003Csummary\u003E description for \u0027SplitEvenly\u0027.",
+        "Claim": null,
+        "ObservedBehavior": null,
+        "Evidence": null,
+        "Recommendation": null
+      }
+    ],
+    "Applied": [],
+    "Errors": []
+  },
+  "Report": {
+    "SchemaVersion": 1,
+    "Command": "update",
+    "Complete": true,
+    "Summary": {
+      "FilesChecked": 4,
+      "MembersAnalyzed": 10,
+      "CacheHits": 0,
+      "AppliedSafe": 2,
+      "AppliedUnsafe": 0,
+      "ReviewRequired": 1,
+      "FindingsTotal": 1,
+      "ErrorsTotal": 0
+    },
+    "Findings": [
+      {
+        "DiagnosticId": "RS1001",
+        "FindingId": "probe",
+        "Kind": 0,
+        "File": "$SRC/PriceCalculator.cs",
+        "Line": 31,
+        "Column": 5,
+        "Member": "M:Demo.PriceCalculator.Validate(System.Int32)",
+        "Section": "summary",
+        "Message": "Contract promises to throw but implementation clamps.",
+        "Claim": null,
+        "ObservedBehavior": null,
+        "Evidence": null,
+        "Recommendation": null
+      }
+    ],
+    "Applied": [
+      {
+        "File": "$SRC/PriceCalculator.cs",
+        "Member": "M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)",
+        "Section": "returns",
+        "Action": 1,
+        "Category": 0
+      },
+      {
+        "File": "$SRC/Other.cs",
+        "Member": "M:Demo.PriceCalculator.SplitEvenly(System.Decimal)",
+        "Section": "summary",
+        "Action": 0,
+        "Category": 0
+      }
+    ],
+    "Errors": []
+  },
+  "calls": [
+    {
+      "Id": "M:Demo.Caller.Unrelated",
+      "Hashes": {
+        "AffirmationCodeHash": "sha256:d4c7fa0cb1285cb305a24e609db816eec6ef25ff2f20ae8f44b561fb8710bc63",
+        "LlmCacheKey": "sha256:d0cf19ea148169e958f1fb9ddecdd65df2411a71d129d227057aeeee8a937c47"
+      },
+      "Packet": {
+        "MemberDocId": "M:Demo.Caller.Unrelated",
+        "CanonicalTargetCode": "c374dec717ba3e5edad264cdaf45d8445bd392b20807695ec472585709600480",
+        "CanonicalExistingXml": "XML:\u003Cdoc\u003E\u003Csummary\u003EReturns a constant.\u003C/summary\u003E\u003Creturns\u003ESeven.\u003C/returns\u003E\u003C/doc\u003E",
+        "PromptPayload": "=== TARGET MEMBER ===\nDocId: M:Demo.Caller.Unrelated\nCode:\npublic static int Unrelated() =\u003E 7;\n\nManaged Existing XML Elements:\n  [E0] \u003Csummary\u003E: \u003Csummary\u003EReturns a constant.\u003C/summary\u003E\n  [E1] \u003Creturns\u003E: \u003Creturns\u003ESeven.\u003C/returns\u003E\n\n=== CONTAINING TYPE ===\nDemo.Caller\n",
+        "SortedDependencyEntries": [
+          "TYPE_HEADER:T:Demo.Caller:Demo.Caller"
+        ],
+        "WasTruncatedForBudget": false
+      }
+    },
+    {
+      "Id": "M:Demo.IDiscount.Discount(System.Int32)",
+      "Hashes": {
+        "AffirmationCodeHash": "sha256:7ca3b6269a2adef126c5cb799c71df3d25326010d8501b209d49bc29fae6ee6b",
+        "LlmCacheKey": "sha256:2b6394c37f030bbf15331927b03cddc565fe345530bac989d207d66f79b60a61"
+      },
+      "Packet": {
+        "MemberDocId": "M:Demo.IDiscount.Discount(System.Int32)",
+        "CanonicalTargetCode": "e2a8c25c7c5ad6b59b47e041796ccfd929de8f38c8d8fc325f903b8e94109302",
+        "CanonicalExistingXml": "XML:\u003Cdoc\u003E\u003Csummary\u003EGets the discount.\u003C/summary\u003E\u003Cparam name=\u0022percent\u0022\u003ERequested percentage.\u003C/param\u003E\u003Creturns\u003EThe validated percentage.\u003C/returns\u003E\u003C/doc\u003E",
+        "PromptPayload": "=== TARGET MEMBER ===\nDocId: M:Demo.IDiscount.Discount(System.Int32)\nCode:\nint Discount(int percent);\n\nManaged Existing XML Elements:\n  [E0] \u003Csummary\u003E: \u003Csummary\u003EGets the discount.\u003C/summary\u003E\n  [E1] \u003Cparam name=\u0022percent\u0022\u003E: \u003Cparam name=\u0022percent\u0022\u003ERequested percentage.\u003C/param\u003E\n  [E2] \u003Creturns\u003E: \u003Creturns\u003EThe validated percentage.\u003C/returns\u003E\n\n=== CONTAINING TYPE ===\nDemo.IDiscount\n",
+        "SortedDependencyEntries": [
+          "TYPE_HEADER:T:Demo.IDiscount:Demo.IDiscount"
+        ],
+        "WasTruncatedForBudget": false
+      }
+    },
+    {
+      "Id": "M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)",
+      "Hashes": {
+        "AffirmationCodeHash": "sha256:8a149cb41234b4a0e9fb523f8164eb877e9d4bc355dad6ec220096df4783f36f",
+        "LlmCacheKey": "sha256:407ead0ed3b360bfe4f6749217490e822708837dc85f063864a28b44a1237f1a"
+      },
+      "Packet": {
+        "MemberDocId": "M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)",
+        "CanonicalTargetCode": "9730eb9d38f0384dcd7c9bcca3438a8eae33bcd5afcf9f010add377f16890187",
+        "CanonicalExistingXml": "XML:\u003Cdoc\u003E\u003Csummary\u003ESplits a total. The first share receives the remainder.\u003C/summary\u003E\u003Cparam name=\u0022total\u0022\u003EThe amount in dollars \u0026amp; cents.\u003C/param\u003E\u003Cparam name=\u0022parts\u0022\u003EThe number of shares.\u003C/param\u003E\u003Creturns\u003EAll shares.\u003C/returns\u003E\u003Cexception cref=\u0022ArgumentOutOfRangeException\u0022\u003EThe count is nonpositive.\u003C/exception\u003E\u003Ccustom marker=\u0022keep\u0022\u003EA \u0026amp; B \u003Csee cref=\u0022IDiscount\u0022 /\u003E\u003C/custom\u003E\u003C/doc\u003E",
+        "PromptPayload": "=== TARGET MEMBER ===\nDocId: M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)\nCode:\n// Ordinary comment \u2014 leave this alone.\n#if !DISABLE_SPLIT\n    public static decimal[] SplitEvenly(decimal total, int parts)\n    {\n        if (parts \u003C= 0) throw new ArgumentOutOfRangeException(nameof(parts));\n        decimal share = Math.Truncate(total * 100m / parts) / 100m;\n        var shares = new decimal[parts];\n        Array.Fill(shares, share);\n        shares[0] \u002B= total - share * parts;\n        return shares;\n    }\n\nManaged Existing XML Elements:\n  [E0] \u003Csummary\u003E: \u003Csummary\u003E\n    /// Splits a total. The first share receives the remainder.\n    /// \u003C/summary\u003E\n  [E1] \u003Cparam name=\u0022total\u0022\u003E: \u003Cparam name=\u0022total\u0022\u003EThe amount in dollars \u0026amp; cents.\u003C/param\u003E\n  [E2] \u003Cparam name=\u0022parts\u0022\u003E: \u003Cparam name=\u0022parts\u0022\u003EThe number of shares.\u003C/param\u003E\n  [E3] \u003Creturns\u003E: \u003Creturns\u003EAll shares.\u003C/returns\u003E\n\n=== CONTAINING TYPE ===\nDemo.PriceCalculator : IDiscount\n",
+        "SortedDependencyEntries": [
+          "TYPE_HEADER:T:Demo.PriceCalculator:Demo.PriceCalculator : IDiscount"
+        ],
+        "WasTruncatedForBudget": false
+      }
+    },
+    {
+      "Id": "M:Demo.PriceCalculator.Validate(System.Int32)",
+      "Hashes": {
+        "AffirmationCodeHash": "sha256:4d45c3bd8556201f0ba6cacceddad43c2053ecd14379e27d28cb4850ab9f9479",
+        "LlmCacheKey": "sha256:38b86dfdcdb26e15db1a308f428806e0c8d35320f4d1edf3a384b17e68c7bbfd"
+      },
+      "Packet": {
+        "MemberDocId": "M:Demo.PriceCalculator.Validate(System.Int32)",
+        "CanonicalTargetCode": "6b0f35d36c98bf78416299e94c245c3d1983bba47bc48dbedaf24bd3b1dfde15",
+        "CanonicalExistingXml": "XML:\u003Cdoc\u003E\u003Csummary\u003EThrows if the percent is outside 0 to 100.\u003C/summary\u003E\u003Cparam name=\u0022percent\u0022\u003ERequested discount.\u003C/param\u003E\u003Creturns\u003EThe percentage.\u003C/returns\u003E\u003C/doc\u003E",
+        "PromptPayload": "=== TARGET MEMBER ===\nDocId: M:Demo.PriceCalculator.Validate(System.Int32)\nCode:\n#endif\n\n    public static int Validate(int percent) =\u003E Math.Clamp(percent, 0, 100);\n\nManaged Existing XML Elements:\n  [E0] \u003Csummary\u003E: \u003Csummary\u003EThrows if the percent is outside 0 to 100.\u003C/summary\u003E\n  [E1] \u003Cparam name=\u0022percent\u0022\u003E: \u003Cparam name=\u0022percent\u0022\u003ERequested discount.\u003C/param\u003E\n  [E2] \u003Creturns\u003E: \u003Creturns\u003EThe percentage.\u003C/returns\u003E\n\n=== CONTAINING TYPE ===\nDemo.PriceCalculator : IDiscount\n",
+        "SortedDependencyEntries": [
+          "TYPE_HEADER:T:Demo.PriceCalculator:Demo.PriceCalculator : IDiscount"
+        ],
+        "WasTruncatedForBudget": false
+      }
+    },
+    {
+      "Id": "T:Demo.Caller",
+      "Hashes": {
+        "AffirmationCodeHash": "sha256:4fbd36f0bbcc49848fc950d3782a747f09bcead5f64e55aeaa3e7be2a05475f3",
+        "LlmCacheKey": "sha256:4b657357c462c319ed69017dcb1c31b2b059c2c046901b9ec0bbd8f7fa1d52da"
+      },
+      "Packet": {
+        "MemberDocId": "T:Demo.Caller",
+        "CanonicalTargetCode": "acc75cd7127fe374f94ddf1b3130d92d9cde0dbbc4798b3fec312561d35bc502",
+        "CanonicalExistingXml": "XML:\u003Cdoc\u003E\u003Csummary\u003EUses the calculator.\u003C/summary\u003E\u003C/doc\u003E",
+        "PromptPayload": "=== TARGET MEMBER ===\nDocId: T:Demo.Caller\nCode:\npublic static class Caller\n{\n    public static decimal First() =\u003E PriceCalculator.SplitEvenly(10m, 3)[0];\n\n    public static int Unrelated() =\u003E 7;\n}\n\nManaged Existing XML Elements:\n  [E0] \u003Csummary\u003E: \u003Csummary\u003EUses the calculator.\u003C/summary\u003E\n",
+        "SortedDependencyEntries": [],
+        "WasTruncatedForBudget": false
+      }
+    },
+    {
+      "Id": "T:Demo.IDiscount",
+      "Hashes": {
+        "AffirmationCodeHash": "sha256:df64f297210b23440349c1ff78fed956549370db81bab9f41b7e878d4c47752c",
+        "LlmCacheKey": "sha256:ee9d462b86159732b28aabd7446fa2309abee8ee0a4596f2ac97b946ec1ed7a0"
+      },
+      "Packet": {
+        "MemberDocId": "T:Demo.IDiscount",
+        "CanonicalTargetCode": "bf90f0781d08d123647f4bd8ea53461608a8c962c4c16b9b204e24f265fc5f10",
+        "CanonicalExistingXml": "XML:\u003Cdoc\u003E\u003Csummary\u003EProvides a percentage.\u003C/summary\u003E\u003C/doc\u003E",
+        "PromptPayload": "=== TARGET MEMBER ===\nDocId: T:Demo.IDiscount\nCode:\npublic interface IDiscount\n{\n    int Discount(int percent);\n}\n\nManaged Existing XML Elements:\n  [E0] \u003Csummary\u003E: \u003Csummary\u003EProvides a percentage.\u003C/summary\u003E\n",
+        "SortedDependencyEntries": [],
+        "WasTruncatedForBudget": false
+      }
+    },
+    {
+      "Id": "M:Demo.PriceCalculator.SplitEvenly(System.Decimal)",
+      "Hashes": {
+        "AffirmationCodeHash": "sha256:624cd55a879ad6e618e2807cda5f1cdef96b5538616ac1c6183fb3c529cbf756",
+        "LlmCacheKey": "sha256:5dcec3e70fc12a28f9e203f8a0d9d6284b54d603eaa63f42dc0eb7706d5c2d66"
+      },
+      "Packet": {
+        "MemberDocId": "M:Demo.PriceCalculator.SplitEvenly(System.Decimal)",
+        "CanonicalTargetCode": "c48f1f148cdf3f5feab738a717fad6b98121220b2cc3ee146c0cf4f39fd4f22f",
+        "CanonicalExistingXml": "NONE",
+        "PromptPayload": "=== TARGET MEMBER ===\nDocId: M:Demo.PriceCalculator.SplitEvenly(System.Decimal)\nCode:\npublic static decimal[] SplitEvenly(decimal total) =\u003E SplitEvenly(total, 2);\n\nManaged Existing XML Elements:\n  (none)\n\nRoslyn Deterministic Structural Findings:\n  - RS2001 [MissingRequiredSection]: Missing \u003Csummary\u003E description for \u0027SplitEvenly\u0027.\n\n=== CONTAINING TYPE ===\nDemo.PriceCalculator : IDiscount\n\n=== REFERENCED DEPENDENCIES ===\n[documented callee] public static decimal[] Demo.PriceCalculator.SplitEvenly(decimal total, int parts)\n\u003Csummary\u003E\nSplits a total. The first share receives the remainder.\n\u003C/summary\u003E\n\u003Cparam name=\u0022total\u0022\u003EThe amount in dollars \u0026amp; cents.\u003C/param\u003E\n\u003Cparam name=\u0022parts\u0022\u003EThe number of shares.\u003C/param\u003E\n\u003Creturns\u003EShares in allocation order.\u003C/returns\u003E\n\u003Cexception cref=\u0022ArgumentOutOfRangeException\u0022\u003EThe count is nonpositive.\u003C/exception\u003E\n\u003Ccustom marker=\u0027keep\u0027\u003EA \u0026#38; B \u003Csee cref=\u0022IDiscount\u0022/\u003E\u003C/custom\u003E\n\n",
+        "SortedDependencyEntries": [
+          "DOC_CALLEE:M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32):public static decimal[] Demo.PriceCalculator.SplitEvenly(decimal total, int parts):XML:\u003Cdoc\u003E\u003Csummary\u003ESplits a total. The first share receives the remainder.\u003C/summary\u003E\u003Cparam name=\u0022total\u0022\u003EThe amount in dollars \u0026amp; cents.\u003C/param\u003E\u003Cparam name=\u0022parts\u0022\u003EThe number of shares.\u003C/param\u003E\u003Creturns\u003EShares in allocation order.\u003C/returns\u003E\u003Cexception cref=\u0022ArgumentOutOfRangeException\u0022\u003EThe count is nonpositive.\u003C/exception\u003E\u003Ccustom marker=\u0022keep\u0022\u003EA \u0026amp; B \u003Csee cref=\u0022IDiscount\u0022 /\u003E\u003C/custom\u003E\u003C/doc\u003E",
+          "TYPE_HEADER:T:Demo.PriceCalculator:Demo.PriceCalculator : IDiscount"
+        ],
+        "WasTruncatedForBudget": false
+      }
+    },
+    {
+      "Id": "T:Demo.PriceCalculator",
+      "Hashes": {
+        "AffirmationCodeHash": "sha256:9bee259bb20d59737b4510c7625286ac476383989928fee9d30640ee0571412a",
+        "LlmCacheKey": "sha256:e62cb51b56e11b3d3fc9873e3aa647b386b17227589d5b8a6fadabdc9b5bee9a"
+      },
+      "Packet": {
+        "MemberDocId": "T:Demo.PriceCalculator",
+        "CanonicalTargetCode": "bee2cce7b4b74af3d6d6dc183757c944a0607c378bfdd1114ad912f37e92b7a0",
+        "CanonicalExistingXml": "XML:\u003Cdoc\u003E\u003Csummary\u003EShares prices between customers.\u003C/summary\u003E\u003C/doc\u003E",
+        "PromptPayload": "=== TARGET MEMBER ===\nDocId: T:Demo.PriceCalculator\nCode:\npublic partial class PriceCalculator : IDiscount\n{\n    // Ordinary comment \u2014 leave this alone.\n#if !DISABLE_SPLIT\n    public static decimal[] SplitEvenly(decimal total, int parts)\n    {\n        if (parts \u003C= 0) throw new ArgumentOutOfRangeException(nameof(parts));\n        decimal share = Math.Truncate(total * 100m / parts) / 100m;\n        var shares = new decimal[parts];\n        Array.Fill(shares, share);\n        shares[0] \u002B= total - share * parts;\n        return shares;\n    }\n#endif\n\n    public static int Validate(int percent) =\u003E Math.Clamp(percent, 0, 100);\n}\n\nManaged Existing XML Elements:\n  [E0] \u003Csummary\u003E: \u003Csummary\u003EShares prices between customers.\u003C/summary\u003E\n\n=== INHERITED CONTRACT ===\nInherited from Demo.IDiscount:\n\u003Csummary\u003EProvides a percentage.\u003C/summary\u003E\n",
+        "SortedDependencyEntries": [
+          "INHERITED:T:Demo.IDiscount:XML:\u003Cdoc\u003E\u003Csummary\u003EProvides a percentage.\u003C/summary\u003E\u003C/doc\u003E"
+        ],
+        "WasTruncatedForBudget": false
+      }
+    },
+    {
+      "Id": "M:Demo.PriceCalculator.SplitEvenly(System.Decimal)",
+      "Hashes": {
+        "AffirmationCodeHash": "sha256:624cd55a879ad6e618e2807cda5f1cdef96b5538616ac1c6183fb3c529cbf756",
+        "LlmCacheKey": "sha256:83490557995c80afd5938cece80c4c6f21c7b6f56667df33e645a1383835c1c1"
+      },
+      "Packet": {
+        "MemberDocId": "M:Demo.PriceCalculator.SplitEvenly(System.Decimal)",
+        "CanonicalTargetCode": "c48f1f148cdf3f5feab738a717fad6b98121220b2cc3ee146c0cf4f39fd4f22f",
+        "CanonicalExistingXml": "XML:\u003Cdoc\u003E\u003Csummary\u003ESplits into two shares.\u003C/summary\u003E\u003C/doc\u003E",
+        "PromptPayload": "=== TARGET MEMBER ===\nDocId: M:Demo.PriceCalculator.SplitEvenly(System.Decimal)\nCode:\npublic static decimal[] SplitEvenly(decimal total) =\u003E SplitEvenly(total, 2);\n\nManaged Existing XML Elements:\n  [E0] \u003Csummary\u003E: \u003Csummary\u003ESplits into two shares.\u003C/summary\u003E\n\n=== CONTAINING TYPE ===\nDemo.PriceCalculator : IDiscount\n\n=== REFERENCED DEPENDENCIES ===\n[documented callee] public static decimal[] Demo.PriceCalculator.SplitEvenly(decimal total, int parts)\n\u003Csummary\u003E\nSplits a total. The first share receives the remainder.\n\u003C/summary\u003E\n\u003Cparam name=\u0022total\u0022\u003EThe amount in dollars \u0026amp; cents.\u003C/param\u003E\n\u003Cparam name=\u0022parts\u0022\u003EThe number of shares.\u003C/param\u003E\n\u003Creturns\u003EShares in allocation order.\u003C/returns\u003E\n\u003Cexception cref=\u0022ArgumentOutOfRangeException\u0022\u003EThe count is nonpositive.\u003C/exception\u003E\n\u003Ccustom marker=\u0027keep\u0027\u003EA \u0026#38; B \u003Csee cref=\u0022IDiscount\u0022/\u003E\u003C/custom\u003E\n\n",
+        "SortedDependencyEntries": [
+          "DOC_CALLEE:M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32):public static decimal[] Demo.PriceCalculator.SplitEvenly(decimal total, int parts):XML:\u003Cdoc\u003E\u003Csummary\u003ESplits a total. The first share receives the remainder.\u003C/summary\u003E\u003Cparam name=\u0022total\u0022\u003EThe amount in dollars \u0026amp; cents.\u003C/param\u003E\u003Cparam name=\u0022parts\u0022\u003EThe number of shares.\u003C/param\u003E\u003Creturns\u003EShares in allocation order.\u003C/returns\u003E\u003Cexception cref=\u0022ArgumentOutOfRangeException\u0022\u003EThe count is nonpositive.\u003C/exception\u003E\u003Ccustom marker=\u0022keep\u0022\u003EA \u0026amp; B \u003Csee cref=\u0022IDiscount\u0022 /\u003E\u003C/custom\u003E\u003C/doc\u003E",
+          "TYPE_HEADER:T:Demo.PriceCalculator:Demo.PriceCalculator : IDiscount"
+        ],
+        "WasTruncatedForBudget": false
+      }
+    },
+    {
+      "Id": "M:Demo.Caller.First",
+      "Hashes": {
+        "AffirmationCodeHash": "sha256:9b10e1d1c0a52f2a525261d707220155d6d0851f11d7d6d7fbbe351f4162afe4",
+        "LlmCacheKey": "sha256:01633391d5b03b60b3ba69fdf764b7a0802b1e4ca5dd5481569a1faa43555800"
+      },
+      "Packet": {
+        "MemberDocId": "M:Demo.Caller.First",
+        "CanonicalTargetCode": "1fd401a6d8c72c85d7b35049b236ffe6383e2a6f3f8f129ebe77824a933cb926",
+        "CanonicalExistingXml": "XML:\u003Cdoc\u003E\u003Csummary\u003EGets the first share.\u003C/summary\u003E\u003Creturns\u003EThe amount.\u003C/returns\u003E\u003C/doc\u003E",
+        "PromptPayload": "=== TARGET MEMBER ===\nDocId: M:Demo.Caller.First\nCode:\npublic static decimal First() =\u003E PriceCalculator.SplitEvenly(10m, 3)[0];\n\nManaged Existing XML Elements:\n  [E0] \u003Csummary\u003E: \u003Csummary\u003EGets the first share.\u003C/summary\u003E\n  [E1] \u003Creturns\u003E: \u003Creturns\u003EThe amount.\u003C/returns\u003E\n\n=== CONTAINING TYPE ===\nDemo.Caller\n\n=== REFERENCED DEPENDENCIES ===\n[documented callee] public static decimal[] Demo.PriceCalculator.SplitEvenly(decimal total, int parts)\n\u003Csummary\u003E\nSplits a total. The first share receives the remainder.\n\u003C/summary\u003E\n\u003Cparam name=\u0022total\u0022\u003EThe amount in dollars \u0026amp; cents.\u003C/param\u003E\n\u003Cparam name=\u0022parts\u0022\u003EThe number of shares.\u003C/param\u003E\n\u003Creturns\u003EShares in allocation order.\u003C/returns\u003E\n\u003Cexception cref=\u0022ArgumentOutOfRangeException\u0022\u003EThe count is nonpositive.\u003C/exception\u003E\n\u003Ccustom marker=\u0027keep\u0027\u003EA \u0026#38; B \u003Csee cref=\u0022IDiscount\u0022/\u003E\u003C/custom\u003E\n\n",
+        "SortedDependencyEntries": [
+          "DOC_CALLEE:M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32):public static decimal[] Demo.PriceCalculator.SplitEvenly(decimal total, int parts):XML:\u003Cdoc\u003E\u003Csummary\u003ESplits a total. The first share receives the remainder.\u003C/summary\u003E\u003Cparam name=\u0022total\u0022\u003EThe amount in dollars \u0026amp; cents.\u003C/param\u003E\u003Cparam name=\u0022parts\u0022\u003EThe number of shares.\u003C/param\u003E\u003Creturns\u003EShares in allocation order.\u003C/returns\u003E\u003Cexception cref=\u0022ArgumentOutOfRangeException\u0022\u003EThe count is nonpositive.\u003C/exception\u003E\u003Ccustom marker=\u0022keep\u0022\u003EA \u0026amp; B \u003Csee cref=\u0022IDiscount\u0022 /\u003E\u003C/custom\u003E\u003C/doc\u003E",
+          "TYPE_HEADER:T:Demo.Caller:Demo.Caller"
+        ],
+        "WasTruncatedForBudget": false
+      }
+    }
+  ],
+  "UpdatedFileContents": {
+    "$SRC/Other.cs": "namespace Demo;\n\npublic partial class PriceCalculator\n{\n    /// \u003Csummary\u003ESplits into two shares.\u003C/summary\u003E\n    public static decimal[] SplitEvenly(decimal total) =\u003E SplitEvenly(total, 2);\n\n    /// \u003Cinheritdoc/\u003E\n    public int Discount(int percent) =\u003E Validate(percent);\n}\n",
+    "$SRC/PriceCalculator.cs": "using System;\r\nnamespace Demo;\r\n\r\n/// \u003Csummary\u003EShares prices between customers.\u003C/summary\u003E\r\npublic partial class PriceCalculator : IDiscount\r\n{\r\n    // Ordinary comment \u2014 leave this alone.\r\n#if !DISABLE_SPLIT\r\n    /// \u003Csummary\u003E\r\n    /// Splits a total. The first share receives the remainder.\r\n    /// \u003C/summary\u003E\r\n    /// \u003Cparam name=\u0022total\u0022\u003EThe amount in dollars \u0026amp; cents.\u003C/param\u003E\r\n    /// \u003Cparam name=\u0022parts\u0022\u003EThe number of shares.\u003C/param\u003E\r\n    /// \u003Creturns\u003EShares in allocation order.\u003C/returns\u003E\r\n    /// \u003Cexception cref=\u0022ArgumentOutOfRangeException\u0022\u003EThe count is nonpositive.\u003C/exception\u003E\r\n    /// \u003Ccustom marker=\u0027keep\u0027\u003EA \u0026#38; B \u003Csee cref=\u0022IDiscount\u0022/\u003E\u003C/custom\u003E\r\n    public static decimal[] SplitEvenly(decimal total, int parts)\r\n    {\r\n        if (parts \u003C= 0) throw new ArgumentOutOfRangeException(nameof(parts));\r\n        decimal share = Math.Truncate(total * 100m / parts) / 100m;\r\n        var shares = new decimal[parts];\r\n        Array.Fill(shares, share);\r\n        shares[0] \u002B= total - share * parts;\r\n        return shares;\r\n    }\r\n#endif\r\n\r\n    /// \u003Csummary\u003EThrows if the percent is outside 0 to 100.\u003C/summary\u003E\r\n    /// \u003Cparam name=\u0022percent\u0022\u003ERequested discount.\u003C/param\u003E\r\n    /// \u003Creturns\u003EThe percentage.\u003C/returns\u003E\r\n    public static int Validate(int percent) =\u003E Math.Clamp(percent, 0, 100);\r\n}\r\n"
+  }
+}

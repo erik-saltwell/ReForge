@@ -3,16 +3,10 @@ using ReScribe.Core.Models;
 
 namespace ReScribe.Core.Roslyn;
 
-/// <summary>
-/// Provides static methods that compute the effective <see cref="VisibilityLevel"/> of an <see cref="Microsoft.CodeAnalysis.ISymbol"/> from its declared accessibility and that of its containing types, and check whether it meets a minimum visibility. Methods throw <see cref="ArgumentNullException"/> if the symbol is <see langword="null"/>.
-/// </summary>
+/// <include file="VisibilityCalculator.rescribe.xml" path="doc/members/member[@id='f4d5b2dce8834738']/documentation/*" />
 public static class VisibilityCalculator
 {
-    /// <summary>
-    /// Returns the effective <see cref="ReScribe.Core.Models.VisibilityLevel"/> of <paramref name="symbol"/>, taking into account the declared accessibility of its containing types. Explicit interface implementations use the effective visibility of the implemented interface. File-local types are treated as private. Throws <see cref="ArgumentNullException"/> if <paramref name="symbol"/> is <see langword="null"/>.
-    /// </summary>
-    /// <param name="symbol">The symbol whose effective visibility is calculated.</param>
-    /// <returns>The effective visibility level of <paramref name="symbol"/>.</returns>
+    /// <include file="VisibilityCalculator.rescribe.xml" path="doc/members/member[@id='bca24662d5804a7b']/documentation/*" />
     public static VisibilityLevel GetEffectiveVisibility(ISymbol symbol)
     {
         ArgumentNullException.ThrowIfNull(symbol);
@@ -46,16 +40,7 @@ public static class VisibilityCalculator
         return mostRestrictive;
     }
 
-    /// <summary>
-    /// Determines whether the effective visibility of <paramref name="symbol"/>, as computed by <see cref="GetEffectiveVisibility(Microsoft.CodeAnalysis.ISymbol)"/>, is less than or equal to <paramref name="minVisibility"/> in <see cref="ReScribe.Core.Models.VisibilityLevel"/> ordering. Propagates <see cref="ArgumentNullException"/> from <see cref="GetEffectiveVisibility(Microsoft.CodeAnalysis.ISymbol)"/> if <paramref name="symbol"/> is <see langword="null"/>.
-    /// </summary>
-    /// <param name="symbol">The symbol whose effective visibility is evaluated.</param>
-    /// <param name="minVisibility">
-    /// The visibility level to compare the effective visibility of <paramref name="symbol"/> against.
-    /// </param>
-    /// <returns>
-    /// <see langword="true"/> if the effective visibility of <paramref name="symbol"/> is less than or equal to <paramref name="minVisibility"/>; otherwise, <see langword="false"/>.
-    /// </returns>
+    /// <include file="VisibilityCalculator.rescribe.xml" path="doc/members/member[@id='43751c6a7eae471c']/documentation/*" />
     public static bool MeetsMinimumVisibility(ISymbol symbol, VisibilityLevel minVisibility) =>
         GetEffectiveVisibility(symbol) <= minVisibility;
 

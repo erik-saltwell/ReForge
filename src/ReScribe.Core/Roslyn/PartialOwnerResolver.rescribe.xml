@@ -1,0 +1,92 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="88f6d1b8a49744b0" name="T:ReScribe.Core.Roslyn.PartialDeclarationRole">
+      <signature>enum ReScribe.Core.Roslyn.PartialDeclarationRole</signature>
+      <documentation>
+        <summary>
+        Identifies the role a partial type declaration plays within a multi-part type: <see cref="Canonical"/> for the declaration selected as the representative, <see cref="NonCanonicalPart"/> for other parts, and <see cref="DuplicatePartialSummary"/> for a part whose summary duplicates the canonical one.
+        </summary>
+      </documentation>
+    </member>
+    <member id="56c6c57d085d4d1c" name="F:ReScribe.Core.Roslyn.PartialDeclarationRole.Canonical">
+      <signature>ReScribe.Core.Roslyn.PartialDeclarationRole.Canonical</signature>
+      <documentation>
+        <summary>
+        Identifies the partial declaration that carries the primary or authoritative definition of a partial type or member.
+        </summary>
+      </documentation>
+    </member>
+    <member id="86e05a9be2e44b62" name="F:ReScribe.Core.Roslyn.PartialDeclarationRole.NonCanonicalPart">
+      <signature>ReScribe.Core.Roslyn.PartialDeclarationRole.NonCanonicalPart</signature>
+      <documentation>
+        <summary>
+        Identifies a partial declaration of a type that is not the canonical part selected for documentation generation.
+        </summary>
+      </documentation>
+    </member>
+    <member id="83efb978ae2c4cb4" name="F:ReScribe.Core.Roslyn.PartialDeclarationRole.DuplicatePartialSummary">
+      <signature>ReScribe.Core.Roslyn.PartialDeclarationRole.DuplicatePartialSummary</signature>
+      <documentation>
+        <summary>
+        Identifies a partial declaration whose <c>summary</c> documentation duplicates a summary already provided by another partial declaration of the same symbol.
+        </summary>
+      </documentation>
+    </member>
+    <member id="a157bd8369a34f35" name="T:ReScribe.Core.Roslyn.PartialOwnershipDecision">
+      <signature>record ReScribe.Core.Roslyn.PartialOwnershipDecision(ReScribe.Core.Roslyn.PartialDeclarationRole Role, Microsoft.CodeAnalysis.SyntaxNode? CanonicalDeclaration, string? DuplicateSummaryDetail = null)</signature>
+      <documentation>
+        <summary>
+        Represents the ownership decision for a partial type declaration, identifying its role, the canonical declaration selected for summary generation, and optional detail describing duplicate declarations.
+        </summary>
+        <param name="Role"><para>The <see cref="PartialDeclarationRole"/> assigned to the declaration.</para></param>
+        <param name="CanonicalDeclaration"><para>
+        The declaration node designated as canonical for the partial type, or <see langword="null"/> when no canonical declaration is selected.
+        </para></param>
+        <param name="DuplicateSummaryDetail"><para>
+        Optional text describing duplicate summary documentation across partial declarations, or <see langword="null"/> when none is provided.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="6074ed67641b4b30" name="T:ReScribe.Core.Roslyn.PartialOwnerResolver">
+      <signature>class ReScribe.Core.Roslyn.PartialOwnerResolver</signature>
+      <documentation>
+        <summary>
+        Determines which partial declaration of a symbol should own its XML documentation. <see cref="Evaluate(ISymbol, Microsoft.CodeAnalysis.SyntaxNode, Microsoft.CodeAnalysis.Compilation)"/> classifies a given declaration as canonical, non-canonical, or a duplicate summary, and <see cref="GetCanonicalDeclarationNode(ISymbol, Microsoft.CodeAnalysis.Compilation)"/> returns the canonical declaration node for a symbol, excluding auto-generated syntax trees from writable candidates.
+        </summary>
+      </documentation>
+    </member>
+    <member id="8198a67a68a6474f" name="M:ReScribe.Core.Roslyn.PartialOwnerResolver.Evaluate(Microsoft.CodeAnalysis.ISymbol,Microsoft.CodeAnalysis.SyntaxNode,Microsoft.CodeAnalysis.Compilation)">
+      <signature>public static ReScribe.Core.Roslyn.PartialOwnershipDecision ReScribe.Core.Roslyn.PartialOwnerResolver.Evaluate(Microsoft.CodeAnalysis.ISymbol symbol, Microsoft.CodeAnalysis.SyntaxNode declarationNode, Microsoft.CodeAnalysis.Compilation compilation)</signature>
+      <documentation>
+        <summary>
+        Determines whether <paramref name="declarationNode"/> is the canonical declaration or a non-canonical part for <paramref name="symbol"/>, covering partial methods, properties, events, and partial named types. Throws <see cref="ArgumentNullException"/> if any argument is <see langword="null"/>.
+        </summary>
+        <param name="symbol">
+        The symbol whose declaration ownership is evaluated. Partial members and partial named types receive pair- or multi-part resolution.
+        </param>
+        <param name="declarationNode">The syntax node of the declaration being evaluated.</param>
+        <param name="compilation">
+        The compilation used to determine which partial parts are writable and which are generated.
+        </param>
+        <returns>
+        A <see cref="PartialOwnershipDecision"/> containing the role of <paramref name="declarationNode"/> and the node designated as canonical for the symbol.
+        </returns>
+      </documentation>
+    </member>
+    <member id="8489abfb81a24d32" name="M:ReScribe.Core.Roslyn.PartialOwnerResolver.GetCanonicalDeclarationNode(Microsoft.CodeAnalysis.ISymbol,Microsoft.CodeAnalysis.Compilation)">
+      <signature>public static Microsoft.CodeAnalysis.SyntaxNode? ReScribe.Core.Roslyn.PartialOwnerResolver.GetCanonicalDeclarationNode(Microsoft.CodeAnalysis.ISymbol symbol, Microsoft.CodeAnalysis.Compilation compilation)</signature>
+      <documentation>
+        <summary>
+        Returns the source declaration node that should carry the XML documentation for <paramref name="symbol"/>. For partial methods, properties, and events, it prefers the documented half, then a writable non-generated half. For partial types with multiple declarations, it prefers the first documented writable declaration ordered by file path and position.
+        </summary>
+        <param name="symbol">The symbol whose canonical declaration node is requested.</param>
+        <param name="compilation">
+        The compilation used to determine whether each declaration's syntax tree is auto-generated.
+        </param>
+        <returns>
+        The canonical declaration <see cref="Microsoft.CodeAnalysis.SyntaxNode"/>, or <see langword="null"/> if no source declaration is available.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

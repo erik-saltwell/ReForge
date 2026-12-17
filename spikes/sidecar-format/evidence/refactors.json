@@ -1,0 +1,694 @@
+[
+  {
+    "case": "short-baseline",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "short-method",
+    "contracts": {
+      "Distribute(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "short-parameter",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "CS1572",
+        "msg": "XML comment has a param tag for 'parts', but there is no parameter by that name"
+      },
+      {
+        "code": "CS1573",
+        "msg": "Parameter 'count' has no matching param tag in the XML comment for 'PriceCalculator.SplitEvenly(decimal, int)' (but other parameters do)"
+      }
+    ]
+  },
+  {
+    "case": "short-type",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int64)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "short-add",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "CS1591",
+        "msg": "Missing XML comment for publicly visible type or member 'PriceCalculator.SplitEvenly(decimal, bool)'"
+      }
+    ]
+  },
+  {
+    "case": "short-reorder",
+    "contracts": {
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ],
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "short-move",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "short-move-dir",
+    "contracts": {
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ],
+      "SplitEvenly(System.Decimal,System.Int32)": []
+    },
+    "diagnostics": [
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@id='4ba296f805']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      }
+    ]
+  },
+  {
+    "case": "short-rename-file",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "short-rename-pair",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [],
+      "SplitEvenly(System.Decimal)": []
+    },
+    "diagnostics": [
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@id='245d3fa0a4']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      },
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@id='4ba296f805']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      },
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@id='123f399853']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      },
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@id='c828a6a2a4']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      },
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@id='48592df3d8']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      }
+    ]
+  },
+  {
+    "case": "short-delete",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "short-copy",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ],
+      "Separate(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "short-duplicate",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "Splits a total. WRONG_DUPLICATE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "CS1571",
+        "msg": "XML comment has a duplicate param tag for 'total'"
+      },
+      {
+        "code": "CS1571",
+        "msg": "XML comment has a duplicate param tag for 'parts'"
+      }
+    ]
+  },
+  {
+    "case": "short-duplicate-summary",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "EXTRA"
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "short-regenerate",
+    "contracts": {
+      "Distribute(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "full-baseline",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "full-method",
+    "contracts": {
+      "Distribute(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "full-parameter",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "CS1572",
+        "msg": "XML comment has a param tag for 'parts', but there is no parameter by that name"
+      },
+      {
+        "code": "CS1573",
+        "msg": "Parameter 'count' has no matching param tag in the XML comment for 'PriceCalculator.SplitEvenly(decimal, int)' (but other parameters do)"
+      }
+    ]
+  },
+  {
+    "case": "full-type",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int64)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "full-add",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "CS1591",
+        "msg": "Missing XML comment for publicly visible type or member 'PriceCalculator.SplitEvenly(decimal, bool)'"
+      }
+    ]
+  },
+  {
+    "case": "full-reorder",
+    "contracts": {
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ],
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "full-move",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "full-move-dir",
+    "contracts": {
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ],
+      "SplitEvenly(System.Decimal,System.Int32)": []
+    },
+    "diagnostics": [
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@name='M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      }
+    ]
+  },
+  {
+    "case": "full-rename-file",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "full-rename-pair",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [],
+      "SplitEvenly(System.Decimal)": []
+    },
+    "diagnostics": [
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@name='T:Demo.PriceCalculator']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      },
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@name='M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      },
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@name='M:Demo.PriceCalculator.SplitEvenly(System.Decimal)']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      },
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@name='M:Demo.PriceCalculator.Swap``1(``0@,``0)']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      },
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@name='M:Demo.PriceCalculator.Validate(System.Int32)']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      }
+    ]
+  },
+  {
+    "case": "full-delete",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "full-copy",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ],
+      "Separate(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "full-duplicate",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "Splits a total. WRONG_DUPLICATE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "CS1571",
+        "msg": "XML comment has a duplicate param tag for 'total'"
+      },
+      {
+        "code": "CS1571",
+        "msg": "XML comment has a duplicate param tag for 'parts'"
+      }
+    ]
+  },
+  {
+    "case": "full-duplicate-summary",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "EXTRA"
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "full-regenerate",
+    "contracts": {
+      "Distribute(System.Decimal,System.Int32)": [],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "local-baseline",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "local-method",
+    "contracts": {
+      "Distribute(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "local-parameter",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "CS1572",
+        "msg": "XML comment has a param tag for 'parts', but there is no parameter by that name"
+      },
+      {
+        "code": "CS1573",
+        "msg": "Parameter 'count' has no matching param tag in the XML comment for 'PriceCalculator.SplitEvenly(decimal, int)' (but other parameters do)"
+      }
+    ]
+  },
+  {
+    "case": "local-type",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int64)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "local-add",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "CS1591",
+        "msg": "Missing XML comment for publicly visible type or member 'PriceCalculator.SplitEvenly(decimal, bool)'"
+      }
+    ]
+  },
+  {
+    "case": "local-reorder",
+    "contracts": {
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ],
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "local-move",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "local-move-dir",
+    "contracts": {
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ],
+      "SplitEvenly(System.Decimal,System.Int32)": []
+    },
+    "diagnostics": [
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@key='SplitEvenly-decimal-int']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      }
+    ]
+  },
+  {
+    "case": "local-rename-file",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "local-rename-pair",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [],
+      "SplitEvenly(System.Decimal)": []
+    },
+    "diagnostics": [
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@key='PriceCalculator']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      },
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@key='SplitEvenly-decimal-int']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      },
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@key='SplitEvenly-decimal']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      },
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@key='Swap']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      },
+      {
+        "code": "CS1589",
+        "msg": "Unable to include XML fragment 'doc/members/member[@key='Validate']/documentation/*' of file 'PriceCalculator.rescribe.xml' -- File not found."
+      }
+    ]
+  },
+  {
+    "case": "local-delete",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "local-copy",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ],
+      "Separate(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "local-duplicate",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "Splits a total. WRONG_DUPLICATE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "CS1571",
+        "msg": "XML comment has a duplicate param tag for 'total'"
+      },
+      {
+        "code": "CS1571",
+        "msg": "XML comment has a duplicate param tag for 'parts'"
+      }
+    ]
+  },
+  {
+    "case": "local-duplicate-summary",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "EXTRA"
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "local-regenerate",
+    "contracts": {
+      "Distribute(System.Decimal,System.Int32)": [],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": []
+  },
+  {
+    "case": "inline-parameter",
+    "contracts": {
+      "SplitEvenly(System.Decimal,System.Int32)": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "SplitEvenly(System.Decimal)": [
+        "Splits equally between exactly two people."
+      ]
+    },
+    "diagnostics": [
+      {
+        "code": "CS1572",
+        "msg": "XML comment has a param tag for 'parts', but there is no parameter by that name"
+      },
+      {
+        "code": "CS1573",
+        "msg": "Parameter 'count' has no matching param tag in the XML comment for 'PriceCalculator.SplitEvenly(decimal, int)' (but other parameters do)"
+      }
+    ]
+  }
+]

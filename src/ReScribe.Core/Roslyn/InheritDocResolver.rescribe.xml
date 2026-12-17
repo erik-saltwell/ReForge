@@ -1,0 +1,125 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="bbe336d111fb43c6" name="T:ReScribe.Core.Roslyn.InheritDocStatus">
+      <signature>enum ReScribe.Core.Roslyn.InheritDocStatus</signature>
+      <documentation>
+        <summary>
+        Identifies the outcome of resolving an inherited XML documentation reference for a member: <see cref="None"/> when no inheritance was requested, <see cref="Resolved"/> when a single base contract was found, <see cref="Ambiguous"/> when multiple candidates matched, and <see cref="Unresolved"/> when no usable base contract was found.
+        </summary>
+      </documentation>
+    </member>
+    <member id="fe2440eb39dd49c3" name="F:ReScribe.Core.Roslyn.InheritDocStatus.None">
+      <signature>ReScribe.Core.Roslyn.InheritDocStatus.None</signature>
+      <documentation>
+        <summary>Indicates that no inherited documentation status applies to the member.</summary>
+      </documentation>
+    </member>
+    <member id="8b0b7e1a2e9d470a" name="F:ReScribe.Core.Roslyn.InheritDocStatus.Resolved">
+      <signature>ReScribe.Core.Roslyn.InheritDocStatus.Resolved</signature>
+      <documentation>
+        <summary>
+        Indicates that an <c>inheritdoc</c> reference was found and successfully resolved to an inherited base member's documentation.
+        </summary>
+      </documentation>
+    </member>
+    <member id="460382ad345c4097" name="F:ReScribe.Core.Roslyn.InheritDocStatus.Ambiguous">
+      <signature>ReScribe.Core.Roslyn.InheritDocStatus.Ambiguous</signature>
+      <documentation>
+        <summary>
+        Indicates that multiple inherited documentation sources matched the member, so no single inherited contract could be unambiguously selected.
+        </summary>
+      </documentation>
+    </member>
+    <member id="3cb91425d42d4fef" name="F:ReScribe.Core.Roslyn.InheritDocStatus.Unresolved">
+      <signature>ReScribe.Core.Roslyn.InheritDocStatus.Unresolved</signature>
+      <documentation>
+        <summary>
+        Indicates that an <c>inheritdoc</c> reference could not be resolved to a base member's documentation.
+        </summary>
+      </documentation>
+    </member>
+    <member id="73ac54512fa844ba" name="T:ReScribe.Core.Roslyn.InheritDocResolution">
+      <signature>record ReScribe.Core.Roslyn.InheritDocResolution(ReScribe.Core.Roslyn.InheritDocStatus Status, Microsoft.CodeAnalysis.ISymbol? TargetSymbol, System.Collections.Generic.IReadOnlyList&lt;Microsoft.CodeAnalysis.ISymbol&gt; CandidateTargets, string? FailureReason, bool TargetIsExternalWithoutXml, bool TargetHasInclude, string? InheritedRawXml, System.Collections.Generic.IReadOnlySet&lt;ReScribe.Core.Models.DocSection&gt; InheritedSections, System.Collections.Generic.IReadOnlyDictionary&lt;string, string&gt; RemappedParams, System.Collections.Generic.IReadOnlyDictionary&lt;string, string&gt; RemappedTypeParams)</signature>
+      <documentation>
+        <summary>
+        Represents the outcome of resolving an <c>inheritdoc</c> reference, including the resolved target symbol, inherited documentation content, and any parameter name remappings. <see cref='None'/> provides a resolution with status <see cref='InheritDocStatus.None'/>.
+        </summary>
+        <param name="Status"><para>The outcome of the <c>inheritdoc</c> resolution attempt.</para></param>
+        <param name="TargetSymbol"><para>
+        The symbol whose documentation was inherited, or <see langword='null'/> if no target was resolved.
+        </para></param>
+        <param name="CandidateTargets"><para>The symbols considered as inheritance sources during resolution.</para></param>
+        <param name="FailureReason"><para>
+        The reason resolution failed, or <see langword='null'/> if no failure occurred.
+        </para></param>
+        <param name="TargetIsExternalWithoutXml"><para>
+        <see langword='true'/> if the target is defined outside the compilation and has no XML documentation available; otherwise, <see langword='false'/>.
+        </para></param>
+        <param name="TargetHasInclude"><para>
+        <see langword='true'/> if the target's documentation uses an include reference; otherwise, <see langword='false'/>.
+        </para></param>
+        <param name="InheritedRawXml"><para>
+        The raw XML documentation inherited from the target, or <see langword='null'/> if none was inherited.
+        </para></param>
+        <param name="InheritedSections"><para>The documentation section kinds inherited from the target.</para></param>
+        <param name="RemappedParams"><para>
+        Maps parameter names in the inherited documentation to the replacement names used for the inheriting member.
+        </para></param>
+        <param name="RemappedTypeParams"><para>
+        Maps type parameter names in the inherited documentation to the replacement names used for the inheriting member.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="e5f088635a184df1" name="P:ReScribe.Core.Roslyn.InheritDocResolution.None">
+      <signature>public static ReScribe.Core.Roslyn.InheritDocResolution ReScribe.Core.Roslyn.InheritDocResolution.None { get; }</signature>
+      <documentation>
+        <summary>
+        Gets a resolution with status <see cref="InheritDocStatus.None"/>, no target symbol, no candidate targets, no failure reason, no inherited XML or sections, and no parameter or type parameter remappings.
+        </summary>
+      </documentation>
+    </member>
+    <member id="f39ae4d656914481" name="T:ReScribe.Core.Roslyn.InheritDocResolver">
+      <signature>class ReScribe.Core.Roslyn.InheritDocResolver</signature>
+      <documentation>
+        <summary>
+        Resolves the documentation source for <c>&lt;inheritdoc/&gt;</c> elements by locating the target symbol via an explicit <c>cref</c>, a same-named base or interface member, or the implicit targets of the member, and building the inherited XML sections. Resolution follows transitive <c>&lt;inheritdoc/&gt;</c> chains and reports ambiguous or unresolved targets as status values rather than throwing, except that <see cref="Resolve"/> throws <see cref="ArgumentNullException"/> if any of its arguments is <see langword="null"/>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="756bf13f53104129" name="M:ReScribe.Core.Roslyn.InheritDocResolver.Resolve(Microsoft.CodeAnalysis.ISymbol,Microsoft.CodeAnalysis.CSharp.Syntax.XmlNodeSyntax,Microsoft.CodeAnalysis.SemanticModel,Microsoft.CodeAnalysis.Compilation)">
+      <signature>public ReScribe.Core.Roslyn.InheritDocResolution ReScribe.Core.Roslyn.InheritDocResolver.Resolve(Microsoft.CodeAnalysis.ISymbol memberSymbol, Microsoft.CodeAnalysis.CSharp.Syntax.XmlNodeSyntax inheritDocElement, Microsoft.CodeAnalysis.SemanticModel semanticModel, Microsoft.CodeAnalysis.Compilation compilation)</signature>
+      <documentation>
+        <summary>
+        Resolves the <c>&lt;inheritdoc/&gt;</c> element for <paramref name="memberSymbol"/> by determining its target from an explicit cref, a cref-less implicit target, or the transitive inheritance chain. Returns an unresolved result rather than throwing when the target cannot be determined or a circular chain is detected. Throws <see cref="ArgumentNullException"/> if any argument is <see langword="null"/>.
+        </summary>
+        <param name="memberSymbol">
+        The member whose documentation is inheriting content; used as the basis for implicit target lookup.
+        </param>
+        <param name="inheritDocElement">
+        The <c>&lt;inheritdoc/&gt;</c> syntax node to interpret, including any <c>cref</c> attribute.
+        </param>
+        <param name="semanticModel">
+        The semantic model used to bind explicit <c>cref</c> references in <paramref name="inheritDocElement"/>.
+        </param>
+        <param name="compilation">
+        The compilation used to resolve symbols and source declarations for the inherited target.
+        </param>
+        <returns>
+        An <see cref="InheritDocResolution"/> whose status indicates whether the target was resolved, ambiguous, or unresolved, along with the target symbol and inherited content when resolved.
+        </returns>
+      </documentation>
+    </member>
+    <member id="b58e7d9de7d44e91" name="M:ReScribe.Core.Roslyn.InheritDocResolver.FindImplicitTargets(Microsoft.CodeAnalysis.ISymbol)">
+      <signature>public static (ReScribe.Core.Roslyn.InheritDocStatus Status, Microsoft.CodeAnalysis.ISymbol? Target, System.Collections.Generic.IReadOnlyList&lt;Microsoft.CodeAnalysis.ISymbol&gt; Candidates, string? Reason) ReScribe.Core.Roslyn.InheritDocResolver.FindImplicitTargets(Microsoft.CodeAnalysis.ISymbol symbol)</signature>
+      <documentation>
+        <summary>
+        Resolves the member that an implicit inheritdoc on <paramref name="symbol"/> inherits documentation from, based on its kind. Constructors match a base constructor by parameter types. Methods, properties, and events use the overridden member, then their explicit interface implementations. Named types use their base type, then their direct interfaces. Other symbol kinds, and symbols with no match, are unresolved. Multiple matches yield an ambiguous result.
+        </summary>
+        <param name="symbol">The member symbol to resolve an implicit documentation source for.</param>
+        <returns>
+        A tuple whose <c>Status</c> is <c>Resolved</c> with a single <c>Target</c>, <c>Ambiguous</c> with all matching <c>Candidates</c> and a formatted <c>Reason</c>, or <c>Unresolved</c> with a <see langword="null"/> <c>Target</c>, an empty <c>Candidates</c> list, and a <c>Reason</c> describing the failure.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

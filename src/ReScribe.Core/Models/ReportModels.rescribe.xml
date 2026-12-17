@@ -1,0 +1,245 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="f2ac7e1b747d467f" name="T:ReScribe.Core.Models.FindingKind">
+      <signature>enum ReScribe.Core.Models.FindingKind</signature>
+      <documentation>
+        <summary>
+        Identifies the category of a documentation quality finding: <see cref="ContractConflict"/> for documentation that contradicts the member's visible behavior, <see cref="Structural"/> for missing or malformed XML documentation elements, and <see cref="Policy"/> for violations of configured documentation rules.
+        </summary>
+      </documentation>
+    </member>
+    <member id="012f97fba7e443fc" name="F:ReScribe.Core.Models.FindingKind.ContractConflict">
+      <signature>ReScribe.Core.Models.FindingKind.ContractConflict</signature>
+      <documentation>
+        <summary>
+        Identifies a finding kind reporting that a member's documentation contract conflicts with another contract statement for that member.
+        </summary>
+      </documentation>
+    </member>
+    <member id="fe70a4c1e656434a" name="F:ReScribe.Core.Models.FindingKind.Structural">
+      <signature>ReScribe.Core.Models.FindingKind.Structural</signature>
+      <documentation>
+        <summary>
+        Identifies a finding that reports a structural mismatch between the documentation and the member's code, such as missing, extra, or misnamed documentation sections.
+        </summary>
+      </documentation>
+    </member>
+    <member id="4ac6143f5666450e" name="F:ReScribe.Core.Models.FindingKind.Policy">
+      <signature>ReScribe.Core.Models.FindingKind.Policy</signature>
+      <documentation>
+        <summary>
+        Identifies a finding raised by policy evaluation of documentation against required ReScribe rules, as opposed to structural or schema-level validation findings.
+        </summary>
+      </documentation>
+    </member>
+    <member id="91bfa876d8fd4df3" name="T:ReScribe.Core.Models.ReviewRecommendation">
+      <signature>enum ReScribe.Core.Models.ReviewRecommendation</signature>
+      <documentation>
+        <summary>
+        Classifies a review outcome as <see cref="LikelyIntentionalChange"/>, <see cref="LikelyDefect"/>, or <see cref="Uncertain"/>, indicating whether an observed code change is likely deliberate or likely a defect.
+        </summary>
+      </documentation>
+    </member>
+    <member id="dea6e2c7ae9e48e9" name="F:ReScribe.Core.Models.ReviewRecommendation.LikelyIntentionalChange">
+      <signature>ReScribe.Core.Models.ReviewRecommendation.LikelyIntentionalChange</signature>
+      <documentation>
+        <summary>
+        Indicates that the reviewed change appears to be deliberate and should be retained rather than reverted or treated as a defect.
+        </summary>
+      </documentation>
+    </member>
+    <member id="c04f3fc984f04e0f" name="F:ReScribe.Core.Models.ReviewRecommendation.LikelyDefect">
+      <signature>ReScribe.Core.Models.ReviewRecommendation.LikelyDefect</signature>
+      <documentation>
+        <summary>
+        Indicates that the review recommendation identifies the reviewed documentation as likely describing a defect in the member's code rather than a documentation-only issue.
+        </summary>
+      </documentation>
+    </member>
+    <member id="e5c331322e764d70" name="F:ReScribe.Core.Models.ReviewRecommendation.Uncertain">
+      <signature>ReScribe.Core.Models.ReviewRecommendation.Uncertain</signature>
+      <documentation>
+        <summary>
+        Indicates that the review outcome is inconclusive and requires further human assessment before the member is accepted or rejected.
+        </summary>
+      </documentation>
+    </member>
+    <member id="113588544da145d5" name="T:ReScribe.Core.Models.AppliedEditAction">
+      <signature>enum ReScribe.Core.Models.AppliedEditAction</signature>
+      <documentation>
+        <summary>
+        Identifies the kind of change applied to an XML documentation element: <c>Added</c> when a new element is inserted, <c>Updated</c> when an existing element is replaced, <c>Removed</c> when an existing element is deleted, and <c>InheritDoc</c> when the element is written as an inheritdoc reference.
+        </summary>
+      </documentation>
+    </member>
+    <member id="e89472ef2a044b14" name="F:ReScribe.Core.Models.AppliedEditAction.Added">
+      <signature>ReScribe.Core.Models.AppliedEditAction.Added</signature>
+      <documentation>
+        <summary>Indicates that the edit action inserted new content into the target member or document.</summary>
+      </documentation>
+    </member>
+    <member id="724ef7b33c434c3f" name="F:ReScribe.Core.Models.AppliedEditAction.Updated">
+      <signature>ReScribe.Core.Models.AppliedEditAction.Updated</signature>
+      <documentation>
+        <summary>Indicates that the edit action updated an existing member's documentation in place.</summary>
+      </documentation>
+    </member>
+    <member id="039d4e9b7ef84848" name="F:ReScribe.Core.Models.AppliedEditAction.Removed">
+      <signature>ReScribe.Core.Models.AppliedEditAction.Removed</signature>
+      <documentation>
+        <summary>Indicates that the applied edit removed the target member or element from the document.</summary>
+      </documentation>
+    </member>
+    <member id="ee3e695e63b24b33" name="F:ReScribe.Core.Models.AppliedEditAction.InheritDoc">
+      <signature>ReScribe.Core.Models.AppliedEditAction.InheritDoc</signature>
+      <documentation>
+        <summary>
+        Identifies an applied edit action that writes an <c>inheritdoc</c> reference in place of explicit member documentation.
+        </summary>
+      </documentation>
+    </member>
+    <member id="d825857e10e24e18" name="T:ReScribe.Core.Models.AppliedEditCategory">
+      <signature>enum ReScribe.Core.Models.AppliedEditCategory</signature>
+      <documentation>
+        <summary>
+        Classifies an applied edit as <see cref="Safe"/> or <see cref="Unsafe"/> to indicate whether the edit is considered safe to apply without further review.
+        </summary>
+      </documentation>
+    </member>
+    <member id="a9bbf5264cb54999" name="F:ReScribe.Core.Models.AppliedEditCategory.Safe">
+      <signature>ReScribe.Core.Models.AppliedEditCategory.Safe</signature>
+      <documentation>
+        <summary>
+        Indicates an applied edit that is classified as safe, meaning it does not alter the observable behavior of the member.
+        </summary>
+      </documentation>
+    </member>
+    <member id="b5ea07cb44924172" name="F:ReScribe.Core.Models.AppliedEditCategory.Unsafe">
+      <signature>ReScribe.Core.Models.AppliedEditCategory.Unsafe</signature>
+      <documentation>
+        <summary>
+        Identifies an applied edit that changes observable behavior or contract semantics and therefore requires review before it is accepted.
+        </summary>
+      </documentation>
+    </member>
+    <member id="e9d95a933e4f4fc5" name="T:ReScribe.Core.Models.FindingItem">
+      <signature>record ReScribe.Core.Models.FindingItem(string DiagnosticId, string? FindingId, ReScribe.Core.Models.FindingKind Kind, string File, int Line, int Column, string Member, string? Section, string Message, string? Claim = null, string? ObservedBehavior = null, string? Evidence = null, ReScribe.Core.Models.ReviewRecommendation? Recommendation = null)</signature>
+      <documentation>
+        <summary>
+        Represents a single review finding emitted for a documented C# member, carrying its diagnostic identity, source location, and optional claim, evidence, and recommendation details.
+        </summary>
+        <param name="DiagnosticId"><para>The identifier of the diagnostic that produced this finding.</para></param>
+        <param name="FindingId"><para>
+        An optional identifier that uniquely identifies this finding, or <see langword="null"/> if none is assigned.
+        </para></param>
+        <param name="Kind"><para>The category of the finding.</para></param>
+        <param name="File"><para>The source file path where the finding applies.</para></param>
+        <param name="Line"><para>The line number of the finding location in <see cref="File"/>.</para></param>
+        <param name="Column"><para>The column number of the finding location in <see cref="File"/>.</para></param>
+        <param name="Member"><para>The name of the member to which the finding applies.</para></param>
+        <param name="Section"><para>
+        The documentation section to which the finding relates, or <see langword="null"/> if not section-specific.
+        </para></param>
+        <param name="Message"><para>The human-readable description of the finding.</para></param>
+        <param name="Claim"><para>
+        The documentation claim being evaluated, or <see langword="null"/> if not applicable.
+        </para></param>
+        <param name="ObservedBehavior"><para>
+        The behavior observed in the code that relates to the finding, or <see langword="null"/> if not provided.
+        </para></param>
+        <param name="Evidence"><para>Supporting evidence for the finding, or <see langword="null"/> if not provided.</para></param>
+        <param name="Recommendation"><para>
+        The recommended review action for the finding, or <see langword="null"/> if none is provided.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="bf493c21d4584dff" name="T:ReScribe.Core.Models.AppliedEdit">
+      <signature>record ReScribe.Core.Models.AppliedEdit(string File, string Member, string Section, ReScribe.Core.Models.AppliedEditAction Action, ReScribe.Core.Models.AppliedEditCategory Category)</signature>
+      <documentation>
+        <summary>
+        Represents a single edit applied to a member's documentation section, identifying the target file, member, and section along with the applied action and its category.
+        </summary>
+        <param name="File"><para>The path of the file in which the edit was applied.</para></param>
+        <param name="Member"><para>The identifier of the documented member that was edited.</para></param>
+        <param name="Section"><para>The name of the documentation section that was edited.</para></param>
+        <param name="Action"><para>The <see cref="AppliedEditAction"/> describing the kind of change applied.</para></param>
+        <param name="Category"><para>The <see cref="AppliedEditCategory"/> classifying the edit.</para></param>
+      </documentation>
+    </member>
+    <member id="461154264f6542d0" name="T:ReScribe.Core.Models.OperationalError">
+      <signature>record ReScribe.Core.Models.OperationalError(string DiagnosticId, string? File, string? Member, string Message)</signature>
+      <documentation>
+        <summary>
+        Represents an operational error identified by a diagnostic code and described by a message, optionally associated with a source file and member.
+        </summary>
+        <param name="DiagnosticId"><para>The diagnostic code that identifies the category of the error.</para></param>
+        <param name="File"><para>
+        The source file path associated with the error, or <see langword="null"/> if no file is associated.
+        </para></param>
+        <param name="Member"><para>
+        The name of the member associated with the error, or <see langword="null"/> if no member is associated.
+        </para></param>
+        <param name="Message"><para>The human-readable description of the error.</para></param>
+      </documentation>
+    </member>
+    <member id="376730e6d2ad4211" name="T:ReScribe.Core.Models.RunSummary">
+      <signature>record ReScribe.Core.Models.RunSummary(int FilesChecked, int MembersAnalyzed, int CacheHits, int AppliedSafe, int AppliedUnsafe, int ReviewRequired, int FindingsTotal, int ErrorsTotal)</signature>
+      <documentation>
+        <summary>Immutable summary of the counts reported for a single analysis run.</summary>
+        <param name="FilesChecked"><para>Number of files checked during the run.</para></param>
+        <param name="MembersAnalyzed"><para>Number of members analyzed during the run.</para></param>
+        <param name="CacheHits"><para>Number of members whose analysis was served from cache.</para></param>
+        <param name="AppliedSafe"><para>Number of safe changes applied.</para></param>
+        <param name="AppliedUnsafe"><para>Number of unsafe changes applied.</para></param>
+        <param name="ReviewRequired"><para>Number of items flagged for manual review.</para></param>
+        <param name="FindingsTotal"><para>Total number of findings reported.</para></param>
+        <param name="ErrorsTotal"><para>Total number of errors reported.</para></param>
+      </documentation>
+    </member>
+    <member id="64508c63de784368" name="T:ReScribe.Core.Models.RunReport">
+      <signature>record ReScribe.Core.Models.RunReport(int SchemaVersion, string Command, bool Complete, ReScribe.Core.Models.RunSummary Summary, System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Models.FindingItem&gt; Findings, System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Models.AppliedEdit&gt; Applied, System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Models.OperationalError&gt; Errors)</signature>
+      <documentation>
+        <summary>
+        Represents the outcome of a run, including its command, completion status, aggregate totals, and the findings, applied edits, and operational errors it produced. <see cref="ComputeExitCode"/> derives an exit code from this data.
+        </summary>
+        <param name="SchemaVersion"><para>
+        The version of the report schema. Reports produced by this version use <see cref="CurrentSchemaVersion"/>.
+        </para></param>
+        <param name="Command"><para>The name of the command that produced the report.</para></param>
+        <param name="Complete"><para>
+        Whether the run finished. A value of <see langword="false"/> causes <see cref="ComputeExitCode"/> to return 2.
+        </para></param>
+        <param name="Summary"><para>
+        Aggregate totals for the run, including the <c>ErrorsTotal</c> and <c>FindingsTotal</c> values that <see cref="ComputeExitCode"/> checks.
+        </para></param>
+        <param name="Findings"><para>
+        The findings reported by the run. A non-empty list causes <see cref="ComputeExitCode"/> to return a nonzero exit code when no errors are present.
+        </para></param>
+        <param name="Applied"><para>The edits applied during the run.</para></param>
+        <param name="Errors"><para>
+        The operational errors encountered during the run. Any entry causes <see cref="ComputeExitCode"/> to return 2.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="123dc9a321054a00" name="P:ReScribe.Core.Models.RunReport.WrittenFiles">
+      <signature>public System.Collections.Generic.IReadOnlyList&lt;string&gt; ReScribe.Core.Models.RunReport.WrittenFiles { get; init; }</signature>
+      <documentation>
+        <summary>
+        Specifies the schema version number that <see cref="RunReport"/> instances are written with, currently <c>1</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="4da4d958acc54289" name="M:ReScribe.Core.Models.RunReport.ComputeExitCode(System.Boolean)">
+      <signature>public int ReScribe.Core.Models.RunReport.ComputeExitCode(bool exitZero = false)</signature>
+      <documentation>
+        <summary>
+        Returns the process exit code for this run: <c>2</c> if the run is incomplete or has operational errors, <c>1</c> if it has findings and <paramref name="exitZero"/> is <see langword="false"/>, and <c>0</c> otherwise.
+        </summary>
+        <param name="exitZero">
+        <see langword="true"/> to return <c>0</c> instead of <c>1</c> when the run has findings but no operational errors or incompleteness.
+        </param>
+        <returns>The exit code: <c>0</c>, <c>1</c>, or <c>2</c>.</returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

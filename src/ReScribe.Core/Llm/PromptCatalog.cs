@@ -5,19 +5,13 @@ using ReScribe.Core.Roslyn;
 
 namespace ReScribe.Core.Llm;
 
-/// <summary>
-/// Provides the prompt version identifier, quality rubric and contrasting examples text, and the generation and analysis system prompts plus user prompt builders used to request XML documentation from the language model.
-/// </summary>
+/// <include file="PromptCatalog.rescribe.xml" path="doc/members/member[@id='35f1cf33cb7c4bb5']/documentation/*" />
 public static class PromptCatalog
 {
-    /// <summary>
-    /// Identifies the version of the prompt set used by <see cref="PromptCatalog"/> when building LLM requests, with the value <c>prompt-v5</c>.
-    /// </summary>
+    /// <include file="PromptCatalog.rescribe.xml" path="doc/members/member[@id='4351cdea4dae480b']/documentation/*" />
     public const string CurrentPromptVersion = "prompt-v5";
 
-    /// <summary>
-    /// Contains the quality rubric text, including the contract-worthiness trade-off and the five binary PASS/FAIL documentation dimensions, that is embedded in LLM prompts used by ReScribe to generate XML documentation.
-    /// </summary>
+    /// <include file="PromptCatalog.rescribe.xml" path="doc/members/member[@id='149d9f8d04d74d19']/documentation/*" />
     public const string QualityRubricText = """
         Core Trade-Off (Contract-Worthiness Frontier):
         Optimize for maximum caller and black-box test utility at minimum length and brittleness.
@@ -54,9 +48,7 @@ public static class PromptCatalog
            Use third-person singular indicative for methods ("Returns...", "Deletes...", "Creates...").
         """;
 
-    /// <summary>
-    /// Provides the static prompt text that illustrates good and bad XML documentation summaries, covering exception-trigger wording, <c>Task</c> return omission, boundary parameter contracts, and orchestration method phrasing.
-    /// </summary>
+    /// <include file="PromptCatalog.rescribe.xml" path="doc/members/member[@id='d3a0da1cd5fc4ba3']/documentation/*" />
     public const string ContrastingExamplesText = """
         Contrasting Good vs. Bad Examples:
 
@@ -90,9 +82,7 @@ public static class PromptCatalog
         <summary>Builds the analysis user prompt for <paramref name="member"/> by combining its applicable section requirements and structural-finding status with the context payload from <paramref name="packet"/>.</summary>
         """;
 
-    /// <summary>
-    /// Gets the system prompt text that instructs the language model to generate XML documentation for a single undocumented C# member, including the quality rubric, contrasting good and bad examples, and output rules.
-    /// </summary>
+    /// <include file="PromptCatalog.rescribe.xml" path="doc/members/member[@id='735f17ba2b084725']/documentation/*" />
     public static string GenerateDocSystemPrompt { get; } = $"""
         You are ReScribe, a precision C# XML documentation generator for developers and coding agents.
         Generate concise, high-density, testable XML documentation for the single undocumented target C# member in the provided context.
@@ -110,9 +100,7 @@ public static class PromptCatalog
         - Escape literal `<`, `>`, `&` in prose as `&lt;`, `&gt;`, `&amp;`.
         """;
 
-    /// <summary>
-    /// Provides the system prompt that instructs the language model to analyze existing managed XML documentation against visible C# code and propose only strictly necessary typed XML edits.
-    /// </summary>
+    /// <include file="PromptCatalog.rescribe.xml" path="doc/members/member[@id='2f7941b33b11415d']/documentation/*" />
     public static string AnalyzeDocSystemPrompt { get; } = """
         You are ReScribe, a precision C# XML documentation maintenance analyzer.
         Your job is to evaluate existing managed XML documentation on a target C# member against the visible code, initializing constructors, `[undocumented callee]` helpers, `[documented callee]` contracts, and `INHERITED CONTRACT`, judge every behavioral claim, and propose ONLY strictly necessary typed XML edits.
@@ -161,18 +149,7 @@ public static class PromptCatalog
         Return strictly valid JSON matching the schema (`claims` and `proposed_edits`).
         """;
 
-    /// <summary>
-    /// Builds the GENERATE_MISSING_DOC user prompt for <paramref name="member"/> by combining its required documentation sections, expected parameter names, and returns and value rules with the context payload from <paramref name="packet"/>.
-    /// </summary>
-    /// <param name="member">
-    /// The target member whose applicable documentation sections, expected parameter names, and effective section policies determine the prompt's requirements.
-    /// </param>
-    /// <param name="packet">
-    /// The context packet whose rendered prompt payload is appended after the requirements header.
-    /// </param>
-    /// <returns>
-    /// The complete prompt text, with the requirement header lines followed by the payload of <paramref name="packet"/>.
-    /// </returns>
+    /// <include file="PromptCatalog.rescribe.xml" path="doc/members/member[@id='2c005f53ad8342f1']/documentation/*" />
     public static string BuildGenerateUserPrompt(TargetMember member, ContextPacket packet)
     {
         var applicability = ApplicabilityAnalyzer.Analyze(member.Symbol, member.DeclarationNode);
@@ -215,18 +192,7 @@ public static class PromptCatalog
         return sb.ToString();
     }
 
-    /// <summary>
-    /// Builds the analysis user prompt for <paramref name="member"/> by combining its applicable documentation section requirements and structural-finding status with the context payload from <paramref name="packet"/>.
-    /// </summary>
-    /// <param name="member">
-    /// The target member whose documentation is analyzed; its symbol and declaration node determine the expected sections and parameter names.
-    /// </param>
-    /// <param name="packet">
-    /// The context packet whose <see cref="Models.ContextPacket.PromptPayload"/> text is appended to the end of the prompt.
-    /// </param>
-    /// <returns>
-    /// The assembled prompt text, with each requirement on its own line followed by the packet payload.
-    /// </returns>
+    /// <include file="PromptCatalog.rescribe.xml" path="doc/members/member[@id='996c87e6d9dc41ab']/documentation/*" />
     public static string BuildAnalyzeUserPrompt(TargetMember member, ContextPacket packet)
     {
         var applicability = ApplicabilityAnalyzer.Analyze(member.Symbol, member.DeclarationNode);
@@ -243,13 +209,7 @@ public static class PromptCatalog
         return sb.ToString();
     }
 
-    /// <summary>
-    /// Builds a retry prompt that lists each entry in <paramref name="validationErrors"/> verbatim as a bullet and instructs the model to fix only those errors and return a strictly valid JSON object matching the schema.
-    /// </summary>
-    /// <param name="validationErrors">
-    /// The exact validation error messages from the previous response, each rendered on its own line in the prompt in enumeration order.
-    /// </param>
-    /// <returns>The prompt text containing the validation error list and correction instructions.</returns>
+    /// <include file="PromptCatalog.rescribe.xml" path="doc/members/member[@id='0a129f29d69c4d03']/documentation/*" />
     public static string BuildTargetedValidationRetryPrompt(IReadOnlyList<string> validationErrors)
     {
         var sb = new StringBuilder();

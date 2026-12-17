@@ -11,26 +11,20 @@ using ReScribe.Core.Workspace;
 
 namespace ReScribe.Core.Context;
 
-/// <summary>
-/// Immutable options that control the depth and token budget used when building a context packet. <see cref="Default"/> uses the defaults defined by <c>TokenBudgetEstimator</c>.
-/// </summary>
-/// <param name="MaxDepth">Maximum depth of context to include in the packet.</param>
-/// <param name="SoftTokenTarget">Preferred token budget for the packet.</param>
-/// <param name="HardTokenCap">Upper token limit that the packet is not intended to exceed.</param>
+/// <include file="ContextPacketBuilder.rescribe.xml" path="doc/members/member[@id='cf719486d2094a63']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="MaxDepth"><include file="ContextPacketBuilder.rescribe.xml" path="doc/members/member[@id='cf719486d2094a63']/documentation/param[@name='MaxDepth']/*" /></param>
+/// <param name="SoftTokenTarget"><include file="ContextPacketBuilder.rescribe.xml" path="doc/members/member[@id='cf719486d2094a63']/documentation/param[@name='SoftTokenTarget']/*" /></param>
+/// <param name="HardTokenCap"><include file="ContextPacketBuilder.rescribe.xml" path="doc/members/member[@id='cf719486d2094a63']/documentation/param[@name='HardTokenCap']/*" /></param>
 public sealed record ContextPacketOptions(
     int MaxDepth = TokenBudgetEstimator.DefaultMaxDepth,
     int SoftTokenTarget = TokenBudgetEstimator.DefaultSoftTokenTarget,
     int HardTokenCap = TokenBudgetEstimator.DefaultHardTokenCap)
 {
-    /// <summary>
-    /// Gets a shared instance of <see cref="ContextPacketOptions"/> constructed with the default maximum depth, soft token target, and hard token cap.
-    /// </summary>
+    /// <include file="ContextPacketBuilder.rescribe.xml" path="doc/members/member[@id='07799ea6e12542e3']/documentation/*" />
     public static ContextPacketOptions Default { get; } = new();
 }
 
-/// <summary>
-/// Builds a prompt-ready context packet for a target member by assembling its declaration, containing type header, referenced fields and properties, inherited contract, and bounded callee expansions. Callee expansion is limited by the token budget in the supplied options, and omitted callees are reported in the payload and dependency entries.
-/// </summary>
+/// <include file="ContextPacketBuilder.rescribe.xml" path="doc/members/member[@id='d97373e19e0d41dc']/documentation/*" />
 public sealed class ContextPacketBuilder
 {
     private static readonly ConditionalWeakTable<Compilation, CompilationContextCache> CompilationCaches = new();
@@ -79,30 +73,7 @@ public sealed class ContextPacketBuilder
         miscellaneousOptions: SymbolDisplayMiscellaneousOptions.UseSpecialTypes
             | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
 
-    /// <summary>
-    /// Builds a <see cref="ContextPacket"/> for <paramref name="target"/> containing its declaration, containing-type context, inherited contract when applicable, and referenced callee dependencies, using <paramref name="semanticModel"/> and <paramref name="compilation"/> for symbol resolution. Throws <see cref="ArgumentNullException"/> if <paramref name="target"/>, <paramref name="semanticModel"/>, or <paramref name="compilation"/> is <see langword="null"/>.
-    /// </summary>
-    /// <param name="target">
-    /// The target member whose declaration, managed XML elements, and structural findings are included in the packet.
-    /// </param>
-    /// <param name="semanticModel">
-    /// The semantic model used to resolve symbols referenced by the target member and its callees.
-    /// </param>
-    /// <param name="compilation">
-    /// The compilation used to resolve inherited documentation and to supply per-compilation caches for callee expansion.
-    /// </param>
-    /// <param name="expiredAffirmationReason">
-    /// An optional reason appended as an expired affirmation hint when it is not empty or white space; it is trimmed before inclusion.
-    /// </param>
-    /// <param name="options">
-    /// The token budget and traversal limits applied to callee expansion, or <see langword="null"/> to use the default options.
-    /// </param>
-    /// <param name="cancellationToken">
-    /// A token that cancels callee traversal; cancellation is observed during expansion and throws <see cref="System.OperationCanceledException"/>.
-    /// </param>
-    /// <returns>
-    /// A <see cref="ContextPacket"/> containing the prompt payload, canonical target code and existing XML, sorted dependency entries, and whether callee expansion was truncated for the token budget.
-    /// </returns>
+    /// <include file="ContextPacketBuilder.rescribe.xml" path="doc/members/member[@id='5c063c932b9946fb']/documentation/*" />
     public ContextPacket Build(
         TargetMember target,
         SemanticModel semanticModel,

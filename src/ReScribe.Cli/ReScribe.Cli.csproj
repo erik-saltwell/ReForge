@@ -14,12 +14,13 @@
     <RepositoryUrl>https://github.com/erik-saltwell/ReForge</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>csharp;dotnet;roslyn;xml-documentation;xmldoc;llm;cli;ai;coding-agents</PackageTags>
-    <PackageReleaseNotes>Initial V1.0.0 release: Roslyn-verified C# XML documentation generation and maintenance, RS1001 contract conflict detection, SQLite content-hashed caching, committed affirmations, multi-provider LLM support, and the bundled rescribe-review agent skill.</PackageReleaseNotes>
+    <PackageReleaseNotes>Initial V1.0.0 release: Roslyn-verified C# XML documentation generation and maintenance, RS1001 contract conflict detection, SQLite content-hashed caching, committed affirmations, multi-provider LLM support, sidecar storage, and the bundled rescribe-review and rescribe-contracts skills.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
     <None Include="..\..\docs\rescribe\README.md" Pack="true" PackagePath="\" />
     <EmbeddedResource Include="Skills\rescribe-review\SKILL.md" LogicalName="ReScribe.Cli.Skills.rescribe-review.SKILL.md" />
+    <EmbeddedResource Include="Skills\rescribe-contracts\SKILL.md" LogicalName="ReScribe.Cli.Skills.rescribe-contracts.SKILL.md" />
   </ItemGroup>
 
   <ItemGroup>
@@ -30,4 +31,7 @@
     <ProjectReference Include="..\ReScribe.Core\ReScribe.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup Label="ReScribe">
+    <AdditionalFiles Include="**/*.rescribe.xml" Exclude="@(AdditionalFiles)" />
+  </ItemGroup>
 </Project>

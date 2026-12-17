@@ -1,0 +1,127 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="e573034335534cfe" name="T:ReScribe.Core.Llm.StructuredInvocationOptions">
+      <signature>record ReScribe.Core.Llm.StructuredInvocationOptions(string? ModelId = null, int MaxTransientRetries = 3, int MaxSchemaRetries = 2, System.TimeSpan? RequestTimeout = null, System.TimeSpan? BaseBackoff = null)</signature>
+      <documentation>
+        <summary>
+        Specifies the model selection, retry limits, request timeout, and backoff settings for a structured LLM invocation.
+        </summary>
+        <param name="ModelId"><para>
+        The model identifier to use for the invocation, or <see langword="null"/> when not specified.
+        </para></param>
+        <param name="MaxTransientRetries"><para>
+        The maximum number of retries for transient failures. Defaults to <c>3</c>.
+        </para></param>
+        <param name="MaxSchemaRetries"><para>
+        The maximum number of retries when the structured response does not match the expected schema. Defaults to <c>2</c>.
+        </para></param>
+        <param name="RequestTimeout"><para>The request timeout, or <see langword="null"/> when not specified.</para></param>
+        <param name="BaseBackoff"><para>
+        The base delay used for retry backoff, or <see langword="null"/> when not specified.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="cfae6513acc64fd3" name="T:ReScribe.Core.Llm.StructuredInvocationResult`1">
+      <signature>record ReScribe.Core.Llm.StructuredInvocationResult&lt;T&gt;(T Value, string RawJson, int Attempts, long? InputTokens = null, long? OutputTokens = null)</signature>
+      <documentation>
+        <summary>
+        Represents the outcome of a structured LLM invocation, carrying the parsed <see cref="Value"/>, the raw JSON response, the number of attempts made, and optional input and output token counts.
+        </summary>
+        <typeparam name="T"><para>The type of the parsed value produced by the invocation.</para></typeparam>
+        <param name="Value"><para>The parsed result value.</para></param>
+        <param name="RawJson"><para>The raw JSON text returned by the model.</para></param>
+        <param name="Attempts"><para>The number of invocation attempts made to obtain <see cref="Value"/>.</para></param>
+        <param name="InputTokens"><para>
+        The number of input tokens consumed, or <see langword="null"/> if not reported.
+        </para></param>
+        <param name="OutputTokens"><para>
+        The number of output tokens produced, or <see langword="null"/> if not reported.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="3e15a2bb301c44be" name="T:ReScribe.Core.Llm.StructuredOutputInvoker">
+      <signature>class ReScribe.Core.Llm.StructuredOutputInvoker</signature>
+      <documentation>
+        <summary>
+        Invokes an <see cref="Microsoft.Extensions.AI.IChatClient"/> to obtain a JSON response conforming to a supplied response format, retrying transient provider failures and schema-invalid responses with correction turns, and deserializing the result into <typeparamref name="T"/>. Throws <see cref="LlmFailureException"/> on content-filter refusals, truncated responses, non-transient provider errors, or when schema-valid JSON is not produced within the allowed attempts.
+        </summary>
+      </documentation>
+    </member>
+    <member id="dfb91dbd9fab4905" name="M:ReScribe.Core.Llm.StructuredOutputInvoker.#ctor(System.Func{System.TimeSpan,System.Threading.CancellationToken,System.Threading.Tasks.Task},System.Func{System.Double})">
+      <signature>public ReScribe.Core.Llm.StructuredOutputInvoker.StructuredOutputInvoker(System.Func&lt;System.TimeSpan, System.Threading.CancellationToken, System.Threading.Tasks.Task&gt;? delayAsync = null, System.Func&lt;double&gt;? jitterRandom = null)</signature>
+      <documentation>
+        <summary>
+        Creates an invoker that uses the supplied delay and jitter sources, substituting <see cref="System.Threading.Tasks.Task.Delay(System.TimeSpan,System.Threading.CancellationToken)"/> and a shared random number generator when they are omitted.
+        </summary>
+        <param name="delayAsync">
+        The delay function invoked with a time span and cancellation token to wait between attempts. When <see langword="null"/>, waits using <see cref="System.Threading.Tasks.Task.Delay(System.TimeSpan,System.Threading.CancellationToken)"/>.
+        </param>
+        <param name="jitterRandom">
+        The function that supplies a random value used to add jitter to delays. When <see langword="null"/>, uses a value from <see cref="System.Random.Shared"/> via <see cref="System.Random.NextDouble"/>.
+        </param>
+      </documentation>
+    </member>
+    <member id="99f6a974413742b0" name="M:ReScribe.Core.Llm.StructuredOutputInvoker.InvokeAsync``1(Microsoft.Extensions.AI.IChatClient,System.Collections.Generic.IReadOnlyList{Microsoft.Extensions.AI.ChatMessage},Microsoft.Extensions.AI.ChatResponseFormatJson,ReScribe.Core.Llm.StructuredInvocationOptions,System.Threading.CancellationToken)">
+      <signature>public System.Threading.Tasks.Task&lt;ReScribe.Core.Llm.StructuredInvocationResult&lt;T&gt;&gt; ReScribe.Core.Llm.StructuredOutputInvoker.InvokeAsync&lt;T&gt;(Microsoft.Extensions.AI.IChatClient chatClient, System.Collections.Generic.IReadOnlyList&lt;Microsoft.Extensions.AI.ChatMessage&gt; initialMessages, Microsoft.Extensions.AI.ChatResponseFormatJson responseFormat, ReScribe.Core.Llm.StructuredInvocationOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) where T : class</signature>
+      <documentation>
+        <summary>
+        Sends the conversation to <paramref name="chatClient"/> with the JSON response format and deserializes the reply into <typeparamref name="T"/>. When the reply is not valid JSON for the schema, feeds the error back to the model for a correction turn, up to <see cref="StructuredInvocationOptions.MaxSchemaRetries"/> times. Throws <see cref="ArgumentNullException"/> if <paramref name="chatClient"/>, <paramref name="initialMessages"/>, or <paramref name="responseFormat"/> is <see langword="null"/>, and <see cref="LlmFailureException"/> if the response is refused, truncated, or still invalid after all schema retries.
+        </summary>
+        <typeparam name="T">The reference type that the model's JSON response is deserialized into.</typeparam>
+        <param name="chatClient">
+        The chat client used to send each request. Must not be <see langword="null"/>.
+        </param>
+        <param name="initialMessages">
+        The starting conversation messages. The list is copied and is not modified. Must not be <see langword="null"/>.
+        </param>
+        <param name="responseFormat">
+        The JSON response format requested from the model. Its schema name appears in failure messages. Must not be <see langword="null"/>.
+        </param>
+        <param name="options">
+        The model, retry, and timeout settings, or <see langword="null"/> to use default settings.
+        </param>
+        <param name="cancellationToken">
+        The token that cancels the invocation. User cancellation propagates as <see cref="System.OperationCanceledException"/>.
+        </param>
+        <returns>
+        A <see cref="StructuredInvocationResult{T}"/> containing the parsed value, its canonical JSON, the total number of attempts, and accumulated input and output token counts, each <see langword="null"/> when zero.
+        </returns>
+      </documentation>
+    </member>
+    <member id="a035be3d49f743ea" name="M:ReScribe.Core.Llm.StructuredOutputInvoker.ComputeBackoffDelay(System.Int32,System.TimeSpan,System.Nullable{System.TimeSpan},System.TimeSpan)">
+      <signature>internal System.TimeSpan ReScribe.Core.Llm.StructuredOutputInvoker.ComputeBackoffDelay(int attempt, System.TimeSpan baseBackoff, System.TimeSpan? retryAfter, System.TimeSpan maxCap)</signature>
+      <documentation>
+        <summary>
+        Computes the delay before the next retry attempt, preferring a positive <paramref name="retryAfter"/> value clamped to the cap, and otherwise using exponential backoff with added jitter that is limited to the cap.
+        </summary>
+        <param name="attempt">The zero-based retry attempt number used as the exponent of the backoff growth.</param>
+        <param name="baseBackoff">
+        The base delay scaled by a power of two for each attempt and by jitter when no positive <paramref name="retryAfter"/> is supplied.
+        </param>
+        <param name="retryAfter">
+        An optional server-requested delay. When it is greater than <see cref="System.TimeSpan.Zero"/>, it is returned, clamped to the effective cap; otherwise it is ignored.
+        </param>
+        <param name="maxCap">
+        The upper bound for the returned delay. Values greater than 30 seconds are reduced to 30 seconds.
+        </param>
+        <returns>
+        The delay to wait before the next attempt, at most the effective cap (30 seconds or <paramref name="maxCap"/>, whichever is smaller).
+        </returns>
+      </documentation>
+    </member>
+    <member id="c7d35435d3b8467e" name="M:ReScribe.Core.Llm.StructuredOutputInvoker.ExtractJsonObject(System.String)">
+      <signature>internal static string ReScribe.Core.Llm.StructuredOutputInvoker.ExtractJsonObject(string raw)</signature>
+      <documentation>
+        <summary>
+        Extracts candidate JSON object text from <paramref name="raw"/> by removing markdown code fences and surrounding explanatory prose. Returns <c>string.Empty</c> when <paramref name="raw"/> is <see langword="null"/>, empty, or consists only of white-space characters.
+        </summary>
+        <param name="raw">
+        The model response text that may contain a markdown code fence or explanatory prose around a JSON object.
+        </param>
+        <returns>
+        The text from the first <c>{</c> through the last <c>}</c> when both are present after fence removal, otherwise the trimmed text after fence removal.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

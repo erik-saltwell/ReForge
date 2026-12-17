@@ -181,7 +181,7 @@ Implements Spike 17's empirically validated **Strategy B+**:
 - **`PartialOwnerResolver`:** Determines canonical owner for partial members (C# compiler precedence; write missing docs to defining half unless source-generated) and flags duplicate `<summary>` on partial types (`RS2007`).
 - **`XmlDocInspector`:** Parses leading `DocumentationCommentTriviaSyntax` with `DocumentationMode.Diagnose`:
   - Flags malformed XML (`RS2004`) so the block is left untouched.
-  - Detects `<include>` directives (exempting member from `RS2001`).
+  - Detects remaining external `<include>` directives (exempting member from `RS2001`).
   - Enumerates top-level XML elements, assigns sequential IDs (`E0`, `E1`, ...) **only** to managed sections (`required`/`optional`), excludes `ignore`/custom/structural elements from edit authority, and records deterministic findings (`RS2001` missing required, `RS2002` prohibited `remove`, `RS2003` obsolete `<param>`/`<returns>`).
 
 ### 4.4 Call-Graph Ordering & Context Packet Builder (`ReScribe.Core.Context`)
@@ -232,13 +232,12 @@ Implements Spike 17's empirically validated **Strategy B+**:
 A critical design subtlety on `update`: **callers in Wave `k+1` must see updated documentation from callees in Wave `k` within the same pass**, while **disk writes must remain strictly atomic per file** (if a second member in `FileA.cs` fails with `RS9003`, `FileA.cs` must stay untouched on disk).
 
 **Solution — Working In-Memory Roslyn `Solution` Snapshot:**
-1. Maintain a mutable in-memory `workingSolution` initialized from the loaded Roslyn `Solution`, plus a per-file `PendingFileEditBuffer` and `failedFiles` set.
+1. `SidecarSession` expands owned includes across the loaded solution before collecting symbols, including dependencies of a file-scoped run. Maintain a mutable in-memory `workingSolution` initialized from that snapshot, plus a per-file `PendingFileEditBuffer` and `failedFiles` set.
 2. Execute topological waves sequentially (`Wave 0`, `Wave 1`, ...); within each wave, process independent members concurrently via `Parallel.ForEachAsync` bounded by `[llm].concurrency`.
 3. When a member in Wave `k` produces approved edits, record them in `PendingFileEditBuffer[file]` and immediately apply its updated `SourceText` to `workingSolution` (via `Solution.WithDocumentText`).
 4. Wave `k+1` builds context packets against `workingSolution`, so callers automatically read Wave `k`'s newly generated callee docs in the same pass — achieving single-pass idempotence without touching disk prematurely!
-5. After all waves complete (or if cancellation triggers):
-   - For each file with pending edits **and not in `failedFiles`**: assemble final `SourceText` from original disk text + approved span edits, run `PostEditVerificationGate`, write via `AtomicFileWriter`, and record written doc hashes in SQLite's `generated_doc_tracking`.
-   - Any file in `failedFiles` gets **zero** disk writes while all completed members' LLM answers remain cached in SQLite for automatic resume on the next run.
+5. After all waves, verify the logical edits. For each successful target, `SidecarDocument` projects documentation into owned XML and source links, including migration and metadata-only changes. Verify the parsed XML, declaration links and executable tokens. Map reported positions back to the physical declaration and sidecar.
+6. Register the project build input, then replace XML before C# using atomic sibling writes. Atomicity is per file. The writer checks snapshots and attempts to roll back its XML if source replacement fails. A process interruption can still leave an orphan, which requires review unless it matches the original inline documentation. Report applied edits and record generated hashes and clean cache entries only for successful writes.
 
 ### 4.9 CLI Host, Rendering, & Review Skill (`ReScribe.Cli`)
 

@@ -1,101 +1,63 @@
 namespace ReScribe.Core.Models;
 
-/// <summary>
-/// Identifies the category of a documentation quality finding: <see cref="ContractConflict"/> for documentation that contradicts the member's visible behavior, <see cref="Structural"/> for missing or malformed XML documentation elements, and <see cref="Policy"/> for violations of configured documentation rules.
-/// </summary>
+/// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='f2ac7e1b747d467f']/documentation/*" />
 public enum FindingKind
 {
-    /// <summary>
-    /// Identifies a finding kind reporting that a member's documentation contract conflicts with another contract statement for that member.
-    /// </summary>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='012f97fba7e443fc']/documentation/*" />
     ContractConflict,
-    /// <summary>
-    /// Identifies a finding that reports a structural mismatch between the documentation and the member's code, such as missing, extra, or misnamed documentation sections.
-    /// </summary>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='fe70a4c1e656434a']/documentation/*" />
     Structural,
-    /// <summary>
-    /// Identifies a finding raised by policy evaluation of documentation against required ReScribe rules, as opposed to structural or schema-level validation findings.
-    /// </summary>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='4ac6143f5666450e']/documentation/*" />
     Policy
 }
 
-/// <summary>
-/// Classifies a review outcome as <see cref="LikelyIntentionalChange"/>, <see cref="LikelyDefect"/>, or <see cref="Uncertain"/>, indicating whether an observed code change is likely deliberate or likely a defect.
-/// </summary>
+/// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='91bfa876d8fd4df3']/documentation/*" />
 public enum ReviewRecommendation
 {
-    /// <summary>
-    /// Indicates that the reviewed change appears to be deliberate and should be retained rather than reverted or treated as a defect.
-    /// </summary>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='dea6e2c7ae9e48e9']/documentation/*" />
     LikelyIntentionalChange,
-    /// <summary>
-    /// Indicates that the review recommendation identifies the reviewed documentation as likely describing a defect in the member's code rather than a documentation-only issue.
-    /// </summary>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='c04f3fc984f04e0f']/documentation/*" />
     LikelyDefect,
-    /// <summary>
-    /// Indicates that the review outcome is inconclusive and requires further human assessment before the member is accepted or rejected.
-    /// </summary>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e5c331322e764d70']/documentation/*" />
     Uncertain
 }
 
-/// <summary>
-/// Identifies the kind of change applied to an XML documentation element: <c>Added</c> when a new element is inserted, <c>Updated</c> when an existing element is replaced, <c>Removed</c> when an existing element is deleted, and <c>InheritDoc</c> when the element is written as an inheritdoc reference.
-/// </summary>
+/// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='113588544da145d5']/documentation/*" />
 public enum AppliedEditAction
 {
-    /// <summary>Indicates that the edit action inserted new content into the target member or document.</summary>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e89472ef2a044b14']/documentation/*" />
     Added,
-    /// <summary>Indicates that the edit action updated an existing member's documentation in place.</summary>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='724ef7b33c434c3f']/documentation/*" />
     Updated,
-    /// <summary>Indicates that the applied edit removed the target member or element from the document.</summary>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='039d4e9b7ef84848']/documentation/*" />
     Removed,
-    /// <summary>
-    /// Identifies an applied edit action that writes an <c>inheritdoc</c> reference in place of explicit member documentation.
-    /// </summary>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='ee3e695e63b24b33']/documentation/*" />
     InheritDoc
 }
 
-/// <summary>
-/// Classifies an applied edit as <see cref="Safe"/> or <see cref="Unsafe"/> to indicate whether the edit is considered safe to apply without further review.
-/// </summary>
+/// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='d825857e10e24e18']/documentation/*" />
 public enum AppliedEditCategory
 {
-    /// <summary>
-    /// Indicates an applied edit that is classified as safe, meaning it does not alter the observable behavior of the member.
-    /// </summary>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='a9bbf5264cb54999']/documentation/*" />
     Safe,
-    /// <summary>
-    /// Identifies an applied edit that changes observable behavior or contract semantics and therefore requires review before it is accepted.
-    /// </summary>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='b5ea07cb44924172']/documentation/*" />
     Unsafe
 }
 
-/// <summary>
-/// Represents a single review finding emitted for a documented C# member, carrying its diagnostic identity, source location, and optional claim, evidence, and recommendation details.
-/// </summary>
-/// <param name="DiagnosticId">The identifier of the diagnostic that produced this finding.</param>
-/// <param name="FindingId">
-/// An optional identifier that uniquely identifies this finding, or <see langword="null"/> if none is assigned.
-/// </param>
-/// <param name="Kind">The category of the finding.</param>
-/// <param name="File">The source file path where the finding applies.</param>
-/// <param name="Line">The line number of the finding location in <paramref name="File"/>.</param>
-/// <param name="Column">The column number of the finding location in <paramref name="File"/>.</param>
-/// <param name="Member">The name of the member to which the finding applies.</param>
-/// <param name="Section">
-/// The documentation section to which the finding relates, or <see langword="null"/> if not section-specific.
-/// </param>
-/// <param name="Message">The human-readable description of the finding.</param>
-/// <param name="Claim">
-/// The documentation claim being evaluated, or <see langword="null"/> if not applicable.
-/// </param>
-/// <param name="ObservedBehavior">
-/// The behavior observed in the code that relates to the finding, or <see langword="null"/> if not provided.
-/// </param>
-/// <param name="Evidence">Supporting evidence for the finding, or <see langword="null"/> if not provided.</param>
-/// <param name="Recommendation">
-/// The recommended review action for the finding, or <see langword="null"/> if none is provided.
-/// </param>
+/// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="DiagnosticId"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/param[@name='DiagnosticId']/*" /></param>
+/// <param name="FindingId"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/param[@name='FindingId']/*" /></param>
+/// <param name="Kind"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/param[@name='Kind']/*" /></param>
+/// <param name="File"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/param[@name='File']/*" /></param>
+/// <param name="Line"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/param[@name='Line']/*" /></param>
+/// <param name="Column"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/param[@name='Column']/*" /></param>
+/// <param name="Member"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/param[@name='Member']/*" /></param>
+/// <param name="Section"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/param[@name='Section']/*" /></param>
+/// <param name="Message"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/param[@name='Message']/*" /></param>
+/// <param name="Claim"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/param[@name='Claim']/*" /></param>
+/// <param name="ObservedBehavior"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/param[@name='ObservedBehavior']/*" /></param>
+/// <param name="Evidence"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/param[@name='Evidence']/*" /></param>
+/// <param name="Recommendation"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='e9d95a933e4f4fc5']/documentation/param[@name='Recommendation']/*" /></param>
 public sealed record FindingItem(
     string DiagnosticId,
     string? FindingId,
@@ -109,16 +71,18 @@ public sealed record FindingItem(
     string? Claim = null,
     string? ObservedBehavior = null,
     string? Evidence = null,
-    ReviewRecommendation? Recommendation = null);
+    ReviewRecommendation? Recommendation = null)
+{
+    public string? SidecarFile { get; init; }
+    public int? SidecarLine { get; init; }
+}
 
-/// <summary>
-/// Represents a single edit applied to a member's documentation section, identifying the target file, member, and section along with the applied action and its category.
-/// </summary>
-/// <param name="File">The path of the file in which the edit was applied.</param>
-/// <param name="Member">The identifier of the documented member that was edited.</param>
-/// <param name="Section">The name of the documentation section that was edited.</param>
-/// <param name="Action">The <see cref="AppliedEditAction"/> describing the kind of change applied.</param>
-/// <param name="Category">The <see cref="AppliedEditCategory"/> classifying the edit.</param>
+/// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='bf493c21d4584dff']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="File"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='bf493c21d4584dff']/documentation/param[@name='File']/*" /></param>
+/// <param name="Member"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='bf493c21d4584dff']/documentation/param[@name='Member']/*" /></param>
+/// <param name="Section"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='bf493c21d4584dff']/documentation/param[@name='Section']/*" /></param>
+/// <param name="Action"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='bf493c21d4584dff']/documentation/param[@name='Action']/*" /></param>
+/// <param name="Category"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='bf493c21d4584dff']/documentation/param[@name='Category']/*" /></param>
 public sealed record AppliedEdit(
     string File,
     string Member,
@@ -126,32 +90,26 @@ public sealed record AppliedEdit(
     AppliedEditAction Action,
     AppliedEditCategory Category);
 
-/// <summary>
-/// Represents an operational error identified by a diagnostic code and described by a message, optionally associated with a source file and member.
-/// </summary>
-/// <param name="DiagnosticId">The diagnostic code that identifies the category of the error.</param>
-/// <param name="File">
-/// The source file path associated with the error, or <see langword="null"/> if no file is associated.
-/// </param>
-/// <param name="Member">
-/// The name of the member associated with the error, or <see langword="null"/> if no member is associated.
-/// </param>
-/// <param name="Message">The human-readable description of the error.</param>
+/// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='461154264f6542d0']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="DiagnosticId"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='461154264f6542d0']/documentation/param[@name='DiagnosticId']/*" /></param>
+/// <param name="File"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='461154264f6542d0']/documentation/param[@name='File']/*" /></param>
+/// <param name="Member"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='461154264f6542d0']/documentation/param[@name='Member']/*" /></param>
+/// <param name="Message"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='461154264f6542d0']/documentation/param[@name='Message']/*" /></param>
 public sealed record OperationalError(
     string DiagnosticId,
     string? File,
     string? Member,
     string Message);
 
-/// <summary>Immutable summary of the counts reported for a single analysis run.</summary>
-/// <param name="FilesChecked">Number of files checked during the run.</param>
-/// <param name="MembersAnalyzed">Number of members analyzed during the run.</param>
-/// <param name="CacheHits">Number of members whose analysis was served from cache.</param>
-/// <param name="AppliedSafe">Number of safe changes applied.</param>
-/// <param name="AppliedUnsafe">Number of unsafe changes applied.</param>
-/// <param name="ReviewRequired">Number of items flagged for manual review.</param>
-/// <param name="FindingsTotal">Total number of findings reported.</param>
-/// <param name="ErrorsTotal">Total number of errors reported.</param>
+/// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='376730e6d2ad4211']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="FilesChecked"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='376730e6d2ad4211']/documentation/param[@name='FilesChecked']/*" /></param>
+/// <param name="MembersAnalyzed"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='376730e6d2ad4211']/documentation/param[@name='MembersAnalyzed']/*" /></param>
+/// <param name="CacheHits"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='376730e6d2ad4211']/documentation/param[@name='CacheHits']/*" /></param>
+/// <param name="AppliedSafe"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='376730e6d2ad4211']/documentation/param[@name='AppliedSafe']/*" /></param>
+/// <param name="AppliedUnsafe"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='376730e6d2ad4211']/documentation/param[@name='AppliedUnsafe']/*" /></param>
+/// <param name="ReviewRequired"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='376730e6d2ad4211']/documentation/param[@name='ReviewRequired']/*" /></param>
+/// <param name="FindingsTotal"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='376730e6d2ad4211']/documentation/param[@name='FindingsTotal']/*" /></param>
+/// <param name="ErrorsTotal"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='376730e6d2ad4211']/documentation/param[@name='ErrorsTotal']/*" /></param>
 public sealed record RunSummary(
     int FilesChecked,
     int MembersAnalyzed,
@@ -162,26 +120,14 @@ public sealed record RunSummary(
     int FindingsTotal,
     int ErrorsTotal);
 
-/// <summary>
-/// Represents the outcome of a run, including its command, completion status, aggregate totals, and the findings, applied edits, and operational errors it produced. <see cref="ComputeExitCode"/> derives an exit code from this data.
-/// </summary>
-/// <param name="SchemaVersion">
-/// The version of the report schema. Reports produced by this version use <see cref="CurrentSchemaVersion"/>.
-/// </param>
-/// <param name="Command">The name of the command that produced the report.</param>
-/// <param name="Complete">
-/// Whether the run finished. A value of <see langword="false"/> causes <see cref="ComputeExitCode"/> to return 2.
-/// </param>
-/// <param name="Summary">
-/// Aggregate totals for the run, including the <c>ErrorsTotal</c> and <c>FindingsTotal</c> values that <see cref="ComputeExitCode"/> checks.
-/// </param>
-/// <param name="Findings">
-/// The findings reported by the run. A non-empty list causes <see cref="ComputeExitCode"/> to return a nonzero exit code when no errors are present.
-/// </param>
-/// <param name="Applied">The edits applied during the run.</param>
-/// <param name="Errors">
-/// The operational errors encountered during the run. Any entry causes <see cref="ComputeExitCode"/> to return 2.
-/// </param>
+/// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='64508c63de784368']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="SchemaVersion"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='64508c63de784368']/documentation/param[@name='SchemaVersion']/*" /></param>
+/// <param name="Command"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='64508c63de784368']/documentation/param[@name='Command']/*" /></param>
+/// <param name="Complete"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='64508c63de784368']/documentation/param[@name='Complete']/*" /></param>
+/// <param name="Summary"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='64508c63de784368']/documentation/param[@name='Summary']/*" /></param>
+/// <param name="Findings"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='64508c63de784368']/documentation/param[@name='Findings']/*" /></param>
+/// <param name="Applied"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='64508c63de784368']/documentation/param[@name='Applied']/*" /></param>
+/// <param name="Errors"><include file="ReportModels.rescribe.xml" path="doc/members/member[@id='64508c63de784368']/documentation/param[@name='Errors']/*" /></param>
 public sealed record RunReport(
     int SchemaVersion,
     string Command,
@@ -191,18 +137,11 @@ public sealed record RunReport(
     IReadOnlyList<AppliedEdit> Applied,
     IReadOnlyList<OperationalError> Errors)
 {
-    /// <summary>
-    /// Specifies the schema version number that <see cref="RunReport"/> instances are written with, currently <c>1</c>.
-    /// </summary>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='123dc9a321054a00']/documentation/*" />
+    public IReadOnlyList<string> WrittenFiles { get; init; } = [];
     public const int CurrentSchemaVersion = 1;
 
-    /// <summary>
-    /// Returns the process exit code for this run: <c>2</c> if the run is incomplete or has operational errors, <c>1</c> if it has findings and <paramref name="exitZero"/> is <see langword="false"/>, and <c>0</c> otherwise.
-    /// </summary>
-    /// <param name="exitZero">
-    /// <see langword="true"/> to return <c>0</c> instead of <c>1</c> when the run has findings but no operational errors or incompleteness.
-    /// </param>
-    /// <returns>The exit code: <c>0</c>, <c>1</c>, or <c>2</c>.</returns>
+    /// <include file="ReportModels.rescribe.xml" path="doc/members/member[@id='4da4d958acc54289']/documentation/*" />
     public int ComputeExitCode(bool exitZero = false)
     {
         if (!Complete || Errors.Count > 0 || Summary.ErrorsTotal > 0)

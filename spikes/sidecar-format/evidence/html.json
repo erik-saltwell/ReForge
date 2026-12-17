@@ -1,0 +1,38 @@
+{
+  "inline-project": [
+    "<div class=\"markdown level1 summary\"><p>Gets the discount.</p>",
+    "<div class=\"markdown level1 summary\"><p>Splits a total. VERSION_ONE. The first share receives the remainder.</p>",
+    "<dd><p>The number of shares.</p>",
+    "<dd><p>The count is nonpositive.</p>"
+  ],
+  "inline-binary": [
+    "<div class=\"markdown level1 summary\"><p>Gets the discount.</p>",
+    "<div class=\"markdown level1 summary\"><p>Splits a total. VERSION_ONE. The first share receives the remainder.</p>",
+    "<dd><p>The number of shares.</p>",
+    "<dd><p>The count is nonpositive.</p>"
+  ],
+  "adjacent-tracked-project": [
+    "<div class=\"markdown level1 summary\"><p>Gets the discount.</p>",
+    "<div class=\"markdown level1 summary\"><p>Splits a total. VERSION_TWO. The first share receives the remainder.</p>",
+    "<dd><p>The number of shares.</p>",
+    "<dd><p>The count is nonpositive.</p>"
+  ],
+  "adjacent-tracked-binary": [
+    "<div class=\"markdown level1 summary\"><p>Gets the discount.</p>",
+    "<div class=\"markdown level1 summary\"><p>Splits a total. VERSION_TWO. The first share receives the remainder.</p>",
+    "<dd><p>The number of shares.</p>",
+    "<dd><p>The count is nonpositive.</p>"
+  ],
+  "parallel-tracked-project": [
+    "<div class=\"markdown level1 summary\"><p>Gets the discount.</p>",
+    "<div class=\"markdown level1 summary\"><p>Splits a total. VERSION_TWO. The first share receives the remainder.</p>",
+    "<dd><p>The number of shares.</p>",
+    "<dd><p>The count is nonpositive.</p>"
+  ],
+  "parallel-tracked-binary": [
+    "<div class=\"markdown level1 summary\"><p>Gets the discount.</p>",
+    "<div class=\"markdown level1 summary\"><p>Splits a total. VERSION_TWO. The first share receives the remainder.</p>",
+    "<dd><p>The number of shares.</p>",
+    "<dd><p>The count is nonpositive.</p>"
+  ]
+}

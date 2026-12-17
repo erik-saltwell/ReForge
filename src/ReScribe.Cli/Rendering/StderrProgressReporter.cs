@@ -2,9 +2,7 @@ using ReScribe.Core.Pipeline;
 
 namespace ReScribe.Cli.Rendering;
 
-/// <summary>
-/// Reports pipeline progress to a stderr <see cref="System.IO.TextWriter"/>. When verbosity is greater than zero and quiet is not set, each stage and member update is written as its own line. Otherwise, when progress is interactive and not disabled by noProgress or quiet, a single status line is rewritten in place and cleared by <see cref="Finish"/>. Nothing is written when progress is suppressed. The constructor throws <see cref="System.ArgumentNullException"/> if the stderr writer is <see langword="null"/>.
-/// </summary>
+/// <include file="StderrProgressReporter.rescribe.xml" path="doc/members/member[@id='7a7d0f36298e4606']/documentation/*" />
 public sealed class StderrProgressReporter : IProgressReporter
 {
     private const int MaxInlineLength = 72;
@@ -15,20 +13,7 @@ public sealed class StderrProgressReporter : IProgressReporter
     private readonly object _lock = new();
     private int _lastInlineLength;
 
-    /// <summary>
-    /// Creates a progress reporter that writes to <paramref name="stderr"/>. Throws <see cref="ArgumentNullException"/> if <paramref name="stderr"/> is <see langword="null"/>.
-    /// </summary>
-    /// <param name="stderr">
-    /// The writer that progress output is written to. Must not be <see langword="null"/>.
-    /// </param>
-    /// <param name="isInteractiveStderr">
-    /// Indicates whether the standard error stream is interactive. Progress output is enabled only when <see langword="true"/>.
-    /// </param>
-    /// <param name="noProgress">When <see langword="true"/>, disables progress output.</param>
-    /// <param name="quiet">When <see langword="true"/>, disables progress output and verbose output.</param>
-    /// <param name="verbosity">
-    /// The verbosity level. Verbose output is enabled when this value is greater than <c>0</c> and <paramref name="quiet"/> is <see langword="false"/>.
-    /// </param>
+    /// <include file="StderrProgressReporter.rescribe.xml" path="doc/members/member[@id='97fd39a3fe6d4044']/documentation/*" />
     public StderrProgressReporter(
         TextWriter stderr,
         bool isInteractiveStderr,
@@ -41,10 +26,7 @@ public sealed class StderrProgressReporter : IProgressReporter
         _enabled = !noProgress && !quiet && isInteractiveStderr;
     }
 
-    /// <summary>
-    /// Reports <paramref name="message"/> as a progress stage. When verbose, clears any inline progress line and writes <paramref name="message"/> as its own line; otherwise, when progress output is enabled, replaces the current inline progress line with <paramref name="message"/>; when progress output is disabled, writes nothing.
-    /// </summary>
-    /// <param name="message">The stage text to report.</param>
+    /// <include file="StderrProgressReporter.rescribe.xml" path="doc/members/member[@id='3469c41d7ae5407e']/documentation/*" />
     public void ReportStage(string message)
     {
         lock (_lock)
@@ -65,21 +47,7 @@ public sealed class StderrProgressReporter : IProgressReporter
         }
     }
 
-    /// <summary>
-    /// Reports analysis progress for a member to the stderr stream. When verbose, writes a full <c>[completed/total] memberDocId</c> line with a <c>(cache)</c> suffix if <paramref name="fromCache"/> is <see langword="true"/>. Otherwise, when progress display is enabled, rewrites a single inline line showing the shortened member name, and writes nothing when neither mode is active.
-    /// </summary>
-    /// <param name="completed">
-    /// The number of members analyzed so far, rendered as the numerator of the progress indicator.
-    /// </param>
-    /// <param name="total">
-    /// The total number of members being analyzed, rendered as the denominator of the progress indicator.
-    /// </param>
-    /// <param name="memberDocId">
-    /// The documentation identifier of the member being reported. In non-verbose mode, the inline display shows its name with the type prefix and parameter list removed.
-    /// </param>
-    /// <param name="fromCache">
-    /// <see langword="true"/> if the member's result was obtained from cache; this adds a <c>(cache)</c> marker in verbose mode only.
-    /// </param>
+    /// <include file="StderrProgressReporter.rescribe.xml" path="doc/members/member[@id='0b0e55093e194c8d']/documentation/*" />
     public void ReportMemberProgress(int completed, int total, string memberDocId, bool fromCache)
     {
         lock (_lock)
@@ -102,9 +70,7 @@ public sealed class StderrProgressReporter : IProgressReporter
         }
     }
 
-    /// <summary>
-    /// Clears the inline progress line currently written to standard error, if one is active, by overwriting it with spaces and returning the cursor to the start of the line. Acquires an internal lock before clearing.
-    /// </summary>
+    /// <include file="StderrProgressReporter.rescribe.xml" path="doc/members/member[@id='f6a97b173e9a4c5e']/documentation/*" />
     public void Finish()
     {
         lock (_lock)

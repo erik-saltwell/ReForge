@@ -1,0 +1,443 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="437deab183044664" name="T:ReScribe.Core.Models.ConfigLayer">
+      <signature>enum ReScribe.Core.Models.ConfigLayer</signature>
+      <documentation>
+        <summary>
+        Identifies the source layer of a configuration value: built-in defaults, a TOML file, an EditorConfig file, or command-line arguments.
+        </summary>
+      </documentation>
+    </member>
+    <member id="204d05d02f8445af" name="F:ReScribe.Core.Models.ConfigLayer.Default">
+      <signature>ReScribe.Core.Models.ConfigLayer.Default</signature>
+      <documentation>
+        <summary>
+        Identifies the lowest-precedence configuration layer, which holds built-in default settings applied when no higher-precedence layer supplies a value.
+        </summary>
+      </documentation>
+    </member>
+    <member id="4a651dc389b84baa" name="F:ReScribe.Core.Models.ConfigLayer.Toml">
+      <signature>ReScribe.Core.Models.ConfigLayer.Toml</signature>
+      <documentation>
+        <summary>Identifies the TOML configuration layer, which is loaded from a TOML file source.</summary>
+      </documentation>
+    </member>
+    <member id="b9e5734db83449bc" name="F:ReScribe.Core.Models.ConfigLayer.EditorConfig">
+      <signature>ReScribe.Core.Models.ConfigLayer.EditorConfig</signature>
+      <documentation>
+        <summary>Identifies the configuration layer that supplies values from <c>.editorconfig</c> files.</summary>
+      </documentation>
+    </member>
+    <member id="638a657002c94525" name="F:ReScribe.Core.Models.ConfigLayer.Cli">
+      <signature>ReScribe.Core.Models.ConfigLayer.Cli</signature>
+      <documentation>
+        <summary>
+        Identifies configuration values supplied through command-line arguments, which take precedence over environment and file-based layers.
+        </summary>
+      </documentation>
+    </member>
+    <member id="71e4d3e54e2d491e" name="T:ReScribe.Core.Models.ConfigOrigin">
+      <signature>record ReScribe.Core.Models.ConfigOrigin(ReScribe.Core.Models.ConfigLayer Layer, string? FilePath = null, int? LineNumber = null)</signature>
+      <documentation>
+        <summary>
+        Represents the origin of a configuration value, identifying the <see cref="Layer"/> that supplied it and optional source location details. <see cref="Format()"/> renders the origin as a bracketed label such as <c>[default]</c>, <c>[cli]</c>, <c>[path:line]</c>, or <c>[path]</c>.
+        </summary>
+        <param name="Layer"><para>The configuration layer that supplied the value.</para></param>
+        <param name="FilePath"><para>
+        The source file path for the value, included in the formatted output when <see cref="Layer"/> is <c>Toml</c> or <c>EditorConfig</c>. Optional; <see langword="null"/> omits the path.
+        </para></param>
+        <param name="LineNumber"><para>
+        The line number within <see cref="FilePath"/>, included in the formatted output alongside the path when <see cref="Layer"/> is <c>Toml</c> or <c>EditorConfig</c>. Optional; <see langword="null"/> omits the line.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="571fb8ded40f4d84" name="P:ReScribe.Core.Models.ConfigOrigin.Default">
+      <signature>public static ReScribe.Core.Models.ConfigOrigin ReScribe.Core.Models.ConfigOrigin.Default { get; }</signature>
+      <documentation>
+        <summary>
+        Gets a shared origin that identifies the <c>Default</c> configuration layer with no file path or line number.
+        </summary>
+      </documentation>
+    </member>
+    <member id="6353cd7827424f0f" name="P:ReScribe.Core.Models.ConfigOrigin.Cli">
+      <signature>public static ReScribe.Core.Models.ConfigOrigin ReScribe.Core.Models.ConfigOrigin.Cli { get; }</signature>
+      <documentation>
+        <summary>
+        Gets the origin for values supplied by the command-line layer, with no file path or line number.
+        </summary>
+      </documentation>
+    </member>
+    <member id="202e929dc48d4ff0" name="M:ReScribe.Core.Models.ConfigOrigin.Format">
+      <signature>public string ReScribe.Core.Models.ConfigOrigin.Format()</signature>
+      <documentation>
+        <summary>
+        Returns a bracketed label identifying where a configuration value originated: <c>[default]</c> or <c>[cli]</c> for those layers, <c>[filePath:lineNumber]</c> or <c>[filePath]</c> for TOML and EditorConfig origins depending on whether <see cref="LineNumber"/> is available, and the lowercased layer name otherwise.
+        </summary>
+        <returns>The bracketed origin label for this instance.</returns>
+      </documentation>
+    </member>
+    <member id="4ad55a5a142f4a77" name="T:ReScribe.Core.Models.ResolvedValue`1">
+      <signature>record ReScribe.Core.Models.ResolvedValue&lt;T&gt;(T Value, ReScribe.Core.Models.ConfigOrigin Origin)</signature>
+      <documentation>
+        <summary>
+        Represents a resolved configuration value together with the <see cref="ConfigOrigin"/> that supplied it.
+        </summary>
+        <typeparam name="T"><para>The type of the resolved configuration value.</para></typeparam>
+        <param name="Value"><para>The resolved configuration value.</para></param>
+        <param name="Origin"><para>The <see cref="ConfigOrigin"/> that supplied <see cref="Value"/>.</para></param>
+      </documentation>
+    </member>
+    <member id="50f9bfa9efad4210" name="T:ReScribe.Core.Models.VisibilityLevel">
+      <signature>enum ReScribe.Core.Models.VisibilityLevel</signature>
+      <documentation>
+        <summary>
+        Specifies the accessibility level of a ReScribe model member as <c>Public</c>, <c>Internal</c>, or <c>Private</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="553d7c0d658c4317" name="F:ReScribe.Core.Models.VisibilityLevel.Public">
+      <signature>ReScribe.Core.Models.VisibilityLevel.Public</signature>
+      <documentation>
+        <summary>Indicates that the member is publicly visible to all callers.</summary>
+      </documentation>
+    </member>
+    <member id="af0b4bdfb52e4c5f" name="F:ReScribe.Core.Models.VisibilityLevel.Internal">
+      <signature>ReScribe.Core.Models.VisibilityLevel.Internal</signature>
+      <documentation>
+        <summary>Indicates that the member is accessible only within the containing assembly.</summary>
+      </documentation>
+    </member>
+    <member id="3b7d773a559241d3" name="F:ReScribe.Core.Models.VisibilityLevel.Private">
+      <signature>ReScribe.Core.Models.VisibilityLevel.Private</signature>
+      <documentation>
+        <summary>
+        Indicates that the member is visible only within its declaring type and is not exposed outside it.
+        </summary>
+      </documentation>
+    </member>
+    <member id="2488c8e7afd14453" name="T:ReScribe.Core.Models.DocSection">
+      <signature>enum ReScribe.Core.Models.DocSection</signature>
+      <documentation>
+        <summary>
+        Identifies the kind of XML documentation section that ReScribe can generate or validate, such as <c>summary</c>, <c>param</c>, <c>returns</c>, <c>typeparam</c>, <c>value</c>, <c>exception</c>, <c>remarks</c>, <c>example</c>, or <c>seealso</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="730971912c1c4e50" name="F:ReScribe.Core.Models.DocSection.Summary">
+      <signature>ReScribe.Core.Models.DocSection.Summary</signature>
+      <documentation>
+        <summary>
+        Identifies the <c>summary</c> documentation section, which holds the summary description text of a member's XML documentation.
+        </summary>
+      </documentation>
+    </member>
+    <member id="4a5970595329456c" name="F:ReScribe.Core.Models.DocSection.Param">
+      <signature>ReScribe.Core.Models.DocSection.Param</signature>
+      <documentation>
+        <summary>
+        Identifies a <c>param</c> XML documentation section in the generated output, corresponding to a named method or delegate parameter.
+        </summary>
+      </documentation>
+    </member>
+    <member id="7c11485b61ed4144" name="F:ReScribe.Core.Models.DocSection.Returns">
+      <signature>ReScribe.Core.Models.DocSection.Returns</signature>
+      <documentation>
+        <summary>
+        Identifies a <see cref="DocSection"/> entry as a <c>returns</c> section, which describes the value produced by a non-void method or delegate.
+        </summary>
+      </documentation>
+    </member>
+    <member id="f5e500c19ec14486" name="F:ReScribe.Core.Models.DocSection.TypeParam">
+      <signature>ReScribe.Core.Models.DocSection.TypeParam</signature>
+      <documentation>
+        <summary>
+        Identifies a <c>typeparam</c> documentation section, used to describe a generic type parameter of the documented member.
+        </summary>
+      </documentation>
+    </member>
+    <member id="c952568d4f074385" name="F:ReScribe.Core.Models.DocSection.Value">
+      <signature>ReScribe.Core.Models.DocSection.Value</signature>
+      <documentation>
+        <summary>
+        Identifies the kind of documentation section, such as a summary, parameter, type parameter, returns, or value entry, that this <see cref="DocSection"/> represents.
+        </summary>
+      </documentation>
+    </member>
+    <member id="74fce8e5e4d34ba4" name="F:ReScribe.Core.Models.DocSection.Exception">
+      <signature>ReScribe.Core.Models.DocSection.Exception</signature>
+      <documentation>
+        <summary>
+        Identifies an <c>exception</c> documentation section, which describes an exception type that a member can throw.
+        </summary>
+      </documentation>
+    </member>
+    <member id="90d7b08ba7c248b6" name="F:ReScribe.Core.Models.DocSection.Remarks">
+      <signature>ReScribe.Core.Models.DocSection.Remarks</signature>
+      <documentation>
+        <summary>Identifies the <c>remarks</c> XML documentation section kind.</summary>
+      </documentation>
+    </member>
+    <member id="c697bf6f1e29427a" name="F:ReScribe.Core.Models.DocSection.Example">
+      <signature>ReScribe.Core.Models.DocSection.Example</signature>
+      <documentation>
+        <summary>Identifies the example documentation section kind.</summary>
+      </documentation>
+    </member>
+    <member id="fa461aeadbf941c6" name="F:ReScribe.Core.Models.DocSection.SeeAlso">
+      <signature>ReScribe.Core.Models.DocSection.SeeAlso</signature>
+      <documentation>
+        <summary>Identifies the section that lists related members or references for the documented member.</summary>
+      </documentation>
+    </member>
+    <member id="902169e274654f82" name="T:ReScribe.Core.Models.SectionPolicy">
+      <signature>enum ReScribe.Core.Models.SectionPolicy</signature>
+      <documentation>
+        <summary>
+        Specifies how a documentation section kind is handled during generation or validation: <c>Required</c> sections must be present, <c>Optional</c> sections may be present, <c>Remove</c> sections are stripped from existing documentation, and <c>Ignore</c> sections are left unchanged.
+        </summary>
+      </documentation>
+    </member>
+    <member id="5a1354f917b045cc" name="F:ReScribe.Core.Models.SectionPolicy.Required">
+      <signature>ReScribe.Core.Models.SectionPolicy.Required</signature>
+      <documentation>
+        <summary>
+        Indicates that the documentation section must be present for the member being documented, causing a missing section to be flagged as a finding.
+        </summary>
+      </documentation>
+    </member>
+    <member id="23a77bf705f045b1" name="F:ReScribe.Core.Models.SectionPolicy.Optional">
+      <signature>ReScribe.Core.Models.SectionPolicy.Optional</signature>
+      <documentation>
+        <summary>Indicates that a section is permitted in the generated documentation but is not required.</summary>
+      </documentation>
+    </member>
+    <member id="db6aedbf0f684e86" name="F:ReScribe.Core.Models.SectionPolicy.Remove">
+      <signature>ReScribe.Core.Models.SectionPolicy.Remove</signature>
+      <documentation>
+        <summary>Specifies the policy value that removes an existing documentation section.</summary>
+      </documentation>
+    </member>
+    <member id="dfc03b0b83844599" name="F:ReScribe.Core.Models.SectionPolicy.Ignore">
+      <signature>ReScribe.Core.Models.SectionPolicy.Ignore</signature>
+      <documentation>
+        <summary>
+        Indicates that the section is excluded from documentation generation and is not required or validated.
+        </summary>
+      </documentation>
+    </member>
+    <member id="43a7f05ae2d449ba" name="T:ReScribe.Core.Models.OutputFormat">
+      <signature>enum ReScribe.Core.Models.OutputFormat</signature>
+      <documentation>
+        <summary>
+        Specifies the output style used when rendering ReScribe results: <c>Concise</c> for minimal output, <c>Full</c> for complete output, or <c>Json</c> for machine-readable JSON.
+        </summary>
+      </documentation>
+    </member>
+    <member id="e3021a9f2ed64e05" name="F:ReScribe.Core.Models.OutputFormat.Concise">
+      <signature>ReScribe.Core.Models.OutputFormat.Concise</signature>
+      <documentation>
+        <summary>
+        Specifies that generated documentation should be emitted in a compact form with minimal descriptive prose.
+        </summary>
+      </documentation>
+    </member>
+    <member id="f5877cb589484536" name="F:ReScribe.Core.Models.OutputFormat.Full">
+      <signature>ReScribe.Core.Models.OutputFormat.Full</signature>
+      <documentation>
+        <summary>
+        Indicates that the output includes the complete documentation, including all optional sections such as type parameters, parameters, returns, and value entries.
+        </summary>
+      </documentation>
+    </member>
+    <member id="7b3f7b4a7ac44166" name="F:ReScribe.Core.Models.OutputFormat.Json">
+      <signature>ReScribe.Core.Models.OutputFormat.Json</signature>
+      <documentation>
+        <summary>Selects JSON as the output format, producing machine-readable JSON documentation output.</summary>
+      </documentation>
+    </member>
+    <member id="92c123e8f63a4899" name="T:ReScribe.Core.Models.ColorMode">
+      <signature>enum ReScribe.Core.Models.ColorMode</signature>
+      <documentation>
+        <summary>
+        Specifies when colored output is emitted: <see cref="Auto"/> enables color only when supported by the output context, <see cref="Always"/> forces color output, and <see cref="Never"/> disables it.
+        </summary>
+      </documentation>
+    </member>
+    <member id="b1729af5b1fa490c" name="F:ReScribe.Core.Models.ColorMode.Auto">
+      <signature>ReScribe.Core.Models.ColorMode.Auto</signature>
+      <documentation>
+        <summary>
+        Selects color output determined automatically from the execution environment, such as whether the output stream is attached to a terminal.
+        </summary>
+      </documentation>
+    </member>
+    <member id="5a2741f1e7ae474a" name="F:ReScribe.Core.Models.ColorMode.Always">
+      <signature>ReScribe.Core.Models.ColorMode.Always</signature>
+      <documentation>
+        <summary>
+        Specifies that colored console output is always emitted, regardless of whether the output is redirected or the console supports color.
+        </summary>
+      </documentation>
+    </member>
+    <member id="2292804dc8c9417a" name="F:ReScribe.Core.Models.ColorMode.Never">
+      <signature>ReScribe.Core.Models.ColorMode.Never</signature>
+      <documentation>
+        <summary>Disables color output so that console text is written without ANSI color codes.</summary>
+      </documentation>
+    </member>
+    <member id="1df6087d71b14baf" name="T:ReScribe.Core.Models.LlmProviderKind">
+      <signature>enum ReScribe.Core.Models.LlmProviderKind</signature>
+      <documentation>
+        <summary>
+        Identifies the large language model provider backend that ReScribe uses to send generation requests: OpenAI, Anthropic, Google Gemini, Azure OpenAI, or an OpenAI-compatible endpoint.
+        </summary>
+      </documentation>
+    </member>
+    <member id="7ae7320d223d4da1" name="F:ReScribe.Core.Models.LlmProviderKind.OpenAi">
+      <signature>ReScribe.Core.Models.LlmProviderKind.OpenAi</signature>
+      <documentation>
+        <summary>
+        Identifies the OpenAI provider as an <see cref="LlmProviderKind"/> value for selecting OpenAI-backed language model calls.
+        </summary>
+      </documentation>
+    </member>
+    <member id="1d02624dfd594743" name="F:ReScribe.Core.Models.LlmProviderKind.Anthropic">
+      <signature>ReScribe.Core.Models.LlmProviderKind.Anthropic</signature>
+      <documentation>
+        <summary>Identifies the Anthropic provider as an <see cref="LlmProviderKind"/> option.</summary>
+      </documentation>
+    </member>
+    <member id="ae6f5645180d4ef4" name="F:ReScribe.Core.Models.LlmProviderKind.Gemini">
+      <signature>ReScribe.Core.Models.LlmProviderKind.Gemini</signature>
+      <documentation>
+        <summary>
+        Identifies the Google Gemini large language model provider as an <see cref="LlmProviderKind"/> value.
+        </summary>
+      </documentation>
+    </member>
+    <member id="7a0be27af63a4543" name="F:ReScribe.Core.Models.LlmProviderKind.AzureOpenAi">
+      <signature>ReScribe.Core.Models.LlmProviderKind.AzureOpenAi</signature>
+      <documentation>
+        <summary>Identifies the Azure OpenAI Service as the LLM provider used for documentation generation.</summary>
+      </documentation>
+    </member>
+    <member id="095ab43539424b4e" name="F:ReScribe.Core.Models.LlmProviderKind.OpenAiCompatible">
+      <signature>ReScribe.Core.Models.LlmProviderKind.OpenAiCompatible</signature>
+      <documentation>
+        <summary>Identifies an LLM provider that exposes an OpenAI-compatible chat API.</summary>
+      </documentation>
+    </member>
+    <member id="440f399d25fa4818" name="T:ReScribe.Core.Models.LlmConfig">
+      <signature>record ReScribe.Core.Models.LlmConfig(ReScribe.Core.Models.LlmProviderKind? Provider = null, string? Model = null, System.Uri? Endpoint = null, string? ApiKeyEnv = null, int Concurrency = 6, int MaxRetries = 3, int TimeoutSeconds = 60)</signature>
+      <documentation>
+        <summary>
+        Represents configuration settings for an LLM provider, including the provider kind, model identifier, endpoint, API key environment variable name, and request concurrency, retry, and timeout limits.
+        </summary>
+        <param name="Provider"><para>
+        The LLM provider kind, or <see langword="null"/> to use the default provider selection.
+        </para></param>
+        <param name="Model"><para>The model identifier, or <see langword="null"/> if not specified.</para></param>
+        <param name="Endpoint"><para>The provider endpoint URI, or <see langword="null"/> if not specified.</para></param>
+        <param name="ApiKeyEnv"><para>
+        The name of the environment variable that holds the API key, or <see langword="null"/> if not specified.
+        </para></param>
+        <param name="Concurrency"><para>The maximum number of concurrent LLM requests.</para></param>
+        <param name="MaxRetries"><para>The maximum number of retry attempts for a failed LLM request.</para></param>
+        <param name="TimeoutSeconds"><para>The request timeout, in seconds.</para></param>
+      </documentation>
+    </member>
+    <member id="cc3115c7aeef4f98" name="T:ReScribe.Core.Models.ResolvedFileConfig">
+      <signature>record ReScribe.Core.Models.ResolvedFileConfig(string FilePath, ReScribe.Core.Models.ResolvedValue&lt;ReScribe.Core.Models.VisibilityLevel&gt; MinVisibility, System.Collections.Generic.IReadOnlyDictionary&lt;ReScribe.Core.Models.DocSection, ReScribe.Core.Models.ResolvedValue&lt;ReScribe.Core.Models.SectionPolicy&gt;&gt; Sections)</signature>
+      <documentation>
+        <summary>
+        Represents the effective documentation configuration for a single source file, including its file path, minimum visibility level, and resolved policy for each <see cref="DocSection"/>.
+        </summary>
+        <param name="FilePath"><para>The path of the source file to which this configuration applies.</para></param>
+        <param name="MinVisibility"><para>
+        The resolved minimum visibility level that members must meet to require documentation in this file.
+        </para></param>
+        <param name="Sections"><para>
+        The resolved policy for each documentation section, keyed by <see cref="DocSection"/>.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="9341e1b5b0964ab3" name="T:ReScribe.Core.Models.DocSectionMatrix">
+      <signature>class ReScribe.Core.Models.DocSectionMatrix</signature>
+      <documentation>
+        <summary>
+        Provides the catalog of <see cref="DocSection"/> values, their default <see cref="SectionPolicy"/> values, semantic support checks, and case-insensitive parsing and naming of XML documentation selectors. <see cref="GetDefaultPolicy"/> and <see cref="ToSelectorName"/> throw <see cref="ArgumentOutOfRangeException"/> for undefined section values.
+        </summary>
+      </documentation>
+    </member>
+    <member id="8f8567b351d14cf5" name="P:ReScribe.Core.Models.DocSectionMatrix.AllSections">
+      <signature>public static System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Models.DocSection&gt; ReScribe.Core.Models.DocSectionMatrix.AllSections { get; }</signature>
+      <documentation>
+        <summary>
+        Gets the ordered list of all supported XML documentation section kinds, in the order they are defined in <see cref="DocSection"/>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="8b61671769e74300" name="M:ReScribe.Core.Models.DocSectionMatrix.GetDefaultPolicy(ReScribe.Core.Models.DocSection)">
+      <signature>public static ReScribe.Core.Models.SectionPolicy ReScribe.Core.Models.DocSectionMatrix.GetDefaultPolicy(ReScribe.Core.Models.DocSection section)</signature>
+      <documentation>
+        <summary>
+        Returns the <see cref="SectionPolicy"/> that applies by default to <paramref name="section"/> when no explicit policy overrides it. Throws <see cref="ArgumentOutOfRangeException"/> if <paramref name="section"/> is not a defined <see cref="DocSection"/> value.
+        </summary>
+        <param name="section">The documentation section to look up.</param>
+        <returns>The default <see cref="SectionPolicy"/> for <paramref name="section"/>.</returns>
+      </documentation>
+    </member>
+    <member id="a6f104a8706c450b" name="M:ReScribe.Core.Models.DocSectionMatrix.IsSemanticSupported(ReScribe.Core.Models.DocSection)">
+      <signature>public static bool ReScribe.Core.Models.DocSectionMatrix.IsSemanticSupported(ReScribe.Core.Models.DocSection section)</signature>
+      <documentation>
+        <summary>
+        Determines whether <paramref name="section"/> is one of the XML documentation section kinds that ReScribe can produce semantically: <c>summary</c>, <c>param</c>, <c>returns</c>, <c>typeparam</c>, or <c>value</c>.
+        </summary>
+        <param name="section">The documentation section kind to test.</param>
+        <returns>
+        <see langword="true"/> if <paramref name="section"/> is a supported semantic section kind; otherwise, <see langword="false"/>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="229d7d6e65714458" name="M:ReScribe.Core.Models.DocSectionMatrix.IsSupported(ReScribe.Core.Models.DocSection,ReScribe.Core.Models.SectionPolicy)">
+      <signature>public static bool ReScribe.Core.Models.DocSectionMatrix.IsSupported(ReScribe.Core.Models.DocSection section, ReScribe.Core.Models.SectionPolicy policy)</signature>
+      <documentation>
+        <summary>
+        Determines whether <paramref name="section"/> can be emitted under <paramref name="policy"/>. Returns <see langword="true"/> when <paramref name="policy"/> is <see cref="SectionPolicy.Remove"/> or <see cref="SectionPolicy.Ignore"/>, otherwise returns whether <paramref name="section"/> is a semantically supported section kind.
+        </summary>
+        <param name="section">The documentation section kind to test.</param>
+        <param name="policy">The section policy that determines whether unsupported kinds are accepted.</param>
+        <returns>
+        <see langword="true"/> if the section is supported under the given policy; otherwise, <see langword="false"/>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="c62cf8f925a748ed" name="M:ReScribe.Core.Models.DocSectionMatrix.TryParseSelector(System.String,ReScribe.Core.Models.DocSection@)">
+      <signature>public static bool ReScribe.Core.Models.DocSectionMatrix.TryParseSelector(string? selector, out ReScribe.Core.Models.DocSection section)</signature>
+      <documentation>
+        <summary>
+        Attempts to map a section selector name to its corresponding <see cref="DocSection"/> value using case-insensitive matching. Returns <see langword="false"/> for <see langword="null"/>, empty, or whitespace-only selectors.
+        </summary>
+        <param name="selector">
+        The selector name to resolve, such as <c>summary</c>, <c>param</c>, or <c>seealso</c>. Compared without regard to case.
+        </param>
+        <param name="section">
+        When this method returns, contains the matching <see cref="DocSection"/> value if the selector is recognized; otherwise, the default <see cref="DocSection"/> value.
+        </param>
+        <returns>
+        <see langword="true"/> if <paramref name="selector"/> matches a known section name; otherwise, <see langword="false"/>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="770a508b476847b0" name="M:ReScribe.Core.Models.DocSectionMatrix.ToSelectorName(ReScribe.Core.Models.DocSection)">
+      <signature>public static string ReScribe.Core.Models.DocSectionMatrix.ToSelectorName(ReScribe.Core.Models.DocSection section)</signature>
+      <documentation>
+        <summary>
+        Returns the selector name used in XML documentation tags for <paramref name="section"/>, such as <c>summary</c>, <c>param</c>, or <c>seealso</c>. Throws <see cref="ArgumentOutOfRangeException"/> if <paramref name="section"/> is not a defined <see cref="DocSection"/> value.
+        </summary>
+        <param name="section">The documentation section to map to its tag name.</param>
+        <returns>The lowercase XML tag name corresponding to <paramref name="section"/>.</returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

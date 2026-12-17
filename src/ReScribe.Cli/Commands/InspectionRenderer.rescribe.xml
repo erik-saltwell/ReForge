@@ -1,0 +1,44 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="9f8e6c51c2b44870" name="T:ReScribe.Cli.Commands.InspectionRenderer">
+      <signature>class ReScribe.Cli.Commands.InspectionRenderer</signature>
+      <documentation>
+        <summary>
+        Writes inspection output for selected files and effective configuration settings to a <see cref="TextWriter"/>, including project settings, LLM settings with credential values redacted, exclusions, and per-file section policies.
+        </summary>
+      </documentation>
+    </member>
+    <member id="ac68cedceff14339" name="M:ReScribe.Cli.Commands.InspectionRenderer.RenderFiles(System.IO.TextWriter,System.Collections.Generic.IReadOnlyList{System.String},System.String)">
+      <signature>public static void ReScribe.Cli.Commands.InspectionRenderer.RenderFiles(System.IO.TextWriter output, System.Collections.Generic.IReadOnlyList&lt;string&gt; selectedFiles, string workingDirectory)</signature>
+      <documentation>
+        <summary>
+        Writes each path in <paramref name="selectedFiles"/> to <paramref name="output"/>, one per line, formatted as an absolute forward-slash path or as a path relative to <paramref name="workingDirectory"/> when it lies within that directory.
+        </summary>
+        <param name="output">The writer that receives one formatted path per line.</param>
+        <param name="selectedFiles">The file paths to write, in the order enumerated.</param>
+        <param name="workingDirectory">
+        The root directory used to compute relative display paths. When <see langword="null"/> or empty, absolute paths are written.
+        </param>
+      </documentation>
+    </member>
+    <member id="be187d8c2cf940c0" name="M:ReScribe.Cli.Commands.InspectionRenderer.RenderSettings(System.IO.TextWriter,ReScribe.Core.Config.ResolvedProjectConfig,System.Collections.Generic.IReadOnlyList{ReScribe.Core.Models.ResolvedFileConfig},ReScribe.Core.Models.ResolvedFileConfig,System.String)">
+      <signature>public static void ReScribe.Cli.Commands.InspectionRenderer.RenderSettings(System.IO.TextWriter output, ReScribe.Core.Config.ResolvedProjectConfig project, System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Models.ResolvedFileConfig&gt; fileConfigs, ReScribe.Core.Models.ResolvedFileConfig? baselineFallback, string workingDirectory)</signature>
+      <documentation>
+        <summary>
+        Writes a human-readable report of the effective project settings, LLM settings, exclusions, and per-file configuration to <paramref name="output"/>. When <paramref name="fileConfigs"/> is empty and <paramref name="baselineFallback"/> is not <see langword="null"/>, the baseline file settings are written instead. API key values are never written; only the key source and presence status are shown.
+        </summary>
+        <param name="output">The writer that receives the rendered settings report.</param>
+        <param name="project">The resolved project configuration whose settings are rendered.</param>
+        <param name="fileConfigs">
+        The resolved per-file configurations to render, each under a file heading whose path is shown relative to <paramref name="workingDirectory"/> when possible.
+        </param>
+        <param name="baselineFallback">
+        The file configuration rendered when <paramref name="fileConfigs"/> is empty; may be <see langword="null"/>, in which case no file section is written.
+        </param>
+        <param name="workingDirectory">
+        The base directory used to format the display paths of <paramref name="fileConfigs"/>.
+        </param>
+      </documentation>
+    </member>
+  </members>
+</doc>

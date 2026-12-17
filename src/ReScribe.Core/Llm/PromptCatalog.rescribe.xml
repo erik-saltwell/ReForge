@@ -1,0 +1,98 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="35f1cf33cb7c4bb5" name="T:ReScribe.Core.Llm.PromptCatalog">
+      <signature>class ReScribe.Core.Llm.PromptCatalog</signature>
+      <documentation>
+        <summary>
+        Provides the prompt version identifier, quality rubric and contrasting examples text, and the generation and analysis system prompts plus user prompt builders used to request XML documentation from the language model.
+        </summary>
+      </documentation>
+    </member>
+    <member id="4351cdea4dae480b" name="F:ReScribe.Core.Llm.PromptCatalog.CurrentPromptVersion">
+      <signature>public const string ReScribe.Core.Llm.PromptCatalog.CurrentPromptVersion</signature>
+      <documentation>
+        <summary>
+        Identifies the version of the prompt set used by <see cref="PromptCatalog"/> when building LLM requests, with the value <c>prompt-v5</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="149d9f8d04d74d19" name="F:ReScribe.Core.Llm.PromptCatalog.QualityRubricText">
+      <signature>public const string ReScribe.Core.Llm.PromptCatalog.QualityRubricText</signature>
+      <documentation>
+        <summary>
+        Contains the quality rubric text, including the contract-worthiness trade-off and the five binary PASS/FAIL documentation dimensions, that is embedded in LLM prompts used by ReScribe to generate XML documentation.
+        </summary>
+      </documentation>
+    </member>
+    <member id="d3a0da1cd5fc4ba3" name="F:ReScribe.Core.Llm.PromptCatalog.ContrastingExamplesText">
+      <signature>public const string ReScribe.Core.Llm.PromptCatalog.ContrastingExamplesText</signature>
+      <documentation>
+        <summary>
+        Provides the static prompt text that illustrates good and bad XML documentation summaries, covering exception-trigger wording, <c>Task</c> return omission, boundary parameter contracts, and orchestration method phrasing.
+        </summary>
+      </documentation>
+    </member>
+    <member id="735f17ba2b084725" name="P:ReScribe.Core.Llm.PromptCatalog.GenerateDocSystemPrompt">
+      <signature>public static string ReScribe.Core.Llm.PromptCatalog.GenerateDocSystemPrompt { get; }</signature>
+      <documentation>
+        <summary>
+        Gets the system prompt text that instructs the language model to generate XML documentation for a single undocumented C# member, including the quality rubric, contrasting good and bad examples, and output rules.
+        </summary>
+      </documentation>
+    </member>
+    <member id="2f7941b33b11415d" name="P:ReScribe.Core.Llm.PromptCatalog.AnalyzeDocSystemPrompt">
+      <signature>public static string ReScribe.Core.Llm.PromptCatalog.AnalyzeDocSystemPrompt { get; }</signature>
+      <documentation>
+        <summary>
+        Provides the system prompt that instructs the language model to analyze existing managed XML documentation against visible C# code and propose only strictly necessary typed XML edits.
+        </summary>
+      </documentation>
+    </member>
+    <member id="2c005f53ad8342f1" name="M:ReScribe.Core.Llm.PromptCatalog.BuildGenerateUserPrompt(ReScribe.Core.Models.TargetMember,ReScribe.Core.Models.ContextPacket)">
+      <signature>public static string ReScribe.Core.Llm.PromptCatalog.BuildGenerateUserPrompt(ReScribe.Core.Models.TargetMember member, ReScribe.Core.Models.ContextPacket packet)</signature>
+      <documentation>
+        <summary>
+        Builds the GENERATE_MISSING_DOC user prompt for <paramref name="member"/> by combining its required documentation sections, expected parameter names, and returns and value rules with the context payload from <paramref name="packet"/>.
+        </summary>
+        <param name="member">
+        The target member whose applicable documentation sections, expected parameter names, and effective section policies determine the prompt's requirements.
+        </param>
+        <param name="packet">
+        The context packet whose rendered prompt payload is appended after the requirements header.
+        </param>
+        <returns>
+        The complete prompt text, with the requirement header lines followed by the payload of <paramref name="packet"/>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="996c87e6d9dc41ab" name="M:ReScribe.Core.Llm.PromptCatalog.BuildAnalyzeUserPrompt(ReScribe.Core.Models.TargetMember,ReScribe.Core.Models.ContextPacket)">
+      <signature>public static string ReScribe.Core.Llm.PromptCatalog.BuildAnalyzeUserPrompt(ReScribe.Core.Models.TargetMember member, ReScribe.Core.Models.ContextPacket packet)</signature>
+      <documentation>
+        <summary>
+        Builds the analysis user prompt for <paramref name="member"/> by combining its applicable documentation section requirements and structural-finding status with the context payload from <paramref name="packet"/>.
+        </summary>
+        <param name="member">
+        The target member whose documentation is analyzed; its symbol and declaration node determine the expected sections and parameter names.
+        </param>
+        <param name="packet">
+        The context packet whose <see cref="Models.ContextPacket.PromptPayload"/> text is appended to the end of the prompt.
+        </param>
+        <returns>
+        The assembled prompt text, with each requirement on its own line followed by the packet payload.
+        </returns>
+      </documentation>
+    </member>
+    <member id="0a129f29d69c4d03" name="M:ReScribe.Core.Llm.PromptCatalog.BuildTargetedValidationRetryPrompt(System.Collections.Generic.IReadOnlyList{System.String})">
+      <signature>public static string ReScribe.Core.Llm.PromptCatalog.BuildTargetedValidationRetryPrompt(System.Collections.Generic.IReadOnlyList&lt;string&gt; validationErrors)</signature>
+      <documentation>
+        <summary>
+        Builds a retry prompt that lists each entry in <paramref name="validationErrors"/> verbatim as a bullet and instructs the model to fix only those errors and return a strictly valid JSON object matching the schema.
+        </summary>
+        <param name="validationErrors">
+        The exact validation error messages from the previous response, each rendered on its own line in the prompt in enumeration order.
+        </param>
+        <returns>The prompt text containing the validation error list and correction instructions.</returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

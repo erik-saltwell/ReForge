@@ -1,0 +1,159 @@
+--- original/src/Caller.cs
++++ migrated/src/Caller.cs
+@@ -1,13 +1,11 @@
+ namespace Demo;
+ 
+-/// <summary>Uses the calculator.</summary>
++/// <include file="Caller.xml" path="doc/members/member[@name='T:Demo.Caller']/documentation/*" />
+ public static class Caller
+ {
+-    /// <summary>Gets the first share.</summary>
+-    /// <returns>The amount.</returns>
++    /// <include file="Caller.xml" path="doc/members/member[@name='M:Demo.Caller.First']/documentation/*" />
+     public static decimal First() => PriceCalculator.SplitEvenly(10m, 3)[0];
+ 
+-    /// <summary>Returns a constant.</summary>
+-    /// <returns>Seven.</returns>
++    /// <include file="Caller.xml" path="doc/members/member[@name='M:Demo.Caller.Unrelated']/documentation/*" />
+     public static int Unrelated() => 7;
+ }
+--- /dev/null
++++ migrated/src/Caller.xml
+@@ -0,0 +1,10 @@
++<doc owner="ReScribe"><members>
++<member name="T:Demo.Caller"><signature>public static class Caller</signature>
++<documentation><summary>Uses the calculator.</summary></documentation></member>
++<member name="M:Demo.Caller.First"><signature>public static decimal First()</signature>
++<documentation><summary>Gets the first share.</summary>
++<returns>The amount.</returns></documentation></member>
++<member name="M:Demo.Caller.Unrelated"><signature>public static int Unrelated()</signature>
++<documentation><summary>Returns a constant.</summary>
++<returns>Seven.</returns></documentation></member>
++</members></doc>
+--- original/src/IDiscount.cs
++++ migrated/src/IDiscount.cs
+@@ -1,10 +1,8 @@
+ namespace Demo;
+ 
+-/// <summary>Provides a percentage.</summary>
++/// <include file="IDiscount.xml" path="doc/members/member[@name='T:Demo.IDiscount']/documentation/*" />
+ public interface IDiscount
+ {
+-    /// <summary>Gets the discount.</summary>
+-    /// <param name="percent">Requested percentage.</param>
+-    /// <returns>The validated percentage.</returns>
++    /// <include file="IDiscount.xml" path="doc/members/member[@name='M:Demo.IDiscount.Discount(System.Int32)']/documentation/*" />
+     int Discount(int percent);
+ }
+--- /dev/null
++++ migrated/src/IDiscount.xml
+@@ -0,0 +1,8 @@
++<doc owner="ReScribe"><members>
++<member name="T:Demo.IDiscount"><signature>public interface IDiscount</signature>
++<documentation><summary>Provides a percentage.</summary></documentation></member>
++<member name="M:Demo.IDiscount.Discount(System.Int32)"><signature>int Discount(int percent)</signature>
++<documentation><summary>Gets the discount.</summary>
++<param name="percent">Requested percentage.</param>
++<returns>The validated percentage.</returns></documentation></member>
++</members></doc>
+--- original/src/Other.cs
++++ migrated/src/Other.cs
+@@ -4,6 +4,6 @@
+ {
+     public static decimal[] SplitEvenly(decimal total) => SplitEvenly(total, 2);
+ 
+-    /// <inheritdoc/>
++    /// <include file="Other.xml" path="doc/members/member[@name='M:Demo.PriceCalculator.Discount(System.Int32)']/documentation/*" />
+     public int Discount(int percent) => Validate(percent);
+ }
+--- /dev/null
++++ migrated/src/Other.xml
+@@ -0,0 +1,4 @@
++<doc owner="ReScribe"><members>
++<member name="M:Demo.PriceCalculator.Discount(System.Int32)"><signature>public int Discount(int percent)</signature>
++<documentation><inheritdoc/></documentation></member>
++</members></doc>
+--- original/src/PriceCalculator.cs
++++ migrated/src/PriceCalculator.cs
+@@ -1,19 +1,12 @@
+ ﻿using System;
+ namespace Demo;
+ 
+-/// <summary>Shares prices between customers.</summary>
++/// <include file="PriceCalculator.xml" path="doc/members/member[@name='T:Demo.PriceCalculator']/documentation/*" />
+ public partial class PriceCalculator : IDiscount
+ {
+     // Ordinary comment — leave this alone.
+ #if !DISABLE_SPLIT
+-    /// <summary>
+-    /// Splits a total. The first share receives the remainder.
+-    /// </summary>
+-    /// <param name="total">The amount in dollars &amp; cents.</param>
+-    /// <param name="parts">The number of shares.</param>
+-    /// <returns>All shares.</returns>
+-    /// <exception cref="ArgumentOutOfRangeException">The count is nonpositive.</exception>
+-    /// <custom marker='keep'>A &#38; B <see cref="IDiscount"/></custom>
++    /// <include file="PriceCalculator.xml" path="doc/members/member[@name='M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)']/documentation/*" />
+     public static decimal[] SplitEvenly(decimal total, int parts)
+     {
+         if (parts <= 0) throw new ArgumentOutOfRangeException(nameof(parts));
+@@ -25,8 +18,6 @@
+     }
+ #endif
+ 
+-    /// <summary>Throws if the percent is outside 0 to 100.</summary>
+-    /// <param name="percent">Requested discount.</param>
+-    /// <returns>The percentage.</returns>
++    /// <include file="PriceCalculator.xml" path="doc/members/member[@name='M:Demo.PriceCalculator.Validate(System.Int32)']/documentation/*" />
+     public static int Validate(int percent) => Math.Clamp(percent, 0, 100);
+ }
+--- /dev/null
++++ migrated/src/PriceCalculator.xml
+@@ -0,0 +1,17 @@
++<doc owner="ReScribe"><members>
++<member name="T:Demo.PriceCalculator"><signature>public partial class PriceCalculator : IDiscount</signature>
++<documentation><summary>Shares prices between customers.</summary></documentation></member>
++<member name="M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)"><signature>public static decimal[] SplitEvenly(decimal total, int parts)</signature>
++<documentation><summary>
++Splits a total. The first share receives the remainder.
++</summary>
++<param name="total">The amount in dollars &amp; cents.</param>
++<param name="parts">The number of shares.</param>
++<returns>All shares.</returns>
++<exception cref="ArgumentOutOfRangeException">The count is nonpositive.</exception>
++<custom marker='keep'>A &#38; B <see cref="IDiscount"/></custom></documentation></member>
++<member name="M:Demo.PriceCalculator.Validate(System.Int32)"><signature>public static int Validate(int percent)</signature>
++<documentation><summary>Throws if the percent is outside 0 to 100.</summary>
++<param name="percent">Requested discount.</param>
++<returns>The percentage.</returns></documentation></member>
++</members></doc>
+--- migrated/src/Other.cs
++++ updated/src/Other.cs
+@@ -2,6 +2,7 @@
+ 
+ public partial class PriceCalculator
+ {
++    /// <include file="Other.xml" path="doc/members/member[@name='M:Demo.PriceCalculator.SplitEvenly(System.Decimal)']/documentation/*" />
+     public static decimal[] SplitEvenly(decimal total) => SplitEvenly(total, 2);
+ 
+     /// <include file="Other.xml" path="doc/members/member[@name='M:Demo.PriceCalculator.Discount(System.Int32)']/documentation/*" />
+--- migrated/src/Other.xml
++++ updated/src/Other.xml
+@@ -1,4 +1,6 @@
+ <doc owner="ReScribe"><members>
++<member name="M:Demo.PriceCalculator.SplitEvenly(System.Decimal)"><signature>public static decimal[] SplitEvenly(decimal total)</signature>
++<documentation><summary>Splits into two shares.</summary></documentation></member>
+ <member name="M:Demo.PriceCalculator.Discount(System.Int32)"><signature>public int Discount(int percent)</signature>
+ <documentation><inheritdoc/></documentation></member>
+ </members></doc>
+--- migrated/src/PriceCalculator.xml
++++ updated/src/PriceCalculator.xml
+@@ -7,7 +7,7 @@
+ </summary>
+ <param name="total">The amount in dollars &amp; cents.</param>
+ <param name="parts">The number of shares.</param>
+-<returns>All shares.</returns>
++<returns>Shares in allocation order.</returns>
+ <exception cref="ArgumentOutOfRangeException">The count is nonpositive.</exception>
+ <custom marker='keep'>A &#38; B <see cref="IDiscount"/></custom></documentation></member>
+ <member name="M:Demo.PriceCalculator.Validate(System.Int32)"><signature>public static int Validate(int percent)</signature>

@@ -9,9 +9,7 @@ using ReScribe.Core.Pipeline;
 
 namespace ReScribe.Core.Analysis;
 
-/// <summary>
-/// Analyzes a member's XML documentation semantics by routing it to LLM-backed analysis for documented members or LLM-backed generation for undocumented members, returning proposed edits and findings. Undocumented members are only processed when a missing required section is reported and the analyzer is not in check-only mode; responses are reused from the cache store when available.
-/// </summary>
+/// <include file="MemberAnalyzer.rescribe.xml" path="doc/members/member[@id='56405f62f74748fd']/documentation/*" />
 public sealed class MemberAnalyzer : IMemberSemanticAnalyzer
 {
     private readonly IChatClient _chatClient;
@@ -25,39 +23,7 @@ public sealed class MemberAnalyzer : IMemberSemanticAnalyzer
     private readonly AffirmationsStore? _affirmationsStore;
     private readonly SemaphoreSlim? _llmConcurrencyGate;
 
-    /// <summary>
-    /// Creates a member analyzer that sends structured LLM requests through <paramref name="chatClient"/>. Throws <see cref="ArgumentNullException"/> if <paramref name="chatClient"/> is <see langword="null"/>.
-    /// </summary>
-    /// <param name="chatClient">
-    /// The chat client used to send analysis requests. Must not be <see langword="null"/>.
-    /// </param>
-    /// <param name="cacheStore">
-    /// The cache store used to reuse analysis results, or <see langword="null"/> to disable caching.
-    /// </param>
-    /// <param name="invocationOptions">
-    /// The model, retry, timeout, and backoff settings for structured invocations, or <see langword="null"/> to use default settings.
-    /// </param>
-    /// <param name="isCheckOnly">
-    /// <see langword="true"/> to run the analyzer in check-only mode; otherwise, <see langword="false"/>.
-    /// </param>
-    /// <param name="invoker">
-    /// The invoker used to execute structured output requests, or <see langword="null"/> to use a default invoker.
-    /// </param>
-    /// <param name="validator">
-    /// The validator used to check Layer 1 XML output, or <see langword="null"/> to use a default validator.
-    /// </param>
-    /// <param name="editGuard">
-    /// The guard used to validate deterministic edits, or <see langword="null"/> to use a default guard.
-    /// </param>
-    /// <param name="runFindingIds">
-    /// The set of finding identifiers recorded during the run, or <see langword="null"/> to start with an empty set.
-    /// </param>
-    /// <param name="affirmationsStore">
-    /// The store used to read and record affirmations, or <see langword="null"/> to disable affirmations.
-    /// </param>
-    /// <param name="llmConcurrencyGate">
-    /// The semaphore that limits concurrent LLM requests, or <see langword="null"/> to apply no concurrency limit.
-    /// </param>
+    /// <include file="MemberAnalyzer.rescribe.xml" path="doc/members/member[@id='65784f9379d74cf3']/documentation/*" />
     public MemberAnalyzer(
         IChatClient chatClient,
         SqliteCacheStore? cacheStore = null,
@@ -82,19 +48,7 @@ public sealed class MemberAnalyzer : IMemberSemanticAnalyzer
         _llmConcurrencyGate = llmConcurrencyGate;
     }
 
-    /// <summary>
-    /// Analyzes <paramref name="member"/> and returns its approved span edits and findings. Throws <see cref="ArgumentNullException"/> if <paramref name="member"/>, <paramref name="packet"/>, or <paramref name="hashes"/> is <see langword="null"/>. Members with malformed XML or an include directive, undocumented members in check-only mode, and undocumented members without a missing-required-section finding produce an empty result. Members with existing managed documentation are verified, and undocumented members with missing required sections are sent to documentation generation.
-    /// </summary>
-    /// <param name="member">The target member to analyze.</param>
-    /// <param name="packet">The context packet supplied to analysis for the member.</param>
-    /// <param name="hashes">The hashes used to key cached analysis results and affirmation matching.</param>
-    /// <param name="allowUnsafe">
-    /// Permits unsafe edits to be approved. Applies only to members with existing managed documentation and is not used for undocumented members.
-    /// </param>
-    /// <param name="cancellationToken">The token used to cancel cache and LLM operations.</param>
-    /// <returns>
-    /// The <see cref="ReScribe.Core.Pipeline.MemberSemanticResult"/> containing the approved span edits, findings, and whether the result was retrieved from cache.
-    /// </returns>
+    /// <include file="MemberAnalyzer.rescribe.xml" path="doc/members/member[@id='b1a8e7b73a5c478d']/documentation/*" />
     public async Task<MemberSemanticResult> AnalyzeAsync(
         TargetMember member,
         ContextPacket packet,

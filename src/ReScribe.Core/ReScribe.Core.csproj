@@ -16,4 +16,7 @@
     <InternalsVisibleTo Include="ReScribe.Core.Test" />
   </ItemGroup>
 
+  <ItemGroup Label="ReScribe">
+    <AdditionalFiles Include="**/*.rescribe.xml" Exclude="@(AdditionalFiles)" />
+  </ItemGroup>
 </Project>

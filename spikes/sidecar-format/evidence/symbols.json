@@ -1,0 +1,168 @@
+{
+  "name": "fixtures",
+  "symbols": [
+    {
+      "file": "Caller.cs",
+      "line": 3,
+      "id": "T:Demo.Caller",
+      "signature": "class Demo.Caller",
+      "hasDoc": true
+    },
+    {
+      "file": "Caller.cs",
+      "line": 7,
+      "id": "M:Demo.Caller.First",
+      "signature": "public static decimal Demo.Caller.First()",
+      "hasDoc": true
+    },
+    {
+      "file": "Caller.cs",
+      "line": 11,
+      "id": "M:Demo.Caller.Unrelated",
+      "signature": "public static int Demo.Caller.Unrelated()",
+      "hasDoc": true
+    },
+    {
+      "file": "IDiscount.cs",
+      "line": 3,
+      "id": "T:Demo.IDiscount",
+      "signature": "interface Demo.IDiscount",
+      "hasDoc": true
+    },
+    {
+      "file": "IDiscount.cs",
+      "line": 8,
+      "id": "M:Demo.IDiscount.Discount(System.Int32)",
+      "signature": "int Demo.IDiscount.Discount(int percent)",
+      "hasDoc": true
+    },
+    {
+      "file": "Other.cs",
+      "line": 2,
+      "id": "T:Demo.PriceCalculator",
+      "signature": "class Demo.PriceCalculator",
+      "hasDoc": false
+    },
+    {
+      "file": "Other.cs",
+      "line": 5,
+      "id": "M:Demo.PriceCalculator.Discount(System.Int32)",
+      "signature": "public int Demo.PriceCalculator.Discount(int percent)",
+      "hasDoc": true
+    },
+    {
+      "file": "PriceCalculator.cs",
+      "line": 4,
+      "id": "T:Demo.PriceCalculator",
+      "signature": "class Demo.PriceCalculator",
+      "hasDoc": true
+    },
+    {
+      "file": "PriceCalculator.cs",
+      "line": 16,
+      "id": "M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)",
+      "signature": "public static decimal[] Demo.PriceCalculator.SplitEvenly(decimal total, int parts)",
+      "hasDoc": true
+    },
+    {
+      "file": "PriceCalculator.cs",
+      "line": 30,
+      "id": "M:Demo.PriceCalculator.SplitEvenly(System.Decimal)",
+      "signature": "public static decimal[] Demo.PriceCalculator.SplitEvenly(decimal total)",
+      "hasDoc": true
+    },
+    {
+      "file": "PriceCalculator.cs",
+      "line": 37,
+      "id": "M:Demo.PriceCalculator.Swap``1(``0@,``0)",
+      "signature": "public static T? Demo.PriceCalculator.Swap<T>(ref T? item, T? next = null) where T : class",
+      "hasDoc": true
+    },
+    {
+      "file": "PriceCalculator.cs",
+      "line": 47,
+      "id": "M:Demo.PriceCalculator.Validate(System.Int32)",
+      "signature": "public static int Demo.PriceCalculator.Validate(int percent)",
+      "hasDoc": true
+    }
+  ],
+  "diagnostics": [],
+  "content": {
+    "T:Demo.Caller": {
+      "summaries": [
+        "Uses the calculator."
+      ],
+      "parameters": []
+    },
+    "M:Demo.Caller.First": {
+      "summaries": [
+        "Gets the first share."
+      ],
+      "parameters": []
+    },
+    "M:Demo.Caller.Unrelated": {
+      "summaries": [
+        "Returns a constant."
+      ],
+      "parameters": []
+    },
+    "T:Demo.IDiscount": {
+      "summaries": [
+        "Provides a percentage."
+      ],
+      "parameters": []
+    },
+    "M:Demo.IDiscount.Discount(System.Int32)": {
+      "summaries": [
+        "Gets the discount."
+      ],
+      "parameters": [
+        "percent"
+      ]
+    },
+    "T:Demo.PriceCalculator": {
+      "summaries": [
+        "Shares prices between customers."
+      ],
+      "parameters": []
+    },
+    "M:Demo.PriceCalculator.Discount(System.Int32)": {
+      "summaries": [],
+      "parameters": []
+    },
+    "M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)": {
+      "summaries": [
+        "Splits a total. VERSION_ONE. The first share receives the remainder."
+      ],
+      "parameters": [
+        "total",
+        "parts"
+      ]
+    },
+    "M:Demo.PriceCalculator.SplitEvenly(System.Decimal)": {
+      "summaries": [
+        "Splits equally between exactly two people."
+      ],
+      "parameters": [
+        "total"
+      ]
+    },
+    "M:Demo.PriceCalculator.Swap``1(``0@,``0)": {
+      "summaries": [
+        "Swaps a nullable value."
+      ],
+      "parameters": [
+        "item",
+        "next"
+      ]
+    },
+    "M:Demo.PriceCalculator.Validate(System.Int32)": {
+      "summaries": [
+        "Throws if the percent is outside 0 to 100."
+      ],
+      "parameters": [
+        "percent"
+      ]
+    }
+  }
+}

@@ -1,0 +1,101 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.69
+Roslyn=5.12.0.0
+baseline: members=10 check=RS2001 calls=10 applied=2 findings=RS1001@31 errors=
+emit before: success=True diagnostics=CS1591
+emit after: success=True diagnostics=
+repeat: members=10 check= calls=9 applied=0 findings=RS1001@31 errors=
+scoped: members=3 check= calls=3 applied=0 findings= errors=
+manual: members=10 check= calls=9 applied=0 findings=RS1001@31 errors=
+-- adjacent
+emit before: success=True diagnostics=CS1591
+before equivalent=True
+unexpanded: members=10 check=RS2001 calls=2 applied=1 findings= errors=
+inline restored=True same paths/IDs=True
+expanded: members=10 check=RS2001 calls=10 applied=2 findings=RS1001@31 errors=
+baseline trace equal=True final inline equal=True
+caller reads updated returns=True
+update changed=[src/Other.cs,src/PriceCalculator.xml,src/Other.xml]
+emit after: success=True diagnostics=
+after equivalent=True
+Validate: PriceCalculator.cs:22 PriceCalculator.xml:14 preserved=True
+repeat: members=10 check= calls=9 applied=0 findings=RS1001@31 errors=
+scoped: members=3 check= calls=3 applied=0 findings= errors=
+repeat trace equal=True scoped trace equal=True
+repeat changed=[]
+manual: members=10 check= calls=9 applied=0 findings=RS1001@31 errors=
+manual trace equal=True
+M:Demo.Caller.Unrelated: affirmation changed=False LLM key changed=False prompt changed=False
+M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32): affirmation changed=False LLM key changed=True prompt changed=True
+M:Demo.Caller.First: affirmation changed=True LLM key changed=True prompt changed=True
+-- parallel
+emit before: success=True diagnostics=CS1591
+before equivalent=True
+unexpanded: members=10 check=RS2001 calls=2 applied=1 findings= errors=
+inline restored=True same paths/IDs=True
+expanded: members=10 check=RS2001 calls=10 applied=2 findings=RS1001@31 errors=
+baseline trace equal=True final inline equal=True
+caller reads updated returns=True
+update changed=[src/Other.cs,docs/PriceCalculator.xml,docs/Other.xml]
+emit after: success=True diagnostics=
+after equivalent=True
+Validate: PriceCalculator.cs:22 PriceCalculator.xml:14 preserved=True
+repeat: members=10 check= calls=9 applied=0 findings=RS1001@31 errors=
+scoped: members=3 check= calls=3 applied=0 findings= errors=
+repeat trace equal=True scoped trace equal=True
+repeat changed=[]
+manual: members=10 check= calls=9 applied=0 findings=RS1001@31 errors=
+manual trace equal=True
+M:Demo.Caller.Unrelated: affirmation changed=False LLM key changed=False prompt changed=False
+M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32): affirmation changed=False LLM key changed=True prompt changed=True
+M:Demo.Caller.First: affirmation changed=True LLM key changed=True prompt changed=True
+-- interrupted migration
+interrupted
+source preserved=True, entries=3
+conflict both preserved=True
+resumed xml preserved=True expanded equal=True
+missing: missing entry M:Demo.PriceCalculator.Validate(System.Int32) both preserved=True
+orphan: orphan M:Demo.PriceCalculator.Validate(System.Int32) both preserved=True
+duplicate: duplicate ID both preserved=True
+malformed: Unexpected end of file has occurred. The following elements are not closed: doc. Line 1, position 6. both preserved=True
+foreign: foreign XML both preserved=True
+control: members=1 check=RS2004 calls=0 applied=0 findings=RS2004@1 errors=
+migration result=malformed
+protected input changed=[]
+control: members=1 check= calls=0 applied=0 findings= errors=
+migration result=external
+protected input changed=[]
+-- SQLite, simulated aborted physical write
+dry: members=10 check=RS2001 calls=10 applied=2 findings=RS1001@31 errors=
+before next run: {"TotalRuns":0,"MembersEvaluated":0,"CacheHits":0,"TotalReviewItems":0,"AffirmationsAccepted":0,"GeneratedDocsTracked":2,"ManuallyEditedWithoutCodeChange":0,"CacheHitRate":0,"AvgReviewItemsPerRun":0,"ManualEditRate":0}
+aborted: members=10 check=RS2001 calls=10 applied=2 findings=RS1001@31 errors=
+after next run: {"TotalRuns":0,"MembersEvaluated":0,"CacheHits":0,"TotalReviewItems":0,"AffirmationsAccepted":0,"GeneratedDocsTracked":2,"ManuallyEditedWithoutCodeChange":2,"CacheHitRate":0,"AvgReviewItemsPerRun":0,"ManualEditRate":1}
+timing members=10 run=1 expand=0.82 analysis=10.37 extract=2.19 ms
+timing members=10 run=2 expand=0.89 analysis=10.76 extract=2.20 ms
+timing members=10 run=3 expand=5.14 analysis=10.70 extract=2.02 ms
+timing members=10 run=4 expand=0.80 analysis=10.14 extract=2.06 ms
+timing members=10 run=5 expand=0.78 analysis=10.15 extract=2.04 ms
+timing members=100 run=1 expand=3.70 analysis=22.09 extract=7.77 ms
+timing members=100 run=2 expand=3.67 analysis=30.72 extract=7.46 ms
+timing members=100 run=3 expand=3.84 analysis=19.75 extract=10.51 ms
+timing members=100 run=4 expand=7.22 analysis=19.75 extract=7.70 ms
+timing members=100 run=5 expand=3.63 analysis=22.35 extract=15.78 ms
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.79
+Roslyn=5.12.0.0
+abort: members=10 check=RS2001 calls=10 applied=2 findings=RS1001@31 errors=
+abort: tracked=0 manual=0
+success: members=10 check=RS2001 calls=10 applied=2 findings=RS1001@31 errors=
+success: tracked=2 manual=0
+unchanged: members=10 check= calls=9 applied=0 findings=RS1001@31 errors=
+unchanged: tracked=2 manual=0
+user-edit: members=10 check= calls=9 applied=0 findings=RS1001@31 errors=
+user-edit: tracked=2 manual=1

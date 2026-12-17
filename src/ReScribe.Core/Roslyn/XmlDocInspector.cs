@@ -6,20 +6,12 @@ using ReScribe.Core.Models;
 
 namespace ReScribe.Core.Roslyn;
 
-/// <summary>
-/// Represents the result of inspecting an existing XML documentation block, including managed elements, structural findings, and flags for malformed XML, include directives, and inheritdoc resolution.
-/// </summary>
-/// <param name="ManagedElements">
-/// The existing managed XML documentation elements found for the inspected member.
-/// </param>
-/// <param name="StructuralFindings">
-/// The deterministic structural findings reported for the inspected documentation.
-/// </param>
-/// <param name="HasMalformedXml">Indicates whether the inspected documentation contains malformed XML.</param>
-/// <param name="HasIncludeDirective">
-/// Indicates whether the inspected documentation contains an include directive.
-/// </param>
-/// <param name="InheritDoc">The inheritdoc resolution state for the inspected member.</param>
+/// <include file="XmlDocInspector.rescribe.xml" path="doc/members/member[@id='190d89a5dd0f4df4']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="ManagedElements"><include file="XmlDocInspector.rescribe.xml" path="doc/members/member[@id='190d89a5dd0f4df4']/documentation/param[@name='ManagedElements']/*" /></param>
+/// <param name="StructuralFindings"><include file="XmlDocInspector.rescribe.xml" path="doc/members/member[@id='190d89a5dd0f4df4']/documentation/param[@name='StructuralFindings']/*" /></param>
+/// <param name="HasMalformedXml"><include file="XmlDocInspector.rescribe.xml" path="doc/members/member[@id='190d89a5dd0f4df4']/documentation/param[@name='HasMalformedXml']/*" /></param>
+/// <param name="HasIncludeDirective"><include file="XmlDocInspector.rescribe.xml" path="doc/members/member[@id='190d89a5dd0f4df4']/documentation/param[@name='HasIncludeDirective']/*" /></param>
+/// <param name="InheritDoc"><include file="XmlDocInspector.rescribe.xml" path="doc/members/member[@id='190d89a5dd0f4df4']/documentation/param[@name='InheritDoc']/*" /></param>
 public sealed record XmlDocInspectionResult(
     IReadOnlyList<ManagedDocElement> ManagedElements,
     IReadOnlyList<StructuralFinding> StructuralFindings,
@@ -27,44 +19,18 @@ public sealed record XmlDocInspectionResult(
     bool HasIncludeDirective,
     InheritDocResolution InheritDoc);
 
-/// <summary>
-/// Inspects the XML documentation of a single declared symbol, reporting structural findings for malformed XML, prohibited, obsolete, or invalid managed tags, unresolved or ambiguous <inheritdoc/> references, and missing required sections under a resolved configuration. Throws no exceptions for malformed documentation, which is reported as a finding instead.
-/// </summary>
+/// <include file="XmlDocInspector.rescribe.xml" path="doc/members/member[@id='4936cba9f2c04668']/documentation/*" />
 public sealed class XmlDocInspector
 {
     private readonly InheritDocResolver _inheritDocResolver;
 
-    /// <summary>
-    /// Creates an inspector that uses <paramref name="inheritDocResolver"/> to resolve inherited XML documentation, or a default <see cref="InheritDocResolver"/> when <paramref name="inheritDocResolver"/> is <see langword="null"/>.
-    /// </summary>
-    /// <param name="inheritDocResolver">
-    /// The resolver used for inherited documentation lookups, or <see langword="null"/> to use a default resolver.
-    /// </param>
+    /// <include file="XmlDocInspector.rescribe.xml" path="doc/members/member[@id='bf28303ef2d24c07']/documentation/*" />
     public XmlDocInspector(InheritDocResolver? inheritDocResolver = null)
     {
         _inheritDocResolver = inheritDocResolver ?? new InheritDocResolver();
     }
 
-    /// <summary>
-    /// Inspects the XML documentation comment of <paramref name="symbol"/>'s declaration and returns the managed section elements, structural findings, and <c>&lt;inheritdoc/&gt;</c> resolution for it. When the declaration has no documentation comment, reports missing required sections based on the applicable section requirements and the effective configuration. Returns a malformed-XML finding without further inspection when the comment is malformed, and reports <c>&lt;include&gt;</c> presence and prohibited, obsolete, duplicate, or invalid tags found in the comment.
-    /// </summary>
-    /// <param name="symbol">
-    /// The symbol whose declaration is inspected; used for applicability analysis, <c>&lt;inheritdoc/&gt;</c> resolution, and finding messages.
-    /// </param>
-    /// <param name="declarationNode">
-    /// The syntax node declaring <paramref name="symbol"/>; its leading documentation comment is inspected and its location is used for missing-section findings.
-    /// </param>
-    /// <param name="semanticModel">The semantic model used to resolve <c>&lt;inheritdoc/&gt;</c> targets.</param>
-    /// <param name="compilation">The compilation used to resolve <c>&lt;inheritdoc/&gt;</c> targets.</param>
-    /// <param name="effectiveConfig">
-    /// The resolved file configuration whose section policies determine whether sections are managed, ignored, or prohibited.
-    /// </param>
-    /// <param name="treeDiagnostics">
-    /// Compiler diagnostics for the syntax tree; used to detect malformed documentation comments (CS1570).
-    /// </param>
-    /// <returns>
-    /// An <see cref="XmlDocInspectionResult"/> containing the managed elements, structural findings, malformed-XML and include flags, and the resolved <c>&lt;inheritdoc/&gt;</c> state.
-    /// </returns>
+    /// <include file="XmlDocInspector.rescribe.xml" path="doc/members/member[@id='701e62b54feb4bd1']/documentation/*" />
     public XmlDocInspectionResult Inspect(
         ISymbol symbol,
         SyntaxNode declarationNode,

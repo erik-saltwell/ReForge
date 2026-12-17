@@ -3,19 +3,10 @@ using ReScribe.Core.Models;
 
 namespace ReScribe.Cli.Rendering;
 
-/// <summary>
-/// Writes a human-readable report of applied edits, findings, and errors to <paramref name="stdout"/>, with source snippets for findings and an optional concise summary line unless <paramref name="quiet"/> is <see langword="true"/>. File paths are shown relative to <paramref name="workingDirectory"/> and styling is applied through <paramref name="color"/>.
-/// </summary>
+/// <include file="FullRenderer.rescribe.xml" path="doc/members/member[@id='d66e63efbb9248f5']/documentation/*" />
 public static class FullRenderer
 {
-    /// <summary>
-    /// Writes a human-readable report of <paramref name="report"/> to <paramref name="stdout"/>, listing applied edits, findings with optional source snippets, and operational errors, followed by a run summary line unless <paramref name="quiet"/> is <see langword="true"/>. File paths are displayed relative to <paramref name="workingDirectory"/> where possible, and all decoration is applied through <paramref name="color"/>.
-    /// </summary>
-    /// <param name="stdout">The writer that receives the rendered report.</param>
-    /// <param name="report">The run report whose applied edits, findings, and errors are rendered.</param>
-    /// <param name="workingDirectory">The workspace root used to format file paths for display.</param>
-    /// <param name="quiet">When <see langword="true"/>, suppresses the trailing run summary line.</param>
-    /// <param name="color">The formatter used to apply ANSI decoration to rendered labels and diagnostics.</param>
+    /// <include file="FullRenderer.rescribe.xml" path="doc/members/member[@id='817d5e6080404630']/documentation/*" />
     public static void Render(
         TextWriter stdout,
         RunReport report,
@@ -24,6 +15,13 @@ public static class FullRenderer
         ColorFormatter color)
     {
         var fileLineCache = new Dictionary<string, string[]>(StringComparer.Ordinal);
+
+        if (!quiet && report.WrittenFiles.Count > 0)
+        {
+            stdout.WriteLine(color.Bold("Files written:"));
+            foreach (var path in report.WrittenFiles)
+                stdout.WriteLine($"  {ConfigParsingHelpers.FormatDisplayPath(path, workingDirectory)}");
+        }
 
         if (report.Applied.Count > 0)
         {
@@ -53,6 +51,8 @@ public static class FullRenderer
             var idSuffix = finding.FindingId is not null ? $" {color.Bold($"[{finding.FindingId}]")}" : string.Empty;
 
             stdout.WriteLine($"{displayPath}({finding.Line},{finding.Column}): {diagLabel}{idSuffix}: {finding.Message}");
+            if (finding.SidecarFile is { } xml)
+                stdout.WriteLine($"  Documentation: {ConfigParsingHelpers.FormatDisplayPath(xml, workingDirectory)}:{finding.SidecarLine}");
             stdout.WriteLine($"  {color.Dim("member:")} {finding.Member}");
             if (!string.IsNullOrEmpty(finding.Section))
             {

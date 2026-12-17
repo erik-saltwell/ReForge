@@ -1,0 +1,54 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="d790ac7480274f5c" name="T:ReScribe.Core.Workspace.WorkspaceLoadException">
+      <signature>class ReScribe.Core.Workspace.WorkspaceLoadException</signature>
+      <documentation>
+        <summary>
+        Exception thrown when a workspace fails to load, optionally identifying the file that failed through <see cref="FilePath"/>. <see cref="ToOperationalError"/> converts it to an <see cref="OperationalError"/> carrying <see cref="DiagnosticId"/> and the original message.
+        </summary>
+      </documentation>
+    </member>
+    <member id="28d5b798bdb74d57" name="M:ReScribe.Core.Workspace.WorkspaceLoadException.#ctor(System.String,System.String,System.Exception)">
+      <signature>public ReScribe.Core.Workspace.WorkspaceLoadException.WorkspaceLoadException(string message, string? filePath = null, System.Exception? innerException = null)</signature>
+      <documentation>
+        <summary>
+        Creates a workspace load exception with the specified <paramref name="message"/>, optionally associated with <paramref name="filePath"/> and wrapping <paramref name="innerException"/>.
+        </summary>
+        <param name="message">The description of the load failure, passed to the base exception.</param>
+        <param name="filePath">
+        The path of the workspace file that caused the failure, or <see langword="null"/> if no specific file is associated. Exposed through <see cref="FilePath"/>.
+        </param>
+        <param name="innerException">
+        The exception that caused this failure, or <see langword="null"/> if there is none.
+        </param>
+      </documentation>
+    </member>
+    <member id="db2d0aa05d82456f" name="P:ReScribe.Core.Workspace.WorkspaceLoadException.DiagnosticId">
+      <signature>public string ReScribe.Core.Workspace.WorkspaceLoadException.DiagnosticId { get; }</signature>
+      <documentation>
+        <summary>
+        Gets the diagnostic identifier of the workspace load failure diagnostic, which is <c>RS9002</c>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="1d15aaf18d754d86" name="P:ReScribe.Core.Workspace.WorkspaceLoadException.FilePath">
+      <signature>public string? ReScribe.Core.Workspace.WorkspaceLoadException.FilePath { get; }</signature>
+      <documentation>
+        <summary>
+        Gets the path of the workspace file that caused the load failure, or <see langword="null"/> if no specific file is associated with the exception.
+        </summary>
+      </documentation>
+    </member>
+    <member id="4ce458800ff443c5" name="M:ReScribe.Core.Workspace.WorkspaceLoadException.ToOperationalError">
+      <signature>public ReScribe.Core.Models.OperationalError ReScribe.Core.Workspace.WorkspaceLoadException.ToOperationalError()</signature>
+      <documentation>
+        <summary>
+        Converts this exception into an <see cref="OperationalError"/> that carries <see cref="DiagnosticId"/>, <see cref="FilePath"/>, and <see cref="System.Exception.Message"/>, with no member association.
+        </summary>
+        <returns>
+        An <see cref="OperationalError"/> whose file is <see cref="FilePath"/> and whose <c>Member</c> is <see langword="null"/>.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

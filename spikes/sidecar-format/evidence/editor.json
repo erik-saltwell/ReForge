@@ -1,0 +1,690 @@
+{
+  "inline": {
+    "phase": "editor",
+    "initial": {
+      "hover": [
+        "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "inline-consumer": {
+    "phase": "binary",
+    "initial": {
+      "hover": [
+        "System.Decimal[] PriceCalculator.SplitEvenly(System.Decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "adjacent": {
+    "phase": "change",
+    "track": false,
+    "initial": {
+      "hover": [
+        "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    },
+    "same": {
+      "hover": [
+        "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    },
+    "changed": null,
+    "fresh": {
+      "phase": "fresh",
+      "initial": {
+        "hover": [
+          "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+          "Splits a total. VERSION_TWO. The first share receives the remainder.",
+          "\r\nReturns:\r\n  All shares.",
+          "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+        ],
+        "help": [
+          {
+            "method": "Splits equally between exactly two people.",
+            "parameters": [
+              {
+                "name": "total",
+                "text": "Amount to halve."
+              }
+            ]
+          },
+          {
+            "method": "Splits a total. VERSION_TWO. The first share receives the remainder.",
+            "parameters": [
+              {
+                "name": "total",
+                "text": "The amount in dollars & cents."
+              },
+              {
+                "name": "parts",
+                "text": "The number of shares."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "adjacent-consumer": {
+    "phase": "binary",
+    "initial": {
+      "hover": [
+        "System.Decimal[] PriceCalculator.SplitEvenly(System.Decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "adjacent-tracked": {
+    "phase": "change",
+    "track": true,
+    "initial": {
+      "hover": [
+        "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    },
+    "same": {
+      "hover": [
+        "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    },
+    "changed": {
+      "hover": [
+        "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    },
+    "fresh": {
+      "phase": "fresh",
+      "initial": {
+        "hover": [
+          "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+          "Splits a total. VERSION_TWO. The first share receives the remainder.",
+          "\r\nReturns:\r\n  All shares.",
+          "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+        ],
+        "help": [
+          {
+            "method": "Splits equally between exactly two people.",
+            "parameters": [
+              {
+                "name": "total",
+                "text": "Amount to halve."
+              }
+            ]
+          },
+          {
+            "method": "Splits a total. VERSION_TWO. The first share receives the remainder.",
+            "parameters": [
+              {
+                "name": "total",
+                "text": "The amount in dollars & cents."
+              },
+              {
+                "name": "parts",
+                "text": "The number of shares."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "adjacent-tracked-consumer": {
+    "phase": "binary",
+    "initial": {
+      "hover": [
+        "System.Decimal[] PriceCalculator.SplitEvenly(System.Decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "parallel": {
+    "phase": "change",
+    "track": false,
+    "initial": {
+      "hover": [
+        "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    },
+    "same": {
+      "hover": [
+        "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    },
+    "changed": null,
+    "fresh": {
+      "phase": "fresh",
+      "initial": {
+        "hover": [
+          "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+          "Splits a total. VERSION_TWO. The first share receives the remainder.",
+          "\r\nReturns:\r\n  All shares.",
+          "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+        ],
+        "help": [
+          {
+            "method": "Splits equally between exactly two people.",
+            "parameters": [
+              {
+                "name": "total",
+                "text": "Amount to halve."
+              }
+            ]
+          },
+          {
+            "method": "Splits a total. VERSION_TWO. The first share receives the remainder.",
+            "parameters": [
+              {
+                "name": "total",
+                "text": "The amount in dollars & cents."
+              },
+              {
+                "name": "parts",
+                "text": "The number of shares."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parallel-consumer": {
+    "phase": "binary",
+    "initial": {
+      "hover": [
+        "System.Decimal[] PriceCalculator.SplitEvenly(System.Decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "parallel-tracked": {
+    "phase": "change",
+    "track": true,
+    "initial": {
+      "hover": [
+        "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    },
+    "same": {
+      "hover": [
+        "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    },
+    "changed": {
+      "hover": [
+        "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    },
+    "fresh": {
+      "phase": "fresh",
+      "initial": {
+        "hover": [
+          "decimal[] PriceCalculator.SplitEvenly(decimal total, int parts) (+ 1 overload)",
+          "Splits a total. VERSION_TWO. The first share receives the remainder.",
+          "\r\nReturns:\r\n  All shares.",
+          "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+        ],
+        "help": [
+          {
+            "method": "Splits equally between exactly two people.",
+            "parameters": [
+              {
+                "name": "total",
+                "text": "Amount to halve."
+              }
+            ]
+          },
+          {
+            "method": "Splits a total. VERSION_TWO. The first share receives the remainder.",
+            "parameters": [
+              {
+                "name": "total",
+                "text": "The amount in dollars & cents."
+              },
+              {
+                "name": "parts",
+                "text": "The number of shares."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parallel-tracked-consumer": {
+    "phase": "binary",
+    "initial": {
+      "hover": [
+        "System.Decimal[] PriceCalculator.SplitEvenly(System.Decimal total, int parts) (+ 1 overload)",
+        "Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "\r\nReturns:\r\n  All shares.",
+        "\r\nExceptions:\r\n  System.ArgumentOutOfRangeException"
+      ],
+      "help": [
+        {
+          "method": "Splits equally between exactly two people.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "Amount to halve."
+            }
+          ]
+        },
+        {
+          "method": "Splits a total. VERSION_ONE. The first share receives the remainder.",
+          "parameters": [
+            {
+              "name": "total",
+              "text": "The amount in dollars & cents."
+            },
+            {
+              "name": "parts",
+              "text": "The number of shares."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

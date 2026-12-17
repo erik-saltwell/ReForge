@@ -1,0 +1,49 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="245d3fa0a4" name="T:Demo.PriceCalculator">
+      <signature>class Demo.PriceCalculator</signature>
+      <documentation>
+        <summary>Shares prices between customers.</summary>
+      </documentation>
+    </member>
+    <member id="4ba296f805" name="M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)">
+      <signature>public static decimal[] Demo.PriceCalculator.SplitEvenly(decimal total, int parts)</signature>
+      <documentation>
+        <summary>
+        Splits a total. VERSION_ONE. The first share receives the remainder.
+        </summary>
+        <param name="total">The amount in dollars &amp; cents.</param>
+        <param name="parts">The number of shares.</param>
+        <returns>All shares.</returns>
+        <exception cref="ArgumentOutOfRangeException">The count is nonpositive.</exception>
+        <custom marker='keep'>A &#38; B <see cref="IDiscount"/></custom>
+      </documentation>
+    </member>
+    <member id="123f399853" name="M:Demo.PriceCalculator.SplitEvenly(System.Decimal)">
+      <signature>public static decimal[] Demo.PriceCalculator.SplitEvenly(decimal total)</signature>
+      <documentation>
+        <summary>Splits equally between exactly two people.</summary>
+        <param name="total">Amount to halve.</param>
+        <returns>Two shares.</returns>
+      </documentation>
+    </member>
+    <member id="c828a6a2a4" name="M:Demo.PriceCalculator.Swap``1(``0@,``0)">
+      <signature>public static T? Demo.PriceCalculator.Swap&lt;T&gt;(ref T? item, T? next = null) where T : class</signature>
+      <documentation>
+        <summary>Swaps a nullable value.</summary>
+        <typeparam name="T">Reference type.</typeparam>
+        <param name="item">The old value, replaced in place.</param>
+        <param name="next">An optional replacement.</param>
+        <returns>The previous value.</returns>
+      </documentation>
+    </member>
+    <member id="48592df3d8" name="M:Demo.PriceCalculator.Validate(System.Int32)">
+      <signature>public static int Demo.PriceCalculator.Validate(int percent)</signature>
+      <documentation>
+        <summary>Throws if the percent is outside 0 to 100.</summary>
+        <param name="percent">Requested discount.</param>
+        <returns>The percentage.</returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

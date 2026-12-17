@@ -2,51 +2,32 @@ using System.Collections.Frozen;
 
 namespace ReScribe.Core.Models;
 
-/// <summary>
-/// Identifies the source layer of a configuration value: built-in defaults, a TOML file, an EditorConfig file, or command-line arguments.
-/// </summary>
+/// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='437deab183044664']/documentation/*" />
 public enum ConfigLayer
 {
-    /// <summary>
-    /// Identifies the lowest-precedence configuration layer, which holds built-in default settings applied when no higher-precedence layer supplies a value.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='204d05d02f8445af']/documentation/*" />
     Default,
-    /// <summary>Identifies the TOML configuration layer, which is loaded from a TOML file source.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='4a651dc389b84baa']/documentation/*" />
     Toml,
-    /// <summary>Identifies the configuration layer that supplies values from <c>.editorconfig</c> files.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='b9e5734db83449bc']/documentation/*" />
     EditorConfig,
-    /// <summary>
-    /// Identifies configuration values supplied through command-line arguments, which take precedence over environment and file-based layers.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='638a657002c94525']/documentation/*" />
     Cli
 }
 
-/// <summary>
-/// Represents the origin of a configuration value, identifying the <paramref name="Layer"/> that supplied it and optional source location details. <see cref="Format()"/> renders the origin as a bracketed label such as <c>[default]</c>, <c>[cli]</c>, <c>[path:line]</c>, or <c>[path]</c>.
-/// </summary>
-/// <param name="Layer">The configuration layer that supplied the value.</param>
-/// <param name="FilePath">
-/// The source file path for the value, included in the formatted output when <paramref name="Layer"/> is <c>Toml</c> or <c>EditorConfig</c>. Optional; <see langword="null"/> omits the path.
-/// </param>
-/// <param name="LineNumber">
-/// The line number within <paramref name="FilePath"/>, included in the formatted output alongside the path when <paramref name="Layer"/> is <c>Toml</c> or <c>EditorConfig</c>. Optional; <see langword="null"/> omits the line.
-/// </param>
+/// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='71e4d3e54e2d491e']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="Layer"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='71e4d3e54e2d491e']/documentation/param[@name='Layer']/*" /></param>
+/// <param name="FilePath"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='71e4d3e54e2d491e']/documentation/param[@name='FilePath']/*" /></param>
+/// <param name="LineNumber"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='71e4d3e54e2d491e']/documentation/param[@name='LineNumber']/*" /></param>
 public sealed record ConfigOrigin(ConfigLayer Layer, string? FilePath = null, int? LineNumber = null)
 {
-    /// <summary>
-    /// Gets a shared origin that identifies the <c>Default</c> configuration layer with no file path or line number.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='571fb8ded40f4d84']/documentation/*" />
     public static ConfigOrigin Default { get; } = new(ConfigLayer.Default);
 
-    /// <summary>
-    /// Gets the origin for values supplied by the command-line layer, with no file path or line number.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='6353cd7827424f0f']/documentation/*" />
     public static ConfigOrigin Cli { get; } = new(ConfigLayer.Cli);
 
-    /// <summary>
-    /// Returns a bracketed label identifying where a configuration value originated: <c>[default]</c> or <c>[cli]</c> for those layers, <c>[filePath:lineNumber]</c> or <c>[filePath]</c> for TOML and EditorConfig origins depending on whether <see cref="LineNumber"/> is available, and the lowercased layer name otherwise.
-    /// </summary>
-    /// <returns>The bracketed origin label for this instance.</returns>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='202e929dc48d4ff0']/documentation/*" />
     public string Format() => Layer switch
     {
         ConfigLayer.Default => "[default]",
@@ -59,154 +40,104 @@ public sealed record ConfigOrigin(ConfigLayer Layer, string? FilePath = null, in
     };
 }
 
-/// <summary>
-/// Represents a resolved configuration value together with the <see cref="ConfigOrigin"/> that supplied it.
-/// </summary>
-/// <typeparam name="T">The type of the resolved configuration value.</typeparam>
-/// <param name="Value">The resolved configuration value.</param>
-/// <param name="Origin">The <see cref="ConfigOrigin"/> that supplied <paramref name="Value"/>.</param>
+/// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='4ad55a5a142f4a77']/documentation/*[not(self::param or self::typeparam)]" />
+/// <typeparam name="T"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='4ad55a5a142f4a77']/documentation/typeparam[@name='T']/*" /></typeparam>
+/// <param name="Value"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='4ad55a5a142f4a77']/documentation/param[@name='Value']/*" /></param>
+/// <param name="Origin"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='4ad55a5a142f4a77']/documentation/param[@name='Origin']/*" /></param>
 public sealed record ResolvedValue<T>(T Value, ConfigOrigin Origin);
 
-/// <summary>
-/// Specifies the accessibility level of a ReScribe model member as <c>Public</c>, <c>Internal</c>, or <c>Private</c>.
-/// </summary>
+/// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='50f9bfa9efad4210']/documentation/*" />
 public enum VisibilityLevel
 {
-    /// <summary>Indicates that the member is publicly visible to all callers.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='553d7c0d658c4317']/documentation/*" />
     Public,
-    /// <summary>Indicates that the member is accessible only within the containing assembly.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='af0b4bdfb52e4c5f']/documentation/*" />
     Internal,
-    /// <summary>
-    /// Indicates that the member is visible only within its declaring type and is not exposed outside it.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='3b7d773a559241d3']/documentation/*" />
     Private
 }
 
-/// <summary>
-/// Identifies the kind of XML documentation section that ReScribe can generate or validate, such as <c>summary</c>, <c>param</c>, <c>returns</c>, <c>typeparam</c>, <c>value</c>, <c>exception</c>, <c>remarks</c>, <c>example</c>, or <c>seealso</c>.
-/// </summary>
+/// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='2488c8e7afd14453']/documentation/*" />
 public enum DocSection
 {
-    /// <summary>
-    /// Identifies the <c>summary</c> documentation section, which holds the summary description text of a member's XML documentation.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='730971912c1c4e50']/documentation/*" />
     Summary,
-    /// <summary>
-    /// Identifies a <c>param</c> XML documentation section in the generated output, corresponding to a named method or delegate parameter.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='4a5970595329456c']/documentation/*" />
     Param,
-    /// <summary>
-    /// Identifies a <see cref="DocSection"/> entry as a <c>returns</c> section, which describes the value produced by a non-void method or delegate.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='7c11485b61ed4144']/documentation/*" />
     Returns,
-    /// <summary>
-    /// Identifies a <c>typeparam</c> documentation section, used to describe a generic type parameter of the documented member.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='f5e500c19ec14486']/documentation/*" />
     TypeParam,
-    /// <summary>
-    /// Identifies the kind of documentation section, such as a summary, parameter, type parameter, returns, or value entry, that this <see cref="DocSection"/> represents.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='c952568d4f074385']/documentation/*" />
     Value,
-    /// <summary>
-    /// Identifies an <c>exception</c> documentation section, which describes an exception type that a member can throw.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='74fce8e5e4d34ba4']/documentation/*" />
     Exception,
-    /// <summary>Identifies the <c>remarks</c> XML documentation section kind.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='90d7b08ba7c248b6']/documentation/*" />
     Remarks,
-    /// <summary>Identifies the example documentation section kind.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='c697bf6f1e29427a']/documentation/*" />
     Example,
-    /// <summary>Identifies the section that lists related members or references for the documented member.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='fa461aeadbf941c6']/documentation/*" />
     SeeAlso
 }
 
-/// <summary>
-/// Specifies how a documentation section kind is handled during generation or validation: <c>Required</c> sections must be present, <c>Optional</c> sections may be present, <c>Remove</c> sections are stripped from existing documentation, and <c>Ignore</c> sections are left unchanged.
-/// </summary>
+/// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='902169e274654f82']/documentation/*" />
 public enum SectionPolicy
 {
-    /// <summary>
-    /// Indicates that the documentation section must be present for the member being documented, causing a missing section to be flagged as a finding.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='5a1354f917b045cc']/documentation/*" />
     Required,
-    /// <summary>Indicates that a section is permitted in the generated documentation but is not required.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='23a77bf705f045b1']/documentation/*" />
     Optional,
-    /// <summary>Specifies the policy value that removes an existing documentation section.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='db6aedbf0f684e86']/documentation/*" />
     Remove,
-    /// <summary>
-    /// Indicates that the section is excluded from documentation generation and is not required or validated.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='dfc03b0b83844599']/documentation/*" />
     Ignore
 }
 
-/// <summary>
-/// Specifies the output style used when rendering ReScribe results: <c>Concise</c> for minimal output, <c>Full</c> for complete output, or <c>Json</c> for machine-readable JSON.
-/// </summary>
+/// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='43a7f05ae2d449ba']/documentation/*" />
 public enum OutputFormat
 {
-    /// <summary>
-    /// Specifies that generated documentation should be emitted in a compact form with minimal descriptive prose.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='e3021a9f2ed64e05']/documentation/*" />
     Concise,
-    /// <summary>
-    /// Indicates that the output includes the complete documentation, including all optional sections such as type parameters, parameters, returns, and value entries.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='f5877cb589484536']/documentation/*" />
     Full,
-    /// <summary>Selects JSON as the output format, producing machine-readable JSON documentation output.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='7b3f7b4a7ac44166']/documentation/*" />
     Json
 }
 
-/// <summary>
-/// Specifies when colored output is emitted: <see cref="Auto"/> enables color only when supported by the output context, <see cref="Always"/> forces color output, and <see cref="Never"/> disables it.
-/// </summary>
+/// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='92c123e8f63a4899']/documentation/*" />
 public enum ColorMode
 {
-    /// <summary>
-    /// Selects color output determined automatically from the execution environment, such as whether the output stream is attached to a terminal.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='b1729af5b1fa490c']/documentation/*" />
     Auto,
-    /// <summary>
-    /// Specifies that colored console output is always emitted, regardless of whether the output is redirected or the console supports color.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='5a2741f1e7ae474a']/documentation/*" />
     Always,
-    /// <summary>Disables color output so that console text is written without ANSI color codes.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='2292804dc8c9417a']/documentation/*" />
     Never
 }
 
-/// <summary>
-/// Identifies the large language model provider backend that ReScribe uses to send generation requests: OpenAI, Anthropic, Google Gemini, Azure OpenAI, or an OpenAI-compatible endpoint.
-/// </summary>
+/// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='1df6087d71b14baf']/documentation/*" />
 public enum LlmProviderKind
 {
-    /// <summary>
-    /// Identifies the OpenAI provider as an <see cref="LlmProviderKind"/> value for selecting OpenAI-backed language model calls.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='7ae7320d223d4da1']/documentation/*" />
     OpenAi,
-    /// <summary>Identifies the Anthropic provider as an <see cref="LlmProviderKind"/> option.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='1d02624dfd594743']/documentation/*" />
     Anthropic,
-    /// <summary>
-    /// Identifies the Google Gemini large language model provider as an <see cref="LlmProviderKind"/> value.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='ae6f5645180d4ef4']/documentation/*" />
     Gemini,
-    /// <summary>Identifies the Azure OpenAI Service as the LLM provider used for documentation generation.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='7a0be27af63a4543']/documentation/*" />
     AzureOpenAi,
-    /// <summary>Identifies an LLM provider that exposes an OpenAI-compatible chat API.</summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='095ab43539424b4e']/documentation/*" />
     OpenAiCompatible
 }
 
-/// <summary>
-/// Represents configuration settings for an LLM provider, including the provider kind, model identifier, endpoint, API key environment variable name, and request concurrency, retry, and timeout limits.
-/// </summary>
-/// <param name="Provider">
-/// The LLM provider kind, or <see langword="null"/> to use the default provider selection.
-/// </param>
-/// <param name="Model">The model identifier, or <see langword="null"/> if not specified.</param>
-/// <param name="Endpoint">The provider endpoint URI, or <see langword="null"/> if not specified.</param>
-/// <param name="ApiKeyEnv">
-/// The name of the environment variable that holds the API key, or <see langword="null"/> if not specified.
-/// </param>
-/// <param name="Concurrency">The maximum number of concurrent LLM requests.</param>
-/// <param name="MaxRetries">The maximum number of retry attempts for a failed LLM request.</param>
-/// <param name="TimeoutSeconds">The request timeout, in seconds.</param>
+/// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='440f399d25fa4818']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="Provider"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='440f399d25fa4818']/documentation/param[@name='Provider']/*" /></param>
+/// <param name="Model"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='440f399d25fa4818']/documentation/param[@name='Model']/*" /></param>
+/// <param name="Endpoint"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='440f399d25fa4818']/documentation/param[@name='Endpoint']/*" /></param>
+/// <param name="ApiKeyEnv"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='440f399d25fa4818']/documentation/param[@name='ApiKeyEnv']/*" /></param>
+/// <param name="Concurrency"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='440f399d25fa4818']/documentation/param[@name='Concurrency']/*" /></param>
+/// <param name="MaxRetries"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='440f399d25fa4818']/documentation/param[@name='MaxRetries']/*" /></param>
+/// <param name="TimeoutSeconds"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='440f399d25fa4818']/documentation/param[@name='TimeoutSeconds']/*" /></param>
 public sealed record LlmConfig(
     LlmProviderKind? Provider = null,
     string? Model = null,
@@ -216,29 +147,19 @@ public sealed record LlmConfig(
     int MaxRetries = 3,
     int TimeoutSeconds = 60);
 
-/// <summary>
-/// Represents the effective documentation configuration for a single source file, including its file path, minimum visibility level, and resolved policy for each <see cref="DocSection"/>.
-/// </summary>
-/// <param name="FilePath">The path of the source file to which this configuration applies.</param>
-/// <param name="MinVisibility">
-/// The resolved minimum visibility level that members must meet to require documentation in this file.
-/// </param>
-/// <param name="Sections">
-/// The resolved policy for each documentation section, keyed by <see cref="DocSection"/>.
-/// </param>
+/// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='cc3115c7aeef4f98']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="FilePath"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='cc3115c7aeef4f98']/documentation/param[@name='FilePath']/*" /></param>
+/// <param name="MinVisibility"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='cc3115c7aeef4f98']/documentation/param[@name='MinVisibility']/*" /></param>
+/// <param name="Sections"><include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='cc3115c7aeef4f98']/documentation/param[@name='Sections']/*" /></param>
 public sealed record ResolvedFileConfig(
     string FilePath,
     ResolvedValue<VisibilityLevel> MinVisibility,
     IReadOnlyDictionary<DocSection, ResolvedValue<SectionPolicy>> Sections);
 
-/// <summary>
-/// Provides the catalog of <see cref="DocSection"/> values, their default <see cref="SectionPolicy"/> values, semantic support checks, and case-insensitive parsing and naming of XML documentation selectors. <see cref="GetDefaultPolicy"/> and <see cref="ToSelectorName"/> throw <see cref="ArgumentOutOfRangeException"/> for undefined section values.
-/// </summary>
+/// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='9341e1b5b0964ab3']/documentation/*" />
 public static class DocSectionMatrix
 {
-    /// <summary>
-    /// Gets the ordered list of all supported XML documentation section kinds, in the order they are defined in <see cref="DocSection"/>.
-    /// </summary>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='8f8567b351d14cf5']/documentation/*" />
     public static IReadOnlyList<DocSection> AllSections { get; } =
     [
         DocSection.Summary,
@@ -266,11 +187,7 @@ public static class DocSectionMatrix
             ["seealso"] = DocSection.SeeAlso
         }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>
-    /// Returns the <see cref="SectionPolicy"/> that applies by default to <paramref name="section"/> when no explicit policy overrides it. Throws <see cref="ArgumentOutOfRangeException"/> if <paramref name="section"/> is not a defined <see cref="DocSection"/> value.
-    /// </summary>
-    /// <param name="section">The documentation section to look up.</param>
-    /// <returns>The default <see cref="SectionPolicy"/> for <paramref name="section"/>.</returns>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='8b61671769e74300']/documentation/*" />
     public static SectionPolicy GetDefaultPolicy(DocSection section) => section switch
     {
         DocSection.Summary => SectionPolicy.Required,
@@ -285,13 +202,7 @@ public static class DocSectionMatrix
         _ => throw new ArgumentOutOfRangeException(nameof(section), section, "Unknown documentation section.")
     };
 
-    /// <summary>
-    /// Determines whether <paramref name="section"/> is one of the XML documentation section kinds that ReScribe can produce semantically: <c>summary</c>, <c>param</c>, <c>returns</c>, <c>typeparam</c>, or <c>value</c>.
-    /// </summary>
-    /// <param name="section">The documentation section kind to test.</param>
-    /// <returns>
-    /// <see langword="true"/> if <paramref name="section"/> is a supported semantic section kind; otherwise, <see langword="false"/>.
-    /// </returns>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='a6f104a8706c450b']/documentation/*" />
     public static bool IsSemanticSupported(DocSection section) => section is
         DocSection.Summary or
         DocSection.Param or
@@ -299,29 +210,11 @@ public static class DocSectionMatrix
         DocSection.TypeParam or
         DocSection.Value;
 
-    /// <summary>
-    /// Determines whether <paramref name="section"/> can be emitted under <paramref name="policy"/>. Returns <see langword="true"/> when <paramref name="policy"/> is <see cref="SectionPolicy.Remove"/> or <see cref="SectionPolicy.Ignore"/>, otherwise returns whether <paramref name="section"/> is a semantically supported section kind.
-    /// </summary>
-    /// <param name="section">The documentation section kind to test.</param>
-    /// <param name="policy">The section policy that determines whether unsupported kinds are accepted.</param>
-    /// <returns>
-    /// <see langword="true"/> if the section is supported under the given policy; otherwise, <see langword="false"/>.
-    /// </returns>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='229d7d6e65714458']/documentation/*" />
     public static bool IsSupported(DocSection section, SectionPolicy policy) =>
         policy is SectionPolicy.Remove or SectionPolicy.Ignore || IsSemanticSupported(section);
 
-    /// <summary>
-    /// Attempts to map a section selector name to its corresponding <see cref="DocSection"/> value using case-insensitive matching. Returns <see langword="false"/> for <see langword="null"/>, empty, or whitespace-only selectors.
-    /// </summary>
-    /// <param name="selector">
-    /// The selector name to resolve, such as <c>summary</c>, <c>param</c>, or <c>seealso</c>. Compared without regard to case.
-    /// </param>
-    /// <param name="section">
-    /// When this method returns, contains the matching <see cref="DocSection"/> value if the selector is recognized; otherwise, the default <see cref="DocSection"/> value.
-    /// </param>
-    /// <returns>
-    /// <see langword="true"/> if <paramref name="selector"/> matches a known section name; otherwise, <see langword="false"/>.
-    /// </returns>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='c62cf8f925a748ed']/documentation/*" />
     public static bool TryParseSelector(string? selector, out DocSection section)
     {
         if (string.IsNullOrWhiteSpace(selector))
@@ -333,11 +226,7 @@ public static class DocSectionMatrix
         return SelectorMap.TryGetValue(selector, out section);
     }
 
-    /// <summary>
-    /// Returns the selector name used in XML documentation tags for <paramref name="section"/>, such as <c>summary</c>, <c>param</c>, or <c>seealso</c>. Throws <see cref="ArgumentOutOfRangeException"/> if <paramref name="section"/> is not a defined <see cref="DocSection"/> value.
-    /// </summary>
-    /// <param name="section">The documentation section to map to its tag name.</param>
-    /// <returns>The lowercase XML tag name corresponding to <paramref name="section"/>.</returns>
+    /// <include file="ConfigModels.rescribe.xml" path="doc/members/member[@id='770a508b476847b0']/documentation/*" />
     public static string ToSelectorName(DocSection section) => section switch
     {
         DocSection.Summary => "summary",

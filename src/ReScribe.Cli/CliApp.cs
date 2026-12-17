@@ -8,6 +8,7 @@ using ReScribe.Core.Analysis;
 using ReScribe.Core.Caching;
 using ReScribe.Core.Canonicalization;
 using ReScribe.Core.Config;
+using ReScribe.Core.Sidecars;
 using ReScribe.Core.Llm;
 using ReScribe.Core.Models;
 using ReScribe.Core.Pipeline;
@@ -15,36 +16,10 @@ using ReScribe.Core.Workspace;
 
 namespace ReScribe.Cli;
 
-/// <summary>
-/// Static entry point for the ReScribe command-line interface. Builds the <c>rescribe</c> root command with its <c>check</c>, <c>update</c>, <c>verify</c>, <c>accept</c>, <c>auth</c>, <c>clean</c>, <c>stats</c>, and <c>install-skill</c> subcommands, and runs parsed invocations via <see cref="RunAsync"/>, returning the process exit code.
-/// </summary>
+/// <include file="CliApp.rescribe.xml" path="doc/members/member[@id='8779145056684345']/documentation/*" />
 public static class CliApp
 {
-    /// <summary>
-    /// Builds the root <see cref="System.CommandLine.RootCommand"/> for the ReScribe CLI with the check, update, verify, accept, auth, clean, stats, and install-skill subcommands, each configured from the supplied or default settings.
-    /// </summary>
-    /// <param name="workingDirectory">
-    /// The workspace directory used by subcommands, resolved to a full path. Defaults to the current directory when <see langword="null"/>.
-    /// </param>
-    /// <param name="environmentReader">
-    /// The environment variable source used by subcommands. Defaults to the system environment reader when <see langword="null"/>.
-    /// </param>
-    /// <param name="chatClientOverride">
-    /// The chat client passed to the check, update, and verify subcommands. When <see langword="null"/>, each analysis command uses its default client.
-    /// </param>
-    /// <param name="userHomeOverride">
-    /// The user home directory used for credential storage and skill installation, overriding the default location.
-    /// </param>
-    /// <param name="isInteractiveStdout">
-    /// Overrides whether standard output is treated as interactive. When <see langword="null"/>, interactivity is inferred from whether output is redirected.
-    /// </param>
-    /// <param name="isInteractiveStderr">
-    /// Overrides whether standard error is treated as interactive. When <see langword="null"/>, interactivity is inferred from whether error output is redirected.
-    /// </param>
-    /// <param name="stdinOverride">
-    /// The text reader used by the auth subcommand for standard input. When <see langword="null"/>, the auth subcommand uses its default input.
-    /// </param>
-    /// <returns>The configured root command containing all ReScribe subcommands.</returns>
+    /// <include file="CliApp.rescribe.xml" path="doc/members/member[@id='a70565401fe94d15']/documentation/*" />
     public static RootCommand BuildRootCommand(
         string? workingDirectory = null,
         IEnvironmentReader? environmentReader = null,
@@ -111,39 +86,7 @@ public static class CliApp
         return root;
     }
 
-    /// <summary>
-    /// Parses <paramref name="args"/> against the ReScribe root command and invokes the matched subcommand, returning its exit code. Parse errors are written to the error writer as <c>RS9001</c> diagnostics and yield exit code <c>2</c>. Null <paramref name="stdout"/> or <paramref name="stderr"/> default to <see cref="System.Console.Out"/> and <see cref="System.Console.Error"/>.
-    /// </summary>
-    /// <param name="args">The command-line arguments to parse.</param>
-    /// <param name="stdout">
-    /// The writer for standard output, or <see langword="null"/> to use <see cref="System.Console.Out"/>.
-    /// </param>
-    /// <param name="stderr">
-    /// The writer for error output, or <see langword="null"/> to use <see cref="System.Console.Error"/>.
-    /// </param>
-    /// <param name="cancellationToken">A token that cancels command invocation.</param>
-    /// <param name="workingDirectory">
-    /// The workspace directory passed to the root command, or <see langword="null"/> for the default.
-    /// </param>
-    /// <param name="environmentReader">
-    /// The environment variable source passed to the root command, or <see langword="null"/> for the default.
-    /// </param>
-    /// <param name="chatClientOverride">
-    /// The chat client used by analysis subcommands, or <see langword="null"/> for their defaults.
-    /// </param>
-    /// <param name="userHomeOverride">
-    /// The user home directory used for credentials and skill installation, or <see langword="null"/> for the default location.
-    /// </param>
-    /// <param name="isInteractiveStdout">
-    /// Overrides whether standard output is treated as interactive, or <see langword="null"/> to infer it from redirection.
-    /// </param>
-    /// <param name="isInteractiveStderr">
-    /// Overrides whether standard error is treated as interactive, or <see langword="null"/> to infer it from redirection.
-    /// </param>
-    /// <param name="stdinOverride">
-    /// The text reader used for standard input by the auth subcommand, or <see langword="null"/> for its default input.
-    /// </param>
-    /// <returns>The exit code of the invoked command, or <c>2</c> if parsing produced errors.</returns>
+    /// <include file="CliApp.rescribe.xml" path="doc/members/member[@id='bb93654279eb4a4f']/documentation/*" />
     public static async Task<int> RunAsync(
         string[] args,
         TextWriter? stdout = null,
@@ -235,6 +178,10 @@ public static class CliApp
                     environmentReader,
                     discoveryStartDir,
                     credentialsStore);
+
+                effectivePaths = effectivePaths.Select(p => SidecarPaths.ResolveInput(p, workingDirectory, resolver.ProjectConfig))
+                    .Distinct(StringComparer.Ordinal).ToArray();
+                if (effectivePaths.Count > 0) discoveryInputs = effectivePaths;
 
                 var outputFormat = resolver.ProjectConfig.OutputFormat.Value;
                 if (outputFormat == OutputFormat.Json)
@@ -941,7 +888,7 @@ public static class CliApp
 
     private static Command CreateInstallSkillCommand(string workingDirectory, string? userHomeOverride)
     {
-        var command = new Command("install-skill", "Install or update the rescribe-review agent skill (user-level by default; auto-detects .claude/.cursor/.codex).");
+        var command = new Command("install-skill", "Install the rescribe-contracts and rescribe-review agent skills (user-level by default).");
         var projectOpt = new Option<bool>("--project") { Description = "Install into the current workspace (.agents/skills and detected agent directories)." };
         var pathOpt = new Option<string?>("--path") { HelpName = "DIR", Description = "Install into a custom agent skills directory." };
         var quietOpt = new Option<bool>("-q", "--quiet") { Description = "Suppress informational output." };
@@ -973,7 +920,7 @@ public static class CliApp
                     foreach (var result in results)
                     {
                         var verb = result.OverwroteExisting ? "Updated" : "Installed";
-                        stdout.WriteLine($"{verb} rescribe-review skill (v{result.Version}) at {result.TargetFilePath}");
+                        stdout.WriteLine($"{verb} {Path.GetFileName(Path.GetDirectoryName(result.TargetFilePath))} skill (v{result.Version}) at {result.TargetFilePath}");
                     }
                 }
 
@@ -1056,12 +1003,12 @@ public static class CliApp
         var repoRoot = topOut.Trim();
         var (diffExit, diffOut, diffErr) = await RunGitAsync(
             workingDirectory,
-            ["diff", "--cached", "--name-only", "-z", "--diff-filter=ACM", "--", "*.cs"],
+            ["diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR", "--", "*.cs", "*.rescribe.xml"],
             cancellationToken).ConfigureAwait(false);
         if (diffExit != 0)
         {
             var reason = string.IsNullOrWhiteSpace(diffErr) ? $"git exited with code {diffExit}" : diffErr.Trim();
-            throw new ConfigurationException($"Failed to list staged C# files via git ({reason}).");
+            throw new ConfigurationException($"Failed to list staged C# and sidecar files via git ({reason}).");
         }
 
         var files = new List<string>();

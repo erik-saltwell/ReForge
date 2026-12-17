@@ -1,0 +1,65 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="396050f08a554c7f" name="T:ReScribe.Core.Pipeline.AcceptedFindingResult">
+      <signature>record ReScribe.Core.Pipeline.AcceptedFindingResult(string FindingId, string Member, string Claim, string CodeHash, string? Reason)</signature>
+      <documentation>
+        <summary>
+        Represents a finding that has been accepted for a specific member, identified by <see cref="FindingId"/> and tied to the <see cref="CodeHash"/> of the code it was evaluated against.
+        </summary>
+        <param name="FindingId"><para>The identifier of the accepted finding.</para></param>
+        <param name="Member"><para>The identifier of the member the finding applies to.</para></param>
+        <param name="Claim"><para>The claim text that the finding asserts.</para></param>
+        <param name="CodeHash"><para>The hash of the member code at the time the finding was accepted.</para></param>
+        <param name="Reason"><para>
+        The optional justification for accepting the finding, or <see langword="null"/> if none was provided.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="2d0d0fd6a2284e82" name="T:ReScribe.Core.Pipeline.AcceptRunResult">
+      <signature>record ReScribe.Core.Pipeline.AcceptRunResult(string AffirmationsFilePath, System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Pipeline.AcceptedFindingResult&gt; Accepted)</signature>
+      <documentation>
+        <summary>
+        Represents the result of accepting findings into an affirmations file, identifying the target file and the findings that were accepted.
+        </summary>
+        <param name="AffirmationsFilePath"><para>
+        The path of the affirmations file that the accepted findings were written to.
+        </para></param>
+        <param name="Accepted"><para>The findings that were accepted during the run.</para></param>
+      </documentation>
+    </member>
+    <member id="fb2f54e44d1347e0" name="T:ReScribe.Core.Pipeline.AcceptRunner">
+      <signature>class ReScribe.Core.Pipeline.AcceptRunner</signature>
+      <documentation>
+        <summary>
+        Resolves one or more pending finding IDs from the local ReScribe cache and records them as accepted affirmations in the affirmations file at <paramref name="affirmationsFilePath"/>. Resolution is all-or-nothing: no affirmations are written if any ID is empty, unknown, stale, or ambiguous. Throws <see cref="ArgumentNullException"/> if <paramref name="findingIds"/> is <see langword="null"/>, or <see cref="ArgumentException"/> if <paramref name="cacheDirectory"/> or <paramref name="affirmationsFilePath"/> is <see langword="null"/>, empty, or whitespace-only.
+        </summary>
+      </documentation>
+    </member>
+    <member id="d3113e2e7b23404a" name="M:ReScribe.Core.Pipeline.AcceptRunner.RunAsync(System.Collections.Generic.IReadOnlyList{System.String},System.String,System.String,System.String,System.Threading.CancellationToken)">
+      <signature>public System.Threading.Tasks.Task&lt;ReScribe.Core.Pipeline.AcceptRunResult&gt; ReScribe.Core.Pipeline.AcceptRunner.RunAsync(System.Collections.Generic.IReadOnlyList&lt;string&gt; findingIds, string? reason, string cacheDirectory, string affirmationsFilePath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))</signature>
+      <documentation>
+        <summary>
+        Accepts the pending findings identified by <paramref name="findingIds"/> by recording an affirmation for each in the affirmations file at <paramref name="affirmationsFilePath"/>, then saves the file and increments the accepted-affirmations counter in the cache at <paramref name="cacheDirectory"/>. Finding IDs may be unique prefixes and are trimmed, and duplicate resolved findings are accepted once. All IDs are resolved before the affirmations file is modified, so a failure leaves it unchanged. Throws <see cref="ArgumentNullException"/> if <paramref name="findingIds"/> is <see langword="null"/>, or <see cref="ArgumentException"/> if <paramref name="cacheDirectory"/> or <paramref name="affirmationsFilePath"/> is <see langword="null"/>, empty, or white space. Throws <see cref="ConfigurationException"/> if <paramref name="findingIds"/> is empty, no cache exists at <paramref name="cacheDirectory"/>, or any ID is empty, unknown, or ambiguous.
+        </summary>
+        <param name="findingIds">
+        The finding IDs or unique ID prefixes to accept. Must contain at least one entry.
+        </param>
+        <param name="reason">
+        The optional justification recorded with each accepted affirmation. Stored as <see langword="null"/> when <see langword="null"/>, empty, or white space; otherwise trimmed.
+        </param>
+        <param name="cacheDirectory">
+        The directory containing an existing local ReScribe cache. The run fails if no cache database exists there.
+        </param>
+        <param name="affirmationsFilePath">
+        The path of the affirmations file to load, update, and save. Its code hashes are normalized to the sha256: form.
+        </param>
+        <param name="cancellationToken">
+        The token to observe during cache lookups, the affirmations save, and the counter update.
+        </param>
+        <returns>
+        An <see cref="AcceptRunResult"/> containing the full path of the affirmations file and the findings accepted in this run.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

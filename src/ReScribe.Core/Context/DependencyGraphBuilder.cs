@@ -4,41 +4,19 @@ using ReScribe.Core.Models;
 
 namespace ReScribe.Core.Context;
 
-/// <summary>
-/// Represents an ordered dependency plan for a set of target members, grouping them into dependency waves, reporting strongly connected components, and exposing direct dependencies per member key.
-/// </summary>
-/// <param name="Waves">Groups of <see cref="TargetMember"/> entries ordered into dependency waves.</param>
-/// <param name="StronglyConnectedComponents">
-/// Groups of member identifiers that form strongly connected components in the dependency graph.
-/// </param>
-/// <param name="DirectDependencies">
-/// Maps each member identifier to the identifiers of its direct dependencies.
-/// </param>
+/// <include file="DependencyGraphBuilder.rescribe.xml" path="doc/members/member[@id='97e9a4a2ef0a4307']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="Waves"><include file="DependencyGraphBuilder.rescribe.xml" path="doc/members/member[@id='97e9a4a2ef0a4307']/documentation/param[@name='Waves']/*" /></param>
+/// <param name="StronglyConnectedComponents"><include file="DependencyGraphBuilder.rescribe.xml" path="doc/members/member[@id='97e9a4a2ef0a4307']/documentation/param[@name='StronglyConnectedComponents']/*" /></param>
+/// <param name="DirectDependencies"><include file="DependencyGraphBuilder.rescribe.xml" path="doc/members/member[@id='97e9a4a2ef0a4307']/documentation/param[@name='DirectDependencies']/*" /></param>
 public sealed record DependencyWavePlan(
     IReadOnlyList<IReadOnlyList<TargetMember>> Waves,
     IReadOnlyList<IReadOnlyList<string>> StronglyConnectedComponents,
     IReadOnlyDictionary<string, IReadOnlyList<string>> DirectDependencies);
 
-/// <summary>
-/// Builds a dependency wave plan for <paramref name="members"/> by extracting direct caller-to-callee references among in-scope target members, grouping strongly connected components, and ordering members into bottom-up waves in which each wave depends only on earlier waves. Throws <see cref="ArgumentNullException"/> if <paramref name="members"/> or <paramref name="getSemanticModel"/> is <see langword="null"/>.
-/// </summary>
+/// <include file="DependencyGraphBuilder.rescribe.xml" path="doc/members/member[@id='98e2c3ede92e4f03']/documentation/*" />
 public sealed class DependencyGraphBuilder
 {
-    /// <summary>
-    /// Groups <paramref name="members"/> into bottom-up dependency waves based on direct references among in-scope members, where wave 0 holds members with no dependencies on other strongly connected components. Members that share a DocId form one component and are placed in the same wave. Throws <see cref="ArgumentNullException"/> if <paramref name="members"/> or <paramref name="getSemanticModel"/> is <see langword="null"/>.
-    /// </summary>
-    /// <param name="members">
-    /// The target members to plan. An empty list yields a plan with no waves, no components, and no dependencies. Each wave is sorted by DocId, then FilePath, using ordinal comparison.
-    /// </param>
-    /// <param name="getSemanticModel">
-    /// Supplies the semantic model for each member's syntax tree and is invoked for each member's tree during dependency extraction.
-    /// </param>
-    /// <param name="cancellationToken">
-    /// Token observed during dependency extraction and symbol analysis. Cancellation stops the operation before a plan is returned.
-    /// </param>
-    /// <returns>
-    /// A <see cref="DependencyWavePlan"/> containing the ordered waves of members, the strongly connected components, and the direct dependencies keyed by DocId.
-    /// </returns>
+    /// <include file="DependencyGraphBuilder.rescribe.xml" path="doc/members/member[@id='ff8afc80e88a4f18']/documentation/*" />
     public DependencyWavePlan BuildWaves(
         IReadOnlyList<TargetMember> members,
         Func<SyntaxTree, SemanticModel> getSemanticModel,

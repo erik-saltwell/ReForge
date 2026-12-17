@@ -4,18 +4,10 @@ using ReScribe.Core.Models;
 
 namespace ReScribe.Core.Editing;
 
-/// <summary>
-/// Static utility that normalizes XML documentation content before it is written into C# source, including sanitizing inner XML, formatting section and inheritdoc lines, and normalizing empty inline tags.
-/// </summary>
+/// <include file="WriteTimeNormalizer.rescribe.xml" path="doc/members/member[@id='01db174cdf29422a']/documentation/*" />
 public static partial class WriteTimeNormalizer
 {
-    /// <summary>
-    /// Normalizes raw XML documentation text for inner-XML output by converting line endings to <c>\n</c>, trimming the text, removing enclosing markdown code fences, stripping leaked leading <c>///</c> prefixes, collapsing empty inline tag pairs outside <c>code</c> blocks, and removing leading and trailing blank lines. Lines inside <c>code</c> blocks keep their internal indentation. Returns an empty string when <paramref name="raw"/> is null, empty, or whitespace-only.
-    /// </summary>
-    /// <param name="raw">The raw XML documentation text to sanitize; may be <see langword="null"/>.</param>
-    /// <returns>
-    /// The sanitized inner XML text with <c>\n</c> line separators, or an empty string if no content remains.
-    /// </returns>
+    /// <include file="WriteTimeNormalizer.rescribe.xml" path="doc/members/member[@id='76dfcc89e48a4b58']/documentation/*" />
     public static string SanitizeInnerXml(string raw)
     {
         if (string.IsNullOrWhiteSpace(raw))
@@ -87,24 +79,7 @@ public static partial class WriteTimeNormalizer
         return string.Join("\n", cleanedLines);
     }
 
-    /// <summary>
-    /// Formats <paramref name="rawContent"/> as a complete XML documentation element for <paramref name="section"/>, using <paramref name="targetName"/> as its name or cref attribute when provided, and returns the lines, each prefixed by <paramref name="indent"/> and <paramref name="docPrefix"/>, except that blank lines are emitted as a bare <c>///</c>. Content that is short, single-line, and contains no code tags is emitted on one line; otherwise the element is split across lines.
-    /// </summary>
-    /// <param name="section">The documentation section whose selector name becomes the element tag.</param>
-    /// <param name="targetName">
-    /// The name or cref value for the opening tag; omitted from the tag when <see langword="null"/>, empty, or whitespace-only.
-    /// </param>
-    /// <param name="rawContent">
-    /// The raw inner XML text to sanitize and format; may contain a wrapping element of the same tag, which is unwrapped.
-    /// </param>
-    /// <param name="indent">The leading whitespace prepended to every emitted line.</param>
-    /// <param name="docPrefix">
-    /// The comment prefix, such as <c>///</c>, placed after the indent on each content and tag line.
-    /// </param>
-    /// <param name="eol">The line terminator appended to each emitted line.</param>
-    /// <returns>
-    /// The formatted documentation lines, each terminated by <paramref name="eol"/>, including the opening and closing tags.
-    /// </returns>
+    /// <include file="WriteTimeNormalizer.rescribe.xml" path="doc/members/member[@id='d320993ae0004a13']/documentation/*" />
     public static string FormatSectionLines(
         DocSection section,
         string? targetName,
@@ -174,20 +149,7 @@ public static partial class WriteTimeNormalizer
         return sb.ToString();
     }
 
-    /// <summary>
-    /// Formats a single XML documentation line containing an <c>inheritdoc</c> tag, prefixed by <paramref name="indent"/> and <paramref name="docPrefix"/> and terminated by <paramref name="eol"/>. The tag includes a <c>cref</c> attribute only when <paramref name="cref"/> is not null or white-space.
-    /// </summary>
-    /// <param name="cref">
-    /// The member reference to place in the <c>cref</c> attribute of the <c>inheritdoc</c> tag, XML-escaped before use; if <see langword="null"/>, empty, or white-space, a bare <c>inheritdoc</c> tag is emitted.
-    /// </param>
-    /// <param name="indent">The leading whitespace written before the documentation prefix.</param>
-    /// <param name="docPrefix">
-    /// The documentation comment prefix written after <paramref name="indent"/>, such as <c>///</c>.
-    /// </param>
-    /// <param name="eol">The line terminator appended to the formatted line.</param>
-    /// <returns>
-    /// The formatted line consisting of <paramref name="indent"/>, <paramref name="docPrefix"/>, the inheritdoc tag, and <paramref name="eol"/>, in that order.
-    /// </returns>
+    /// <include file="WriteTimeNormalizer.rescribe.xml" path="doc/members/member[@id='ef540c6c4ea74b07']/documentation/*" />
     public static string FormatInheritDocLine(string? cref, string indent, string docPrefix, string eol)
     {
         var tag = string.IsNullOrWhiteSpace(cref)
@@ -196,13 +158,7 @@ public static partial class WriteTimeNormalizer
         return $"{indent}{docPrefix}{tag}{eol}";
     }
 
-    /// <summary>
-    /// Collapses empty inline XML tag pairs for <c>see</c>, <c>paramref</c>, <c>typeparamref</c>, and <c>inheritdoc</c> into self-closing form, preserving each tag's name and attributes. Returns <paramref name="text"/> unchanged when it contains no closing tag sequence.
-    /// </summary>
-    /// <param name="text">The XML documentation text to normalize.</param>
-    /// <returns>
-    /// The input text with each empty inline tag pair replaced by its self-closing equivalent, or the original text if no replacements apply.
-    /// </returns>
+    /// <include file="WriteTimeNormalizer.rescribe.xml" path="doc/members/member[@id='1bd462b3fd604fc9']/documentation/*" />
     public static string NormalizeEmptyInlineTags(string text)
     {
         if (!text.Contains("</", StringComparison.Ordinal))
@@ -234,16 +190,7 @@ public static partial class WriteTimeNormalizer
         return $"<{tag} name=\"{EscapeXmlAttribute(targetName)}\">";
     }
 
-    /// <summary>
-    /// Removes an enclosing <c>&lt;tag&gt;</c> wrapper, or a stray trailing <c>&lt;/tag&gt;</c> with no matching opening element, from <paramref name="text"/> and returns the sanitized inner XML. Returns <paramref name="text"/> unchanged when the element is absent, is nested or repeated, or the wrapper is otherwise ambiguous.
-    /// </summary>
-    /// <param name="text">
-    /// The text to examine. Leading and trailing whitespace is ignored when matching the element.
-    /// </param>
-    /// <param name="tag">The XML element name to unwrap, matched case-insensitively.</param>
-    /// <returns>
-    /// The sanitized inner XML when unwrapping applies, otherwise <paramref name="text"/> unchanged.
-    /// </returns>
+    /// <include file="WriteTimeNormalizer.rescribe.xml" path="doc/members/member[@id='f88bb48bcd81480d']/documentation/*" />
     internal static string UnwrapOuterTagIfPresent(string text, string tag)
     {
         var trimmed = text.Trim();

@@ -1,0 +1,356 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="6e2a255d98f642b9" name="T:ReScribe.Core.Config.IEnvironmentReader">
+      <signature>interface ReScribe.Core.Config.IEnvironmentReader</signature>
+      <documentation>
+        <summary>
+        Abstracts reading of process environment variables so callers can substitute a test double. <see cref="GetEnvironmentVariable"/> returns the value of the named variable, or <see langword="null"/> when it is not set.
+        </summary>
+      </documentation>
+    </member>
+    <member id="003a9e2182944d7b" name="M:ReScribe.Core.Config.IEnvironmentReader.GetEnvironmentVariable(System.String)">
+      <signature>string? ReScribe.Core.Config.IEnvironmentReader.GetEnvironmentVariable(string name)</signature>
+      <documentation>
+        <summary>
+        Reads the value of the environment variable with the specified name from the current process environment.
+        </summary>
+        <param name="name">The name of the environment variable to read.</param>
+        <returns>
+        The value of the environment variable, or <see langword="null"/> if the variable is not defined.
+        </returns>
+      </documentation>
+    </member>
+    <member id="b6c6333babca47cc" name="T:ReScribe.Core.Config.SystemEnvironmentReader">
+      <signature>class ReScribe.Core.Config.SystemEnvironmentReader</signature>
+      <documentation>
+        <summary>
+        Reads process environment variables through <see cref="System.Environment.GetEnvironmentVariable(string)"/>, returning <see langword="null"/> for variables that are not set. Use <see cref="Instance"/> for the shared default instance.
+        </summary>
+      </documentation>
+    </member>
+    <member id="10b99ea9b1924ae1" name="P:ReScribe.Core.Config.SystemEnvironmentReader.Instance">
+      <signature>public static ReScribe.Core.Config.SystemEnvironmentReader ReScribe.Core.Config.SystemEnvironmentReader.Instance { get; }</signature>
+      <documentation>
+        <summary>
+        Provides a shared default <see cref="SystemEnvironmentReader"/> instance that reads environment variables from the current process.
+        </summary>
+      </documentation>
+    </member>
+    <member id="422c8086a820460a" name="M:ReScribe.Core.Config.SystemEnvironmentReader.GetEnvironmentVariable(System.String)">
+      <signature>public string? ReScribe.Core.Config.SystemEnvironmentReader.GetEnvironmentVariable(string name)</signature>
+      <documentation>
+        <summary>
+        Returns the value of the process environment variable named <paramref name="name"/>, or <see langword="null"/> if it is not defined.
+        </summary>
+        <param name="name">The name of the environment variable to read.</param>
+        <returns>
+        The value of the environment variable, or <see langword="null"/> if the variable is not found.
+        </returns>
+      </documentation>
+    </member>
+    <member id="346ca125275a49ff" name="T:ReScribe.Core.Config.CliConfigOverrides">
+      <signature>record ReScribe.Core.Config.CliConfigOverrides(string? ConfigPath = null, bool Isolated = false, ReScribe.Core.Models.VisibilityLevel? MinVisibility = null, System.Collections.Generic.IReadOnlyList&lt;string&gt;? RequireSelectors = null, System.Collections.Generic.IReadOnlyList&lt;string&gt;? OptionalSelectors = null, System.Collections.Generic.IReadOnlyList&lt;string&gt;? RemoveSelectors = null, System.Collections.Generic.IReadOnlyList&lt;string&gt;? IgnoreSelectors = null, System.Collections.Generic.IReadOnlyList&lt;string&gt;? ExcludePatterns = null, bool ForceExclude = false, ReScribe.Core.Models.LlmProviderKind? Provider = null, string? Model = null, ReScribe.Core.Models.OutputFormat? OutputFormat = null, string? CacheDir = null)</signature>
+      <documentation>
+        <summary>
+        Represents optional command-line overrides for configuration values, where <see langword="null"/> or <see langword="false"/> values indicate that no override is applied. The default instance is available as <see cref="Empty"/>.
+        </summary>
+        <param name="ConfigPath"><para>
+        Path to a configuration file to use, or <see langword="null"/> for no override.
+        </para></param>
+        <param name="Isolated"><para>
+        Whether isolated mode is requested; <see langword="false"/> applies no override.
+        </para></param>
+        <param name="MinVisibility"><para>
+        Minimum visibility level override, or <see langword="null"/> for no override.
+        </para></param>
+        <param name="RequireSelectors"><para>Selectors to require, or <see langword="null"/> for no override.</para></param>
+        <param name="OptionalSelectors"><para>
+        Selectors to treat as optional, or <see langword="null"/> for no override.
+        </para></param>
+        <param name="RemoveSelectors"><para>Selectors to remove, or <see langword="null"/> for no override.</para></param>
+        <param name="IgnoreSelectors"><para>Selectors to ignore, or <see langword="null"/> for no override.</para></param>
+        <param name="ExcludePatterns"><para>
+        Patterns for paths to exclude, or <see langword="null"/> for no override.
+        </para></param>
+        <param name="ForceExclude"><para>Whether exclusion is forced; <see langword="false"/> applies no override.</para></param>
+        <param name="Provider"><para>LLM provider kind override, or <see langword="null"/> for no override.</para></param>
+        <param name="Model"><para>Model name override, or <see langword="null"/> for no override.</para></param>
+        <param name="OutputFormat"><para>Output format override, or <see langword="null"/> for no override.</para></param>
+        <param name="CacheDir"><para>Cache directory override, or <see langword="null"/> for no override.</para></param>
+      </documentation>
+    </member>
+    <member id="dc7a3829ea7f449d" name="P:ReScribe.Core.Config.CliConfigOverrides.Empty">
+      <signature>public static ReScribe.Core.Config.CliConfigOverrides ReScribe.Core.Config.CliConfigOverrides.Empty { get; }</signature>
+      <documentation>
+        <summary>
+        A shared instance of <see cref="CliConfigOverrides"/> created with all parameters at their defaults, so that no command-line override is applied.
+        </summary>
+      </documentation>
+    </member>
+    <member id="2f343d9c8efc40ab" name="T:ReScribe.Core.Config.TomlLlmSection">
+      <signature>record ReScribe.Core.Config.TomlLlmSection(ReScribe.Core.Models.ResolvedValue&lt;ReScribe.Core.Models.LlmProviderKind&gt;? Provider = null, ReScribe.Core.Models.ResolvedValue&lt;string&gt;? Model = null, ReScribe.Core.Models.ResolvedValue&lt;System.Uri&gt;? Endpoint = null, ReScribe.Core.Models.ResolvedValue&lt;string&gt;? ApiKeyEnv = null, ReScribe.Core.Models.ResolvedValue&lt;int&gt;? Concurrency = null, ReScribe.Core.Models.ResolvedValue&lt;int&gt;? MaxRetries = null, ReScribe.Core.Models.ResolvedValue&lt;int&gt;? TimeoutSeconds = null)</signature>
+      <documentation>
+        <summary>
+        Represents optional LLM configuration settings from a TOML config file, where each setting is a resolved value or <c>null</c> when not specified. <see cref="Empty"/> has all settings unset.
+        </summary>
+        <param name="Provider"><para>The resolved LLM provider kind, or <c>null</c> if not set.</para></param>
+        <param name="Model"><para>The resolved model name, or <c>null</c> if not set.</para></param>
+        <param name="Endpoint"><para>The resolved endpoint URI, or <c>null</c> if not set.</para></param>
+        <param name="ApiKeyEnv"><para>
+        The resolved name of the environment variable holding the API key, or <c>null</c> if not set.
+        </para></param>
+        <param name="Concurrency"><para>The resolved concurrency level, or <c>null</c> if not set.</para></param>
+        <param name="MaxRetries"><para>The resolved retry count, or <c>null</c> if not set.</para></param>
+        <param name="TimeoutSeconds"><para>The resolved timeout in seconds, or <c>null</c> if not set.</para></param>
+      </documentation>
+    </member>
+    <member id="6cfb1c213c054c1c" name="P:ReScribe.Core.Config.TomlLlmSection.Empty">
+      <signature>public static ReScribe.Core.Config.TomlLlmSection ReScribe.Core.Config.TomlLlmSection.Empty { get; }</signature>
+      <documentation>
+        <summary>A shared instance of <see cref="TomlLlmSection"/> with all settings unset (<c>null</c>).</summary>
+      </documentation>
+    </member>
+    <member id="4b7069b3630f4b57" name="T:ReScribe.Core.Config.TomlConfigDocument">
+      <signature>record ReScribe.Core.Config.TomlConfigDocument(string FilePath, string DisplayPath, ReScribe.Core.Models.ResolvedValue&lt;ReScribe.Core.Models.VisibilityLevel&gt;? MinVisibility, System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Models.ResolvedValue&lt;string&gt;&gt; Exclude, ReScribe.Core.Models.ResolvedValue&lt;ReScribe.Core.Models.OutputFormat&gt;? OutputFormat, ReScribe.Core.Models.ResolvedValue&lt;string&gt;? CacheDir, ReScribe.Core.Config.TomlLlmSection Llm, ReScribe.Core.Models.ResolvedValue&lt;ReScribe.Core.Models.SectionPolicy&gt;? SectionAll, System.Collections.Generic.IReadOnlyDictionary&lt;ReScribe.Core.Models.DocSection, ReScribe.Core.Models.ResolvedValue&lt;ReScribe.Core.Models.SectionPolicy&gt;&gt; Sections)</signature>
+      <documentation>
+        <summary>
+        Represents the parsed contents of a TOML configuration file, holding resolved settings for visibility, exclusions, output format, cache directory, LLM options, and per-section policies.
+        </summary>
+        <param name="FilePath"><para>Path of the TOML file from which the configuration was read.</para></param>
+        <param name="DisplayPath"><para>Path of the configuration file as shown to users.</para></param>
+        <param name="MinVisibility"><para>
+        Resolved minimum visibility level setting, or <see langword="null"/> when the file does not set it.
+        </para></param>
+        <param name="Exclude"><para>Resolved exclusion entries from the configuration.</para></param>
+        <param name="OutputFormat"><para>
+        Resolved output format setting, or <see langword="null"/> when the file does not set it.
+        </para></param>
+        <param name="CacheDir"><para>
+        Resolved cache directory setting, or <see langword="null"/> when the file does not set it.
+        </para></param>
+        <param name="Llm"><para>LLM configuration section parsed from the file.</para></param>
+        <param name="SectionAll"><para>
+        Resolved policy applied to all sections, or <see langword="null"/> when the file does not set it.
+        </para></param>
+        <param name="Sections"><para>Resolved policies keyed by documentation section.</para></param>
+      </documentation>
+    </member>
+    <member id="1c04368aeb3043d5" name="T:ReScribe.Core.Config.ResolvedLlmConfig">
+      <signature>record ReScribe.Core.Config.ResolvedLlmConfig(ReScribe.Core.Models.ResolvedValue&lt;ReScribe.Core.Models.LlmProviderKind?&gt; Provider, ReScribe.Core.Models.ResolvedValue&lt;string?&gt; Model, ReScribe.Core.Models.ResolvedValue&lt;System.Uri?&gt; Endpoint, ReScribe.Core.Models.ResolvedValue&lt;string?&gt; ApiKeyEnv, bool ApiKeyPresent, ReScribe.Core.Models.ResolvedValue&lt;int&gt; Concurrency, ReScribe.Core.Models.ResolvedValue&lt;int&gt; MaxRetries, ReScribe.Core.Models.ResolvedValue&lt;int&gt; TimeoutSeconds, ReScribe.Core.Config.ApiKeySource ApiKeySource = ReScribe.Core.Config.ApiKeySource.None, string? CredentialsFilePath = null)</signature>
+      <documentation>
+        <summary>
+        Represents the resolved LLM configuration, pairing each setting with its resolved value and provenance, and exposes the plain values via <see cref="ToLlmConfig"/>. Credential presence and source are reported separately from the API key value itself.
+        </summary>
+        <param name="Provider"><para>The resolved LLM provider kind, or <see langword="null"/> if unresolved.</para></param>
+        <param name="Model"><para>The resolved model name, or <see langword="null"/> if unresolved.</para></param>
+        <param name="Endpoint"><para>The resolved endpoint URI, or <see langword="null"/> if unresolved.</para></param>
+        <param name="ApiKeyEnv"><para>
+        The resolved name of the environment variable holding the API key, or <see langword="null"/> if unresolved.
+        </para></param>
+        <param name="ApiKeyPresent"><para>
+        <see langword="true"/> if an API key was found for the configuration; otherwise, <see langword="false"/>.
+        </para></param>
+        <param name="Concurrency"><para>The resolved maximum concurrency setting.</para></param>
+        <param name="MaxRetries"><para>The resolved maximum retry count setting.</para></param>
+        <param name="TimeoutSeconds"><para>The resolved request timeout, in seconds.</para></param>
+        <param name="ApiKeySource"><para>
+        The source from which the API key was obtained. Defaults to <c>ApiKeySource.None</c>.
+        </para></param>
+        <param name="CredentialsFilePath"><para>
+        The path of the credentials file consulted for the API key, or <see langword="null"/> if none was used.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="e4ccb4366e7040b2" name="M:ReScribe.Core.Config.ResolvedLlmConfig.ToLlmConfig">
+      <signature>public ReScribe.Core.Models.LlmConfig ReScribe.Core.Config.ResolvedLlmConfig.ToLlmConfig()</signature>
+      <documentation>
+        <summary>
+        Creates an <see cref="ReScribe.Core.Models.LlmConfig"/> from the <see cref="Provider"/>, <see cref="Model"/>, <see cref="Endpoint"/>, <see cref="ApiKeyEnv"/>, <see cref="Concurrency"/>, <see cref="MaxRetries"/>, and <see cref="TimeoutSeconds"/> resolved values of this instance.
+        </summary>
+        <returns>
+        A new <see cref="ReScribe.Core.Models.LlmConfig"/> holding the value of each resolved setting, with unresolved settings carried as <see langword="null"/> or their stored values.
+        </returns>
+      </documentation>
+    </member>
+    <member id="02e3f9aa3f3740a3" name="T:ReScribe.Core.Config.ResolvedProjectConfig">
+      <signature>record ReScribe.Core.Config.ResolvedProjectConfig(string WorkspaceRoot, string? TomlConfigPath, bool Isolated, ReScribe.Core.Models.ResolvedValue&lt;ReScribe.Core.Models.OutputFormat&gt; OutputFormat, ReScribe.Core.Models.ResolvedValue&lt;string&gt; CacheDir, ReScribe.Core.Config.ResolvedLlmConfig Llm, System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Models.ResolvedValue&lt;string&gt;&gt; ExcludePatterns, bool ForceExclude)</signature>
+      <documentation>
+        <summary>
+        Immutable resolved project configuration produced from workspace discovery, TOML settings, and command-line overrides, holding the effective values used by a ReScribe run.
+        </summary>
+        <param name="WorkspaceRoot"><para>Absolute path of the workspace root directory used for the run.</para></param>
+        <param name="TomlConfigPath"><para>
+        Path of the TOML configuration file that contributed to this configuration, or <see langword="null"/> when no file was used.
+        </para></param>
+        <param name="Isolated"><para>
+        <see langword="true"/> when the run is isolated from the workspace configuration; otherwise <see langword="false"/>.
+        </para></param>
+        <param name="OutputFormat"><para>Resolved output format together with its provenance.</para></param>
+        <param name="CacheDir"><para>Resolved cache directory together with its provenance.</para></param>
+        <param name="Llm"><para>Resolved language model settings.</para></param>
+        <param name="ExcludePatterns"><para>Resolved exclusion patterns, each carrying its provenance.</para></param>
+        <param name="ForceExclude"><para>
+        <see langword="true"/> to apply exclusion patterns even to explicitly requested inputs; otherwise <see langword="false"/>.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="28e60f50b382434e" name="T:ReScribe.Core.Config.ConfigParsingHelpers">
+      <signature>class ReScribe.Core.Config.ConfigParsingHelpers</signature>
+      <documentation>
+        <summary>
+        Provides static helpers that parse case-insensitive configuration keywords into their corresponding enum or provider values and format those values back to their canonical lowercase keyword strings. The <c>Try</c> parsers return <see langword="false"/> for unrecognized input, while the <c>Format</c> methods throw <see cref="ArgumentOutOfRangeException"/> for undefined enum values.
+        </summary>
+      </documentation>
+    </member>
+    <member id="a4848cf873af4bb0" name="M:ReScribe.Core.Config.ConfigParsingHelpers.TryParseVisibility(System.String,ReScribe.Core.Models.VisibilityLevel@)">
+      <signature>public static bool ReScribe.Core.Config.ConfigParsingHelpers.TryParseVisibility(string value, out ReScribe.Core.Models.VisibilityLevel level)</signature>
+      <documentation>
+        <summary>
+        Attempts to map <paramref name="value"/> to a <see cref="ReScribe.Core.Models.VisibilityLevel"/> by matching <c>public</c>, <c>internal</c>, or <c>private</c> using ordinal case-insensitive comparison, with no trimming applied. Returns <see langword="false"/> for any other text.
+        </summary>
+        <param name="value">The visibility name to parse. Matching ignores case but does not trim whitespace.</param>
+        <param name="level">
+        When this method returns, contains the matching visibility level, or the default value if no match is found.
+        </param>
+        <returns>
+        <see langword="true"/> if <paramref name="value"/> matches a supported visibility name; otherwise, <see langword="false"/>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="fd25aedb88c84d44" name="M:ReScribe.Core.Config.ConfigParsingHelpers.FormatVisibility(ReScribe.Core.Models.VisibilityLevel)">
+      <signature>public static string ReScribe.Core.Config.ConfigParsingHelpers.FormatVisibility(ReScribe.Core.Models.VisibilityLevel level)</signature>
+      <documentation>
+        <summary>
+        Returns the lowercase display name for <paramref name="level"/> as <c>public</c>, <c>internal</c>, or <c>private</c>. Throws <see cref="ArgumentOutOfRangeException"/> if <paramref name="level"/> is not a defined <see cref="VisibilityLevel"/> value.
+        </summary>
+        <param name="level">The visibility level to format.</param>
+        <returns>
+        The lowercase keyword for <paramref name="level"/>: <c>public</c>, <c>internal</c>, or <c>private</c>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="c7572219b61c4895" name="M:ReScribe.Core.Config.ConfigParsingHelpers.TryParseSectionPolicy(System.String,ReScribe.Core.Models.SectionPolicy@)">
+      <signature>public static bool ReScribe.Core.Config.ConfigParsingHelpers.TryParseSectionPolicy(string value, out ReScribe.Core.Models.SectionPolicy policy)</signature>
+      <documentation>
+        <summary>
+        Attempts to map <paramref name="value"/> to a <see cref="ReScribe.Core.Models.SectionPolicy"/> by matching the case-insensitive names <c>required</c>, <c>optional</c>, <c>remove</c>, or <c>ignore</c>.
+        </summary>
+        <param name="value">
+        The section policy name to parse. Matching ignores case and does not trim whitespace.
+        </param>
+        <param name="policy">
+        When this method returns <see langword="true"/>, the matching <see cref="ReScribe.Core.Models.SectionPolicy"/> value; otherwise, the default value of <see cref="ReScribe.Core.Models.SectionPolicy"/>.
+        </param>
+        <returns>
+        <see langword="true"/> if <paramref name="value"/> matches a supported policy name; otherwise, <see langword="false"/>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="3ea79f8087d3444e" name="M:ReScribe.Core.Config.ConfigParsingHelpers.FormatSectionPolicy(ReScribe.Core.Models.SectionPolicy)">
+      <signature>public static string ReScribe.Core.Config.ConfigParsingHelpers.FormatSectionPolicy(ReScribe.Core.Models.SectionPolicy policy)</signature>
+      <documentation>
+        <summary>
+        Returns the lowercase configuration token for <paramref name="policy"/>: <c>required</c>, <c>optional</c>, <c>remove</c>, or <c>ignore</c>. Throws <see cref="ArgumentOutOfRangeException"/> if <paramref name="policy"/> is not a defined <see cref="ReScribe.Core.Models.SectionPolicy"/> value.
+        </summary>
+        <param name="policy">The section policy to format.</param>
+        <returns>The lowercase token that corresponds to <paramref name="policy"/>.</returns>
+      </documentation>
+    </member>
+    <member id="ebdf6b0547cd4012" name="M:ReScribe.Core.Config.ConfigParsingHelpers.TryParseOutputFormat(System.String,ReScribe.Core.Models.OutputFormat@)">
+      <signature>public static bool ReScribe.Core.Config.ConfigParsingHelpers.TryParseOutputFormat(string value, out ReScribe.Core.Models.OutputFormat format)</signature>
+      <documentation>
+        <summary>
+        Parses <paramref name="value"/> as an output format name, matching <c>concise</c>, <c>full</c>, and <c>json</c> case-insensitively, and reports whether a match was found.
+        </summary>
+        <param name="value">The format name to parse.</param>
+        <param name="format">
+        When this method returns, contains the matching <see cref="OutputFormat"/> value, or the default value if no match is found.
+        </param>
+        <returns>
+        <see langword="true"/> if <paramref name="value"/> matches a known format name; otherwise, <see langword="false"/>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="9453a4290898469d" name="M:ReScribe.Core.Config.ConfigParsingHelpers.FormatOutputFormat(ReScribe.Core.Models.OutputFormat)">
+      <signature>public static string ReScribe.Core.Config.ConfigParsingHelpers.FormatOutputFormat(ReScribe.Core.Models.OutputFormat format)</signature>
+      <documentation>
+        <summary>
+        Returns the lowercase configuration token for <paramref name="format"/>: <c>concise</c>, <c>full</c>, or <c>json</c>. Throws <see cref="ArgumentOutOfRangeException"/> if <paramref name="format"/> is not a defined <see cref="OutputFormat"/> value.
+        </summary>
+        <param name="format">The output format to convert to its configuration token.</param>
+        <returns>The lowercase token that identifies <paramref name="format"/> in configuration.</returns>
+      </documentation>
+    </member>
+    <member id="ccf53b5ebaca49a3" name="M:ReScribe.Core.Config.ConfigParsingHelpers.TryParseColorMode(System.String,ReScribe.Core.Models.ColorMode@)">
+      <signature>public static bool ReScribe.Core.Config.ConfigParsingHelpers.TryParseColorMode(string value, out ReScribe.Core.Models.ColorMode mode)</signature>
+      <documentation>
+        <summary>
+        Parses <paramref name="value"/> case-insensitively as <c>auto</c>, <c>always</c>, or <c>never</c> and maps it to the corresponding <see cref="ReScribe.Core.Models.ColorMode"/> value. Returns <see langword="false"/> for any other text, without trimming whitespace.
+        </summary>
+        <param name="value">The text to parse. Must not be <see langword="null"/>.</param>
+        <param name="mode">
+        When this method returns, contains the matched <see cref="ReScribe.Core.Models.ColorMode"/> value, or the default value if parsing fails.
+        </param>
+        <returns>
+        <see langword="true"/> if <paramref name="value"/> matches a supported mode name; otherwise, <see langword="false"/>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="01102d8d70424b64" name="M:ReScribe.Core.Config.ConfigParsingHelpers.TryParseProvider(System.String,ReScribe.Core.Models.LlmProviderKind@)">
+      <signature>public static bool ReScribe.Core.Config.ConfigParsingHelpers.TryParseProvider(string value, out ReScribe.Core.Models.LlmProviderKind provider)</signature>
+      <documentation>
+        <summary>
+        Attempts to map <paramref name="value"/> to a supported <see cref="ReScribe.Core.Models.LlmProviderKind"/> using a case-insensitive comparison against the names <c>openai</c>, <c>anthropic</c>, <c>gemini</c>, <c>azure-openai</c>, and <c>openai-compatible</c>. Returns <see langword="false"/> for any other value, including values with surrounding whitespace.
+        </summary>
+        <param name="value">
+        The provider name to parse. Matching is ordinal and ignores case, and no trimming is applied.
+        </param>
+        <param name="provider">
+        When this method returns, contains the matching provider kind if the name is recognized; otherwise, contains the default <see cref="ReScribe.Core.Models.LlmProviderKind"/> value.
+        </param>
+        <returns>
+        <see langword="true"/> if <paramref name="value"/> matches a supported provider name; otherwise, <see langword="false"/>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="80fe621213a5430f" name="M:ReScribe.Core.Config.ConfigParsingHelpers.FormatProvider(ReScribe.Core.Models.LlmProviderKind)">
+      <signature>public static string ReScribe.Core.Config.ConfigParsingHelpers.FormatProvider(ReScribe.Core.Models.LlmProviderKind provider)</signature>
+      <documentation>
+        <summary>
+        Returns the canonical lowercase configuration identifier for <paramref name="provider"/>. Throws <see cref="ArgumentOutOfRangeException"/> if <paramref name="provider"/> is not a defined <see cref="LlmProviderKind"/> value.
+        </summary>
+        <param name="provider">The LLM provider kind to format.</param>
+        <returns>
+        The configuration identifier for <paramref name="provider"/>: <c>openai</c>, <c>anthropic</c>, <c>gemini</c>, <c>azure-openai</c>, or <c>openai-compatible</c>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="c59be7fbea904d7a" name="M:ReScribe.Core.Config.ConfigParsingHelpers.GetDefaultApiKeyEnv(System.Nullable{ReScribe.Core.Models.LlmProviderKind})">
+      <signature>public static string? ReScribe.Core.Config.ConfigParsingHelpers.GetDefaultApiKeyEnv(ReScribe.Core.Models.LlmProviderKind? provider)</signature>
+      <documentation>
+        <summary>
+        Returns the environment variable name that holds the default API key for <paramref name="provider"/>, or <see langword="null"/> when <paramref name="provider"/> is <see langword="null"/> or does not use a default key variable. Throws <see cref="ArgumentOutOfRangeException"/> if <paramref name="provider"/> has an unrecognized value.
+        </summary>
+        <param name="provider">The LLM provider to look up, or <see langword="null"/> for no provider.</param>
+        <returns>
+        The name of the default API key environment variable, or <see langword="null"/> if none applies.
+        </returns>
+      </documentation>
+    </member>
+    <member id="db089964e2e24536" name="M:ReScribe.Core.Config.ConfigParsingHelpers.FormatDisplayPath(System.String,System.String)">
+      <signature>public static string ReScribe.Core.Config.ConfigParsingHelpers.FormatDisplayPath(string fullPath, string? workspaceRoot)</signature>
+      <documentation>
+        <summary>
+        Returns <paramref name="fullPath"/> as an absolute path with forward slashes, expressed relative to <paramref name="workspaceRoot"/> when that root is provided and the path lies within it.
+        </summary>
+        <param name="fullPath">The path to format. It is resolved to an absolute path before formatting.</param>
+        <param name="workspaceRoot">
+        The optional root directory. When <see langword="null"/> or empty, or when <paramref name="fullPath"/> resolves outside this root (relative path starting with '..' or rooted), the absolute path is returned instead.
+        </param>
+        <returns>
+        The root-relative path, or the absolute path when no relative form applies, using '/' as the separator.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

@@ -1,0 +1,25 @@
+{
+  "session": "22-Ep-split",
+  "seed": 173,
+  "model": "qwen2.5:14b-instruct",
+  "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "ollama": "0.40.22",
+  "guide_chars": 566,
+  "system_sha256": "8a36d57d6c4a7ff3b3c7c3042d22e3159c57580a737e1e111666f770b5ea946e",
+  "protocol_sha256": "ba1aaacb2399e5a61ecdd79af02aefce167460369b33e71b3c86b0566fa07c7a",
+  "prompt_tokens": [
+    522,
+    598
+  ],
+  "actions": [
+    {
+      "turn": 1,
+      "tool": "search",
+      "arguments": {
+        "query": "default policy"
+      },
+      "output": "docs/PriceCalculator.rescribe.xml:6:        <summary>Splits a total using the default policy. Truncate each share to cents and assign the entire remainder to the first recipient.</summary>"
+    }
+  ],
+  "answer": "You should call the API described in `docs/PriceCalculator.rescribe.xml`. According to the summary, the default policy splits a total among recipients, truncating each share to cents and assigning any remainder to the first recipient.\n\nGiven the amount of 10.00 to be distributed among three people, each person would initially receive 3.33 (10 / 3). Since the policy truncates to cents, each person will receive 3.00, leaving a remainder of 1.00, which will be assigned to the first recipient.\n\nTo call the API, you need to provide the total amount and the number of recipients. The exact C# method signature and arguments can be found by running:\n"
+}

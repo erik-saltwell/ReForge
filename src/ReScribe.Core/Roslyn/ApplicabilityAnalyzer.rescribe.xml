@@ -1,0 +1,59 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="e2ecba3222c64231" name="T:ReScribe.Core.Roslyn.MemberApplicability">
+      <signature>record ReScribe.Core.Roslyn.MemberApplicability(bool SummaryApplicable, System.Collections.Generic.IReadOnlyList&lt;string&gt; ExpectedParams, System.Collections.Generic.IReadOnlyList&lt;string&gt; ExpectedTypeParams, bool ReturnsRequiredWhenPolicyRequired, bool ReturnsAllowed, bool ValueApplicable)</signature>
+      <documentation>
+        <summary>
+        Captures which XML documentation sections apply to a specific member, along with the expected parameter and type parameter names that documentation must cover.
+        </summary>
+        <param name="SummaryApplicable"><para><see langword="true"/> if the member requires a summary section.</para></param>
+        <param name="ExpectedParams"><para>
+        Names of the parameters that documentation is expected to describe, in declaration order.
+        </para></param>
+        <param name="ExpectedTypeParams"><para>
+        Names of the type parameters that documentation is expected to describe, in declaration order.
+        </para></param>
+        <param name="ReturnsRequiredWhenPolicyRequired"><para>
+        <see langword="true"/> if a returns section is required when the documentation policy requires one.
+        </para></param>
+        <param name="ReturnsAllowed"><para><see langword="true"/> if a returns section is permitted for the member.</para></param>
+        <param name="ValueApplicable"><para><see langword="true"/> if a value section applies to the member.</para></param>
+      </documentation>
+    </member>
+    <member id="cb3ba3de97bd4764" name="T:ReScribe.Core.Roslyn.ApplicabilityAnalyzer">
+      <signature>class ReScribe.Core.Roslyn.ApplicabilityAnalyzer</signature>
+      <documentation>
+        <summary>
+        Determines which XML documentation sections are applicable to a C# symbol, including expected parameter and type parameter names, whether <c>returns</c> and <c>value</c> sections are allowed or required, and whether a <c>summary</c> applies, based on the symbol's kind and signature.
+        </summary>
+      </documentation>
+    </member>
+    <member id="a107deab7399439d" name="M:ReScribe.Core.Roslyn.ApplicabilityAnalyzer.Analyze(Microsoft.CodeAnalysis.ISymbol,Microsoft.CodeAnalysis.SyntaxNode)">
+      <signature>public static ReScribe.Core.Roslyn.MemberApplicability ReScribe.Core.Roslyn.ApplicabilityAnalyzer.Analyze(Microsoft.CodeAnalysis.ISymbol symbol, Microsoft.CodeAnalysis.SyntaxNode? declarationNode = null)</signature>
+      <documentation>
+        <summary>
+        Determines which XML documentation sections apply to <paramref name="symbol"/> and the parameter and type parameter names its documentation must cover. Throws <see cref="ArgumentNullException"/> if <paramref name="symbol"/> is <see langword="null"/>. For delegates, expected parameters come from the invoke method and returns are allowed only for non-void invoke methods. For constructors and finalizers, returns and type parameters are not applicable. For properties, only indexer parameters are expected and a value section applies. Fields, events, and other symbols allow only a summary.
+        </summary>
+        <param name="symbol">The symbol to analyze. Must not be <see langword="null"/>.</param>
+        <param name="declarationNode">
+        Optional syntax node of the declaration. For named types, its primary constructor parameter list is used to resolve expected parameter names when present; otherwise the type's declaring syntax references are checked.
+        </param>
+        <returns>
+        The <see cref="MemberApplicability"/> describing the applicable documentation sections for <paramref name="symbol"/>.
+        </returns>
+      </documentation>
+    </member>
+    <member id="1998dc09a0024b6b" name="M:ReScribe.Core.Roslyn.ApplicabilityAnalyzer.IsBareTaskOrValueTask(Microsoft.CodeAnalysis.ITypeSymbol)">
+      <signature>public static bool ReScribe.Core.Roslyn.ApplicabilityAnalyzer.IsBareTaskOrValueTask(Microsoft.CodeAnalysis.ITypeSymbol? returnType)</signature>
+      <documentation>
+        <summary>
+        Determines whether <paramref name="returnType"/> is the non-generic <c>System.Threading.Tasks.Task</c> or <c>System.Threading.Tasks.ValueTask</c> type, returning <see langword="false"/> for <see langword="null"/>, generic, or any other type.
+        </summary>
+        <param name="returnType">The type symbol to test; may be <see langword="null"/>.</param>
+        <returns>
+        <see langword="true"/> if <paramref name="returnType"/> is exactly <c>Task</c> or <c>ValueTask</c> in the <c>System.Threading.Tasks</c> namespace and is not generic; otherwise, <see langword="false"/>.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

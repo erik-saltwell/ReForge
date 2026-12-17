@@ -1,0 +1,36 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="d4e3c8538e4b4028" name="T:ReScribe.Core.Models.ContextPacket">
+      <signature>record ReScribe.Core.Models.ContextPacket(string MemberDocId, string CanonicalTargetCode, string CanonicalExistingXml, string PromptPayload, System.Collections.Generic.IReadOnlyList&lt;string&gt; SortedDependencyEntries, bool WasTruncatedForBudget)</signature>
+      <documentation>
+        <summary>
+        Immutable carrier of the prompt context assembled for a single target member, including its identity, canonical code and existing XML, the rendered prompt payload, dependency entries, and whether the context was truncated to fit the budget.
+        </summary>
+        <param name="MemberDocId"><para>The documentation ID of the target member the context describes.</para></param>
+        <param name="CanonicalTargetCode"><para>
+        The canonical source code of the target member used as the context basis.
+        </para></param>
+        <param name="CanonicalExistingXml"><para>
+        The canonical XML documentation already present for the target member.
+        </para></param>
+        <param name="PromptPayload"><para>The rendered context text intended for inclusion in a prompt.</para></param>
+        <param name="SortedDependencyEntries"><para>
+        The dependency entries associated with the target member, exposed as supplied.
+        </para></param>
+        <param name="WasTruncatedForBudget"><para>
+        Indicates whether context content was omitted to satisfy the prompt budget.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="6b8034c9c1934904" name="T:ReScribe.Core.Models.MemberHashes">
+      <signature>record ReScribe.Core.Models.MemberHashes(string AffirmationCodeHash, string LlmCacheKey)</signature>
+      <documentation>
+        <summary>
+        Pairs the hash identifying a member's affirmation code with the cache key used for its LLM-generated documentation results.
+        </summary>
+        <param name="AffirmationCodeHash"><para>The hash of the member's affirmation code.</para></param>
+        <param name="LlmCacheKey"><para>The cache key used to look up LLM documentation results for the member.</para></param>
+      </documentation>
+    </member>
+  </members>
+</doc>

@@ -1,0 +1,203 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="53326b7bc7cb4932" name="T:ReScribe.Cli.Rendering.JsonRunSummaryDto">
+      <signature>record ReScribe.Cli.Rendering.JsonRunSummaryDto(int FilesChecked, int MembersAnalyzed, int CacheHits, int AppliedSafe, int AppliedUnsafe, int ReviewRequired, int FindingsTotal, int ErrorsTotal)</signature>
+      <documentation>
+        <summary>
+        Represents aggregate counts for a completed analysis run, serialized with snake_case JSON property names.
+        </summary>
+        <param name="FilesChecked"><para>The number of source files examined during the run.</para></param>
+        <param name="MembersAnalyzed"><para>The number of members analyzed during the run.</para></param>
+        <param name="CacheHits"><para>The number of members whose results were served from the analysis cache.</para></param>
+        <param name="AppliedSafe"><para>The number of safe fixes applied during the run.</para></param>
+        <param name="AppliedUnsafe"><para>The number of unsafe fixes applied during the run.</para></param>
+        <param name="ReviewRequired"><para>The number of items flagged as requiring human review.</para></param>
+        <param name="FindingsTotal"><para>The total number of findings reported during the run.</para></param>
+        <param name="ErrorsTotal"><para>The total number of errors encountered during the run.</para></param>
+      </documentation>
+    </member>
+    <member id="292c616098ea49a8" name="T:ReScribe.Cli.Rendering.JsonFindingDto">
+      <signature>record ReScribe.Cli.Rendering.JsonFindingDto(string DiagnosticId, string? FindingId, string Kind, string File, int Line, int Column, string Member, string? Section, string Message, string? Claim, string? ObservedBehavior, string? Evidence, string? Recommendation)</signature>
+      <documentation>
+        <summary>
+        Represents a single finding in JSON output, with each property serialized under a snake_case name such as <c>diagnostic_id</c> or <c>observed_behavior</c>. Optional text properties are <see langword="null"/> when not applicable.
+        </summary>
+        <param name="DiagnosticId"><para>
+        Identifier of the diagnostic that produced the finding, serialized as <c>diagnostic_id</c>.
+        </para></param>
+        <param name="FindingId"><para>
+        Optional identifier of the finding, serialized as <c>finding_id</c>, or <see langword="null"/> when none is assigned.
+        </para></param>
+        <param name="Kind"><para>Kind label of the finding, serialized as <c>kind</c>.</para></param>
+        <param name="File"><para>Path of the source file in which the finding applies, serialized as <c>file</c>.</para></param>
+        <param name="Line"><para>
+        Line number of the finding within <see cref="File"/>, serialized as <c>line</c>.
+        </para></param>
+        <param name="Column"><para>
+        Column number of the finding within <see cref="File"/>, serialized as <c>column</c>.
+        </para></param>
+        <param name="Member"><para>
+        Documentation ID or name of the member to which the finding applies, serialized as <c>member</c>.
+        </para></param>
+        <param name="Section"><para>
+        Optional XML documentation section associated with the finding, serialized as <c>section</c>, or <see langword="null"/> when not applicable.
+        </para></param>
+        <param name="Message"><para>Human-readable message describing the finding, serialized as <c>message</c>.</para></param>
+        <param name="Claim"><para>
+        Optional documentation claim that the finding evaluates, serialized as <c>claim</c>, or <see langword="null"/> when absent.
+        </para></param>
+        <param name="ObservedBehavior"><para>
+        Optional description of the behavior observed in code for the finding, serialized as <c>observed_behavior</c>, or <see langword="null"/> when absent.
+        </para></param>
+        <param name="Evidence"><para>
+        Optional supporting evidence for the finding, serialized as <c>evidence</c>, or <see langword="null"/> when absent.
+        </para></param>
+        <param name="Recommendation"><para>
+        Optional suggested remediation for the finding, serialized as <c>recommendation</c>, or <see langword="null"/> when absent.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="a842091b429b4e2c" name="T:ReScribe.Cli.Rendering.JsonAppliedEditDto">
+      <signature>record ReScribe.Cli.Rendering.JsonAppliedEditDto(string File, string Member, string Section, string Action, string Category)</signature>
+      <documentation>
+        <summary>
+        Represents a single applied edit to a member's documentation section in JSON output, identifying the target file, member, section, action, and category.
+        </summary>
+        <param name="File"><para>The path of the file containing the edited member.</para></param>
+        <param name="Member"><para>The identifier of the documented member that was edited.</para></param>
+        <param name="Section"><para>The name of the XML documentation section that was modified.</para></param>
+        <param name="Action"><para>The kind of change applied to the section.</para></param>
+        <param name="Category"><para>The classification of the applied edit.</para></param>
+      </documentation>
+    </member>
+    <member id="82ff9550e9914fd9" name="T:ReScribe.Cli.Rendering.JsonOperationalErrorDto">
+      <signature>record ReScribe.Cli.Rendering.JsonOperationalErrorDto(string DiagnosticId, string? File, string? Member, string Message)</signature>
+      <documentation>
+        <summary>
+        Represents an operational error entry for JSON output, carrying the diagnostic identifier, the optional source file and member, and the error message.
+        </summary>
+        <param name="DiagnosticId"><para>The diagnostic identifier, serialized as <c>diagnostic_id</c>.</para></param>
+        <param name="File"><para>
+        The source file associated with the error, or <see langword="null"/> when none applies; serialized as <c>file</c>.
+        </para></param>
+        <param name="Member"><para>
+        The member associated with the error, or <see langword="null"/> when none applies; serialized as <c>member</c>.
+        </para></param>
+        <param name="Message"><para>The error message, serialized as <c>message</c>.</para></param>
+      </documentation>
+    </member>
+    <member id="ca54418f3cac41bf" name="T:ReScribe.Cli.Rendering.JsonRunReportEnvelopeDto">
+      <signature>record ReScribe.Cli.Rendering.JsonRunReportEnvelopeDto(int SchemaVersion, string Command, bool Complete, ReScribe.Cli.Rendering.JsonRunSummaryDto Summary, ReScribe.Cli.Rendering.JsonFindingDto[] Findings, ReScribe.Cli.Rendering.JsonAppliedEditDto[] Applied, ReScribe.Cli.Rendering.JsonOperationalErrorDto[] Errors)</signature>
+      <documentation>
+        <summary>
+        Represents the top-level JSON envelope for a run report, containing the schema version, command name, completion state, run summary, and the findings, applied edits, and operational errors collected during the run.
+        </summary>
+        <param name="SchemaVersion"><para>
+        The version of the JSON report schema, serialized as <c>schema_version</c>.
+        </para></param>
+        <param name="Command"><para>The name of the command that produced the report, serialized as <c>command</c>.</para></param>
+        <param name="Complete"><para><see langword="true"/> if the run finished, serialized as <c>complete</c>.</para></param>
+        <param name="Summary"><para>The aggregate run summary, serialized as <c>summary</c>.</para></param>
+        <param name="Findings"><para>The findings reported by the run, serialized as <c>findings</c>.</para></param>
+        <param name="Applied"><para>The edits applied during the run, serialized as <c>applied</c>.</para></param>
+        <param name="Errors"><para>The operational errors recorded during the run, serialized as <c>errors</c>.</para></param>
+      </documentation>
+    </member>
+    <member id="71d54873b4064aeb" name="T:ReScribe.Cli.Rendering.JsonStatsReportDto">
+      <signature>record ReScribe.Cli.Rendering.JsonStatsReportDto(int SchemaVersion, string CacheDir, bool CacheExists, long TotalRuns, long MembersEvaluated, long CacheHits, double CacheHitRate, long TotalReviewItems, double AvgReviewItemsPerRun, long AffirmationsAccepted, long GeneratedDocsTracked, long ManuallyEditedWithoutCodeChange, double ManualEditRate)</signature>
+      <documentation>
+        <summary>
+        Immutable JSON-serializable snapshot of ReScribe cache and review statistics, with each property serialized under a snake_case name for the CLI's JSON stats output.
+        </summary>
+        <param name="SchemaVersion"><para>Version of the JSON stats schema, serialized as <c>schema_version</c>.</para></param>
+        <param name="CacheDir"><para>
+        Path of the cache directory the statistics were gathered from, serialized as <c>cache_dir</c>.
+        </para></param>
+        <param name="CacheExists"><para>
+        Indicates whether the cache directory existed when the statistics were gathered, serialized as <c>cache_exists</c>.
+        </para></param>
+        <param name="TotalRuns"><para>Number of recorded runs, serialized as <c>total_runs</c>.</para></param>
+        <param name="MembersEvaluated"><para>
+        Number of members evaluated across recorded runs, serialized as <c>members_evaluated</c>.
+        </para></param>
+        <param name="CacheHits"><para>Number of cache hits recorded, serialized as <c>cache_hits</c>.</para></param>
+        <param name="CacheHitRate"><para>
+        Cache hit rate reported for the statistics, serialized as <c>cache_hit_rate</c>.
+        </para></param>
+        <param name="TotalReviewItems"><para>
+        Total number of review items recorded, serialized as <c>total_review_items</c>.
+        </para></param>
+        <param name="AvgReviewItemsPerRun"><para>
+        Average number of review items per run, serialized as <c>avg_review_items_per_run</c>.
+        </para></param>
+        <param name="AffirmationsAccepted"><para>
+        Number of accepted affirmations, serialized as <c>affirmations_accepted</c>.
+        </para></param>
+        <param name="GeneratedDocsTracked"><para>
+        Number of generated documentation entries being tracked, serialized as <c>generated_docs_tracked</c>.
+        </para></param>
+        <param name="ManuallyEditedWithoutCodeChange"><para>
+        Number of generated documentation entries manually edited without a corresponding code change, serialized as <c>manually_edited_without_code_change</c>.
+        </para></param>
+        <param name="ManualEditRate"><para>
+        Manual edit rate reported for the statistics, serialized as <c>manual_edit_rate</c>.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="4f09e33373f54c1f" name="T:ReScribe.Cli.Rendering.RescribeJsonContext">
+      <signature>class ReScribe.Cli.Rendering.RescribeJsonContext</signature>
+      <documentation>
+        <summary>
+        Source-generated <see cref="System.Text.Json.Serialization.JsonSerializerContext"/> that provides serialization metadata for <see cref="JsonRunReportEnvelopeDto"/> and <see cref="JsonStatsReportDto"/> with indented output and no ignored properties by default.
+        </summary>
+      </documentation>
+    </member>
+    <member id="c09f427efdd64cdd" name="T:ReScribe.Cli.Rendering.JsonRenderer">
+      <signature>class ReScribe.Cli.Rendering.JsonRenderer</signature>
+      <documentation>
+        <summary>
+        Renders run reports, operational errors, and statistics as JSON documents written to a <see cref="System.IO.TextWriter"/>, one serialized document per line. Directory-dependent file paths are shown relative to the supplied working directory when one is provided.
+        </summary>
+      </documentation>
+    </member>
+    <member id="710f4a2d363941a4" name="M:ReScribe.Cli.Rendering.JsonRenderer.RenderRunReport(System.IO.TextWriter,ReScribe.Core.Models.RunReport,System.String)">
+      <signature>public static void ReScribe.Cli.Rendering.JsonRenderer.RenderRunReport(System.IO.TextWriter stdout, ReScribe.Core.Models.RunReport report, string? workingDirectory)</signature>
+      <documentation>
+        <summary>
+        Serializes <paramref name="report"/> to a single-line JSON document using the run report envelope schema and writes it, followed by a line terminator, to <paramref name="stdout"/>. File paths in findings, applied edits, and errors are rendered relative to <paramref name="workingDirectory"/> when it is provided.
+        </summary>
+        <param name="stdout">The text writer that receives the serialized JSON document.</param>
+        <param name="report">The run report to serialize.</param>
+        <param name="workingDirectory">
+        The optional root directory used to format file paths, or <see langword="null"/> to emit paths unchanged.
+        </param>
+      </documentation>
+    </member>
+    <member id="1106a74d93c44b8b" name="M:ReScribe.Cli.Rendering.JsonRenderer.RenderOperationalError(System.IO.TextWriter,System.String,ReScribe.Core.Models.OperationalError)">
+      <signature>public static void ReScribe.Cli.Rendering.JsonRenderer.RenderOperationalError(System.IO.TextWriter stdout, string commandName, ReScribe.Core.Models.OperationalError error)</signature>
+      <documentation>
+        <summary>
+        Writes a run report to <paramref name="stdout"/> as a JSON document describing a failed, incomplete run for <paramref name="commandName"/> whose only content is <paramref name="error"/>.
+        </summary>
+        <param name="stdout">The text writer that receives the serialized JSON document.</param>
+        <param name="commandName">The name of the command that failed, recorded in the report's command field.</param>
+        <param name="error">The operational error reported as the sole entry in the report's errors list.</param>
+      </documentation>
+    </member>
+    <member id="cedf4ff9c758456d" name="M:ReScribe.Cli.Rendering.JsonRenderer.RenderStats(System.IO.TextWriter,ReScribe.Core.Pipeline.StatsRunResult,System.String)">
+      <signature>public static void ReScribe.Cli.Rendering.JsonRenderer.RenderStats(System.IO.TextWriter stdout, ReScribe.Core.Pipeline.StatsRunResult result, string? workingDirectory)</signature>
+      <documentation>
+        <summary>
+        Writes a JSON document describing the cache and review statistics in <paramref name="result"/> to <paramref name="stdout"/> as a single line. The cache directory is shown relative to <paramref name="workingDirectory"/> when one is provided, and rates are rounded to four fractional digits.
+        </summary>
+        <param name="stdout">The writer that receives the serialized JSON followed by a line terminator.</param>
+        <param name="result">
+        The stats run result whose cache directory, cache existence flag, and usage statistics are serialized.
+        </param>
+        <param name="workingDirectory">
+        The directory used to format the cache directory path, or <see langword="null"/> to emit the cache directory unchanged.
+        </param>
+      </documentation>
+    </member>
+  </members>
+</doc>

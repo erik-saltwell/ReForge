@@ -32,7 +32,9 @@ rescribe <COMMAND> [PATHS...] [OPTIONS]
 
 ## 3. File and project selection
 
-Both `check` and `update` accept zero or more positional paths. Supported paths include C# files, directories, .NET project files, and solution files.
+Both `check` and `update` accept zero or more positional paths. Supported paths include C# files, ReScribe XML sidecars, directories, .NET project files, and solution files. A sidecar path selects its owning C# file.
+
+`update` migrates existing XML comments and persists new prose in `*.rescribe.xml`. The optional top-level TOML key `sidecar_dir` selects a parallel tree relative to the configuration file. The default is adjacent placement. See [Working with sidecars](README.md#working-with-sidecars) for ownership, refactoring and build behavior. JSON findings may include `sidecar_file` and `sidecar_line` alongside physical C# positions. The `update` envelope includes a `written_files` array covering source, XML and project changes, including migration without semantic edits.
 
 ```sh
 rescribe check
@@ -156,7 +158,7 @@ The built-in defaults are intended to be useful without configuration and conser
 
 The project-specific policy `exception = "remove"` is a supported preference, not a global product default.
 
-**Closed V1 selector set and structural directives:** Only the 9 named section types above (`summary`, `param`, `returns`, `typeparam`, `value`, `exception`, `remarks`, `example`, `seealso`) are valid section selectors in V1, and `all` expands only to those 9. Any unrecognized section name or unsupported policy/section combination produces an actionable configuration error (exit code `2`) rather than being silently ignored. Unknown/custom top-level XML tags are always preserved untouched in V1. Structural directives (`<inheritdoc>` and `<include>`) are not configurable section policies and are never removable via section policies or `all`: `<inheritdoc>` is governed by the inheritance rules in section 5.4, and `<include>` is preserved untouched as externally supplied documentation (so members documented via `<include>` do not produce false "missing `<summary>`" findings).
+**Closed V1 selector set and structural directives:** Only the 9 named section types above (`summary`, `param`, `returns`, `typeparam`, `value`, `exception`, `remarks`, `example`, `seealso`) are valid section selectors in V1, and `all` expands only to those 9. Any unrecognized section name or unsupported policy/section combination produces an actionable configuration error (exit code `2`) rather than being silently ignored. Unknown/custom top-level XML tags are always preserved untouched in V1. Structural directives (`<inheritdoc>` and `<include>`) are not configurable section policies and are never removable via section policies or `all`: `<inheritdoc>` is governed by the inheritance rules in section 5.4, ReScribe expands owned includes before applying policies, and preserves other `<include>` directives as externally supplied documentation (so members documented via `<include>` do not produce false "missing `<summary>`" findings).
 
 ### 5.4 Applicability and preservation
 
@@ -480,15 +482,15 @@ Developers resolve review items directly or through a coding agent using the ReS
 | The documentation is wrong | Edit the documentation, or apply the change with `--allow-unsafe`. |
 | The finding is wrong | `rescribe accept <FINDING-ID>` |
 
-ReScribe ships a single Agent Skills-standard `SKILL.md` (`rescribe-review`), installed explicitly via `rescribe install-skill`:
+ReScribe ships two skills. Use `rescribe-contracts` to discover API contracts and `rescribe-review` to investigate findings. Install both explicitly.
 
 ```text
 rescribe install-skill [--project] [--path DIR]
 ```
 
-- Default installation location: `~/.agents/skills/rescribe-review/SKILL.md`.
-- `--project` installs into `.agents/skills/rescribe-review/SKILL.md` in the current workspace; `--path DIR` installs into a custom agent skills directory (such as `~/.claude/skills/`).
-- Re-running `rescribe install-skill` overwrites/updates the skill cleanly with the version bundled in the CLI (the skill embeds its CLI version to detect staleness).
+- Each skill gets a directory with a `SKILL.md` under `~/.agents/skills/` by default.
+- `--project` installs into `.agents/skills/` in the current workspace; `--path DIR` installs into a custom agent skills directory (such as `~/.claude/skills/`).
+- Re-running `rescribe install-skill` updates both skills to the bundled version.
 - `check` and `update` never silently write skill files. When `update` exits with review items on an interactive terminal and no installed skill is detected, it prints a one-line stderr hint suggesting `rescribe install-skill`.
 
 ### 7.4 Accept
@@ -601,13 +603,12 @@ All commands must be suitable for unattended execution. Disable animated progres
 
 ## 12. Git hooks and CI integration
 
-ReScribe is Git-agnostic. Git state management, staged-file selection, and staging modified files are the responsibility of external hook managers.
+The optional `--staged` flag selects staged C# files and the owners of staged sidecars. Hook managers control staging.
 
 - Both `check` and `update` accept multiple file paths as positional arguments.
 - Both operate on filesystem contents, not directly on the Git index.
-- Neither command stages changes or requires a Git repository.
+- Neither command stages changes. Only `--staged` requires a Git repository.
 - Both support unattended execution and meaningful exit codes.
-- Native `--staged`, `--stage`, and other Git-aware options are outside V1 scope.
 
 | Workflow | Example |
 | --- | --- |
@@ -659,7 +660,7 @@ Commands:
   accept FINDING-ID...      Record that a finding is incorrect
   clean                     Clear cached analysis results
   stats                     Display local supervision and cache usage statistics
-  install-skill             Install or update the rescribe-review agent skill
+  install-skill             Install or update both bundled agent skills
   help                      Display command help
 
 File selection (check/update):
@@ -730,7 +731,7 @@ General:
 
 | Capability | Status |
 | --- | --- |
-| Git staging and staged-file selection | Out of scope for V1 |
+| Git staging and staged-file selection | `--staged` selects paths. The hook handles staging. |
 | `check --fix` | Replaced by `update` |
 | General diagnostic rule selection and suppression | Deferred |
 | Configurable per-rule diagnostic severity | Deferred |

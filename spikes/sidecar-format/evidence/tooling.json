@@ -1,0 +1,302 @@
+{
+  "inline": {
+    "initial": {
+      "build": "one",
+      "diagnostics": [],
+      "package": {
+        "xml": "one",
+        "matchesOutput": true,
+        "payload": [
+          "lib/net11.0/Demo.dll",
+          "lib/net11.0/Demo.xml"
+        ]
+      }
+    },
+    "additionalFiles": [],
+    "members": 11,
+    "differentMembers": [],
+    "resolvedReferences": [
+      "T:System.ArgumentOutOfRangeException",
+      "T:Demo.IDiscount"
+    ],
+    "extraTags": false,
+    "docfx-project": {
+      "exit": 0,
+      "status": "one",
+      "parts": true,
+      "exception": true,
+      "cref": true,
+      "inheritdoc": true,
+      "agentTag": false,
+      "extract": [
+        "summary: Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "description: The number of shares.",
+        "description: The count is nonpositive."
+      ]
+    },
+    "docfx-binary": {
+      "exit": 0,
+      "status": "one",
+      "parts": true,
+      "exception": true,
+      "cref": true,
+      "inheritdoc": true,
+      "agentTag": false,
+      "extract": [
+        "summary: Splits a total. VERSION_ONE. The first share receives the remainder.",
+        "description: The number of shares.",
+        "description: The count is nonpositive."
+      ]
+    }
+  },
+  "adjacent": {
+    "initial": {
+      "build": "one",
+      "diagnostics": [],
+      "package": {
+        "xml": "one",
+        "matchesOutput": true,
+        "payload": [
+          "lib/net11.0/Demo.dll",
+          "lib/net11.0/Demo.xml"
+        ]
+      }
+    },
+    "additionalFiles": [],
+    "members": 11,
+    "differentMembers": [],
+    "resolvedReferences": [
+      "T:System.ArgumentOutOfRangeException",
+      "T:Demo.IDiscount"
+    ],
+    "extraTags": false,
+    "incremental": {
+      "build": "one",
+      "diagnostics": [],
+      "package": {
+        "xml": "one",
+        "matchesOutput": true,
+        "payload": [
+          "lib/net11.0/Demo.dll",
+          "lib/net11.0/Demo.xml"
+        ]
+      }
+    },
+    "rebuild": {
+      "build": "two",
+      "diagnostics": [],
+      "package": {
+        "xml": "two",
+        "matchesOutput": true,
+        "payload": [
+          "lib/net11.0/Demo.dll",
+          "lib/net11.0/Demo.xml"
+        ]
+      }
+    }
+  },
+  "adjacent-tracked": {
+    "initial": {
+      "build": "one",
+      "diagnostics": [],
+      "package": {
+        "xml": "one",
+        "matchesOutput": true,
+        "payload": [
+          "lib/net11.0/Demo.dll",
+          "lib/net11.0/Demo.xml"
+        ]
+      }
+    },
+    "additionalFiles": [
+      "src/Caller.rescribe.xml",
+      "src/IDiscount.rescribe.xml",
+      "src/Other.rescribe.xml",
+      "src/PriceCalculator.rescribe.xml"
+    ],
+    "members": 11,
+    "differentMembers": [],
+    "resolvedReferences": [
+      "T:System.ArgumentOutOfRangeException",
+      "T:Demo.IDiscount"
+    ],
+    "extraTags": false,
+    "incremental": {
+      "build": "two",
+      "diagnostics": [],
+      "package": {
+        "xml": "two",
+        "matchesOutput": true,
+        "payload": [
+          "lib/net11.0/Demo.dll",
+          "lib/net11.0/Demo.xml"
+        ]
+      }
+    },
+    "rebuild": {
+      "build": "two",
+      "diagnostics": [],
+      "package": {
+        "xml": "two",
+        "matchesOutput": true,
+        "payload": [
+          "lib/net11.0/Demo.dll",
+          "lib/net11.0/Demo.xml"
+        ]
+      }
+    },
+    "docfx-project": {
+      "exit": 0,
+      "status": "two",
+      "parts": true,
+      "exception": true,
+      "cref": true,
+      "inheritdoc": true,
+      "agentTag": false,
+      "extract": [
+        "summary: Splits a total. VERSION_TWO. The first share receives the remainder.",
+        "description: The number of shares.",
+        "description: The count is nonpositive."
+      ]
+    },
+    "docfx-binary": {
+      "exit": 0,
+      "status": "two",
+      "parts": true,
+      "exception": true,
+      "cref": true,
+      "inheritdoc": true,
+      "agentTag": false,
+      "extract": [
+        "summary: Splits a total. VERSION_TWO. The first share receives the remainder.",
+        "description: The number of shares.",
+        "description: The count is nonpositive."
+      ]
+    }
+  },
+  "parallel": {
+    "initial": {
+      "build": "one",
+      "diagnostics": [],
+      "package": {
+        "xml": "one",
+        "matchesOutput": true,
+        "payload": [
+          "lib/net11.0/Demo.dll",
+          "lib/net11.0/Demo.xml"
+        ]
+      }
+    },
+    "additionalFiles": [],
+    "members": 11,
+    "differentMembers": [],
+    "resolvedReferences": [
+      "T:System.ArgumentOutOfRangeException",
+      "T:Demo.IDiscount"
+    ],
+    "extraTags": false,
+    "incremental": {
+      "build": "one",
+      "diagnostics": [],
+      "package": {
+        "xml": "one",
+        "matchesOutput": true,
+        "payload": [
+          "lib/net11.0/Demo.dll",
+          "lib/net11.0/Demo.xml"
+        ]
+      }
+    },
+    "rebuild": {
+      "build": "two",
+      "diagnostics": [],
+      "package": {
+        "xml": "two",
+        "matchesOutput": true,
+        "payload": [
+          "lib/net11.0/Demo.dll",
+          "lib/net11.0/Demo.xml"
+        ]
+      }
+    }
+  },
+  "parallel-tracked": {
+    "initial": {
+      "build": "one",
+      "diagnostics": [],
+      "package": {
+        "xml": "one",
+        "matchesOutput": true,
+        "payload": [
+          "lib/net11.0/Demo.dll",
+          "lib/net11.0/Demo.xml"
+        ]
+      }
+    },
+    "additionalFiles": [
+      "api docs/Caller.rescribe.xml",
+      "api docs/IDiscount.rescribe.xml",
+      "api docs/Other.rescribe.xml",
+      "api docs/PriceCalculator.rescribe.xml"
+    ],
+    "members": 11,
+    "differentMembers": [],
+    "resolvedReferences": [
+      "T:System.ArgumentOutOfRangeException",
+      "T:Demo.IDiscount"
+    ],
+    "extraTags": false,
+    "incremental": {
+      "build": "two",
+      "diagnostics": [],
+      "package": {
+        "xml": "two",
+        "matchesOutput": true,
+        "payload": [
+          "lib/net11.0/Demo.dll",
+          "lib/net11.0/Demo.xml"
+        ]
+      }
+    },
+    "rebuild": {
+      "build": "two",
+      "diagnostics": [],
+      "package": {
+        "xml": "two",
+        "matchesOutput": true,
+        "payload": [
+          "lib/net11.0/Demo.dll",
+          "lib/net11.0/Demo.xml"
+        ]
+      }
+    },
+    "docfx-project": {
+      "exit": 0,
+      "status": "two",
+      "parts": true,
+      "exception": true,
+      "cref": true,
+      "inheritdoc": true,
+      "agentTag": false,
+      "extract": [
+        "summary: Splits a total. VERSION_TWO. The first share receives the remainder.",
+        "description: The number of shares.",
+        "description: The count is nonpositive."
+      ]
+    },
+    "docfx-binary": {
+      "exit": 0,
+      "status": "two",
+      "parts": true,
+      "exception": true,
+      "cref": true,
+      "inheritdoc": true,
+      "agentTag": false,
+      "extract": [
+        "summary: Splits a total. VERSION_TWO. The first share receives the remainder.",
+        "description: The number of shares.",
+        "description: The count is nonpositive."
+      ]
+    }
+  }
+}

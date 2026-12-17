@@ -6,6 +6,7 @@ using ReScribe.Core.Affirmations;
 using ReScribe.Core.Caching;
 using ReScribe.Core.Canonicalization;
 using ReScribe.Core.Config;
+using ReScribe.Core.Sidecars;
 using ReScribe.Core.Context;
 using ReScribe.Core.Editing;
 using ReScribe.Core.Llm;
@@ -15,28 +16,14 @@ using ReScribe.Core.Workspace;
 
 namespace ReScribe.Core.Pipeline;
 
-/// <summary>
-/// Configures an update run, specifying whether unsafe operations are allowed, whether results are written to disk, the maximum concurrency, optional input caching, affirmation storage and pruning, and progress reporting. Omitted arguments use the default values shown in each parameter's description.
-/// </summary>
-/// <param name="AllowUnsafe">
-/// <see langword="true"/> to permit unsafe operations during the run; defaults to <see langword="false"/>.
-/// </param>
-/// <param name="WriteToDisk">
-/// <see langword="true"/> to write run output to disk; defaults to <see langword="true"/>.
-/// </param>
-/// <param name="Concurrency">The concurrency level for the run; defaults to <c>6</c>.</param>
-/// <param name="CacheInputs">
-/// Optional <see cref="CacheKeyInputs"/> used to build cache keys; defaults to <see langword="null"/>.
-/// </param>
-/// <param name="Affirmations">
-/// Optional <see cref="AffirmationsStore"/> used by the run; defaults to <see langword="null"/>.
-/// </param>
-/// <param name="PruneDeadAffirmations">
-/// <see langword="true"/> to remove affirmations that are no longer applicable; defaults to <see langword="false"/>.
-/// </param>
-/// <param name="Progress">
-/// Optional <see cref="IProgressReporter"/> that receives progress updates; defaults to <see langword="null"/>.
-/// </param>
+/// <include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='ffce5409bf8c418f']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="AllowUnsafe"><include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='ffce5409bf8c418f']/documentation/param[@name='AllowUnsafe']/*" /></param>
+/// <param name="WriteToDisk"><include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='ffce5409bf8c418f']/documentation/param[@name='WriteToDisk']/*" /></param>
+/// <param name="Concurrency"><include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='ffce5409bf8c418f']/documentation/param[@name='Concurrency']/*" /></param>
+/// <param name="CacheInputs"><include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='ffce5409bf8c418f']/documentation/param[@name='CacheInputs']/*" /></param>
+/// <param name="Affirmations"><include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='ffce5409bf8c418f']/documentation/param[@name='Affirmations']/*" /></param>
+/// <param name="PruneDeadAffirmations"><include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='ffce5409bf8c418f']/documentation/param[@name='PruneDeadAffirmations']/*" /></param>
+/// <param name="Progress"><include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='ffce5409bf8c418f']/documentation/param[@name='Progress']/*" /></param>
 public sealed record UpdateRunOptions(
     bool AllowUnsafe = false,
     bool WriteToDisk = true,
@@ -44,20 +31,19 @@ public sealed record UpdateRunOptions(
     CacheKeyInputs? CacheInputs = null,
     AffirmationsStore? Affirmations = null,
     bool PruneDeadAffirmations = false,
-    IProgressReporter? Progress = null);
+    IProgressReporter? Progress = null)
+{
+    internal ResolvedProjectConfig? ProjectConfig { get; init; }
+}
 
-/// <summary>
-/// Represents the result of an update run, pairing the <see cref="RunReport"/> for the run with the updated file contents as a read-only mapping from string keys to string values.
-/// </summary>
-/// <param name="Report">The report describing the outcome of the update run.</param>
-/// <param name="UpdatedFileContents">The updated file contents, keyed by string identifier.</param>
+/// <include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='b6052075f5764154']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="Report"><include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='b6052075f5764154']/documentation/param[@name='Report']/*" /></param>
+/// <param name="UpdatedFileContents"><include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='b6052075f5764154']/documentation/param[@name='UpdatedFileContents']/*" /></param>
 public sealed record UpdateRunResult(
     RunReport Report,
     IReadOnlyDictionary<string, string> UpdatedFileContents);
 
-/// <summary>
-/// Orchestrates the end-to-end update workflow that analyzes target members wave by wave in dependency order, applies approved documentation edits to a working solution, verifies the resulting text, and optionally writes modified files to disk. Callers obtain results through <see cref="RunAsync"/> or <see cref="RunOnSolutionAsync"/>, which return an <see cref="UpdateRunResult"/> containing the run report and updated file contents.
-/// </summary>
+/// <include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='158ab29900e14f3d']/documentation/*" />
 public sealed class UpdateRunner
 {
     private static readonly StringComparer PathComparer =
@@ -70,27 +56,7 @@ public sealed class UpdateRunner
     private readonly XmlSpanSplicer _splicer;
     private readonly PostEditVerificationGate _verificationGate;
 
-    /// <summary>
-    /// Creates an update runner that uses each supplied collaborator, or a default instance of it when the argument is <see langword="null"/>.
-    /// </summary>
-    /// <param name="memberCollector">
-    /// The collector used to locate target members, or <see langword="null"/> to use a default <see cref="ReScribe.Core.Roslyn.MemberCollector"/>.
-    /// </param>
-    /// <param name="graphBuilder">
-    /// The builder used to construct dependency graphs, or <see langword="null"/> to use a default <see cref="ReScribe.Core.Context.DependencyGraphBuilder"/>.
-    /// </param>
-    /// <param name="packetBuilder">
-    /// The builder used to construct context packets, or <see langword="null"/> to use a default <see cref="ReScribe.Core.Context.ContextPacketBuilder"/>.
-    /// </param>
-    /// <param name="deterministicPlanner">
-    /// The planner used to produce deterministic edit plans, or <see langword="null"/> to use a default <see cref="ReScribe.Core.Pipeline.DeterministicEditPlanner"/>.
-    /// </param>
-    /// <param name="splicer">
-    /// The splicer used to apply XML documentation edits, or <see langword="null"/> to use a default <see cref="ReScribe.Core.Editing.XmlSpanSplicer"/>.
-    /// </param>
-    /// <param name="verificationGate">
-    /// The gate used to verify edits after they are applied, or <see langword="null"/> to use a default <see cref="ReScribe.Core.Editing.PostEditVerificationGate"/>.
-    /// </param>
+    /// <include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='915996da4d734eec']/documentation/*" />
     public UpdateRunner(
         MemberCollector? memberCollector = null,
         DependencyGraphBuilder? graphBuilder = null,
@@ -107,20 +73,7 @@ public sealed class UpdateRunner
         _verificationGate = verificationGate ?? new PostEditVerificationGate();
     }
 
-    /// <summary>
-    /// Runs the documentation update pipeline over the target documents of <paramref name="workspace"/>, resolving per-file configuration through <paramref name="configResolver"/>. Throws <see cref="ArgumentNullException"/> if <paramref name="workspace"/> or <paramref name="configResolver"/> is <see langword="null"/>.
-    /// </summary>
-    /// <param name="workspace">The loaded workspace whose solution and target documents are updated.</param>
-    /// <param name="configResolver">Resolves the documentation configuration for each target file path.</param>
-    /// <param name="semanticAnalyzer">
-    /// The analyzer used to propose member documentation edits, or <see langword="null"/> to use the pipeline default.
-    /// </param>
-    /// <param name="cacheStore">
-    /// The cache store for analysis results and generated documentation tracking, or <see langword="null"/> to skip cache recording.
-    /// </param>
-    /// <param name="options">The run options, or <see langword="null"/> to use default options.</param>
-    /// <param name="cancellationToken">The token used to cancel the run.</param>
-    /// <returns>The run report and the final text of each successfully updated file, keyed by file path.</returns>
+    /// <include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='0f483dcecf4d49bd']/documentation/*" />
     public Task<UpdateRunResult> RunAsync(
         LoadedWorkspace workspace,
         ConfigResolver configResolver,
@@ -142,31 +95,11 @@ public sealed class UpdateRunner
             filePath => configResolver.ResolveForFile(filePath),
             semanticAnalyzer,
             cacheStore,
-            options,
+            (options ?? new UpdateRunOptions()) with { ProjectConfig = configResolver.ProjectConfig },
             cancellationToken);
     }
 
-    /// <summary>
-    /// Runs the XML documentation update pipeline over <paramref name="targetDocuments"/> in dependency-ordered waves, applying verified edits to the working solution and committing surviving files to disk when <see cref="UpdateRunOptions.WriteToDisk"/> is enabled. Throws <see cref="ArgumentNullException"/> if <paramref name="initialSolution"/>, <paramref name="targetDocuments"/>, or <paramref name="resolveFileConfig"/> is <see langword="null"/>. Cancellation during the analysis loop is reported as an operational error, and no files are written.
-    /// </summary>
-    /// <param name="initialSolution">
-    /// The solution containing the target documents. Target documents not present in this solution are skipped.
-    /// </param>
-    /// <param name="targetDocuments">
-    /// The files to update, each identified by file path, document ID, and project ID.
-    /// </param>
-    /// <param name="resolveFileConfig">Resolves the configuration for a file, given its file path.</param>
-    /// <param name="semanticAnalyzer">
-    /// The analyzer used to propose documentation edits for members, or <see langword="null"/> to use the default behavior of the pipeline.
-    /// </param>
-    /// <param name="cacheStore">
-    /// The cache store used for analysis results and tracking generated documentation, or <see langword="null"/> to skip cache recording.
-    /// </param>
-    /// <param name="options">The run options, or <see langword="null"/> to use default options.</param>
-    /// <param name="cancellationToken">The token used to cancel the run.</param>
-    /// <returns>
-    /// An <see cref="UpdateRunResult"/> containing the run report and the final text of each successfully updated file, keyed by file path.
-    /// </returns>
+    /// <include file="UpdateRunner.rescribe.xml" path="doc/members/member[@id='ff988da0be4e4c6c']/documentation/*" />
     public async Task<UpdateRunResult> RunOnSolutionAsync(
         Solution initialSolution,
         IReadOnlyList<(string FilePath, DocumentId DocumentId, ProjectId ProjectId)> targetDocuments,
@@ -187,7 +120,9 @@ public sealed class UpdateRunner
             HashBuilder.CurrentExtractorVersion,
             "deterministic");
 
-        var workingSolution = initialSolution;
+        var sidecars = await SidecarSession.OpenAsync(initialSolution, targetDocuments.Select(t => t.DocumentId),
+            opts.ProjectConfig, cancellationToken).ConfigureAwait(false);
+        var workingSolution = sidecars.Solution;
         var originalTextsByFile = new Dictionary<string, SourceText>(PathComparer);
         var docIdByFile = new Dictionary<string, DocumentId>(PathComparer);
         var parseOptsByFile = new Dictionary<string, CSharpParseOptions>(PathComparer);
@@ -532,13 +467,31 @@ public sealed class UpdateRunner
                         continue;
                     }
 
-                    var finalContent = t.FinalText.ToString();
-                    updatedFileContents[t.FilePath] = finalContent;
+                    updatedFileContents[t.FilePath] = t.FinalText.ToString();
+                }
+            }
 
-                    if (opts.WriteToDisk)
+            if (opts.WriteToDisk)
+            {
+                var fileEdits = allAppliedEdits.ToLookup(e => e.File, PathComparer);
+                // Include migration and signature-only changes even when the model proposed no edits.
+                foreach (var (path, docId) in docIdByFile)
+                {
+                    if (failedFiles.Contains(path)) continue;
+                    try
                     {
-                        await AtomicFileWriter.WriteAtomicAsync(t.FilePath, finalContent, cancellationToken: cancellationToken)
-                            .ConfigureAwait(false);
+                        var normalized = await sidecars.CommitAsync(workingSolution.GetDocument(docId)!,
+                            fileEdits[path].ToArray(), cancellationToken).ConfigureAwait(false);
+                        // Hash the documentation readers will see on the next run.
+                        if (normalized is not null)
+                            workingSolution = workingSolution.WithDocumentText(docId, normalized);
+                    }
+                    catch (Exception ex) when (SidecarSession.IsStorageError(ex))
+                    {
+                        failedFiles.Add(path);
+                        updatedFileContents.Remove(path);
+                        allErrors.Add(new OperationalError(DiagnosticCatalog.PostEditVerificationFailure.Id,
+                            path, null, $"Could not save documentation for '{path}': {ex.Message}"));
                     }
                 }
             }
@@ -555,7 +508,7 @@ public sealed class UpdateRunner
             // Record post-edit doc hashes in SQLite for future `stats` manual-edit detection,
             // and seed clean analysis cache entries for safely updated members with no findings so
             // subsequent `update`/`check`/`rescribe-review` runs do not immediately re-analyze them.
-            if (cacheStore is not null && updatedFileContents.Count > 0)
+            if (opts.WriteToDisk && cacheStore is not null && updatedFileContents.Count > 0)
             {
                 var updatedDocs = targetDocuments
                     .Where(t => updatedFileContents.ContainsKey(t.FilePath))
@@ -660,6 +613,7 @@ public sealed class UpdateRunner
         }
 
         // Sort findings deterministically.
+        allFindings = allFindings.Select(sidecars.Locate).ToList();
         allFindings.Sort((a, b) =>
         {
             var cmp = StringComparer.Ordinal.Compare(a.File, b.File);
@@ -692,9 +646,12 @@ public sealed class UpdateRunner
             Summary: summary,
             Findings: allFindings,
             Applied: committedAppliedEdits,
-            Errors: allErrors);
+            Errors: allErrors)
+        {
+            WrittenFiles = sidecars.Written.Keys.Order(StringComparer.Ordinal).ToArray()
+        };
 
-        return new UpdateRunResult(report, updatedFileContents);
+        return new UpdateRunResult(report, opts.WriteToDisk ? sidecars.Written : updatedFileContents);
     }
 
     private async Task<WaveMemberOutcome> ProcessSingleMemberAsync(

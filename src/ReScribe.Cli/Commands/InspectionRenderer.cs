@@ -3,19 +3,10 @@ using ReScribe.Core.Models;
 
 namespace ReScribe.Cli.Commands;
 
-/// <summary>
-/// Writes inspection output for selected files and effective configuration settings to a <see cref="TextWriter"/>, including project settings, LLM settings with credential values redacted, exclusions, and per-file section policies.
-/// </summary>
+/// <include file="InspectionRenderer.rescribe.xml" path="doc/members/member[@id='9f8e6c51c2b44870']/documentation/*" />
 public static class InspectionRenderer
 {
-    /// <summary>
-    /// Writes each path in <paramref name="selectedFiles"/> to <paramref name="output"/>, one per line, formatted as an absolute forward-slash path or as a path relative to <paramref name="workingDirectory"/> when it lies within that directory.
-    /// </summary>
-    /// <param name="output">The writer that receives one formatted path per line.</param>
-    /// <param name="selectedFiles">The file paths to write, in the order enumerated.</param>
-    /// <param name="workingDirectory">
-    /// The root directory used to compute relative display paths. When <see langword="null"/> or empty, absolute paths are written.
-    /// </param>
+    /// <include file="InspectionRenderer.rescribe.xml" path="doc/members/member[@id='ac68cedceff14339']/documentation/*" />
     public static void RenderFiles(
         TextWriter output,
         IReadOnlyList<string> selectedFiles,
@@ -27,20 +18,7 @@ public static class InspectionRenderer
         }
     }
 
-    /// <summary>
-    /// Writes a human-readable report of the effective project settings, LLM settings, exclusions, and per-file configuration to <paramref name="output"/>. When <paramref name="fileConfigs"/> is empty and <paramref name="baselineFallback"/> is not <see langword="null"/>, the baseline file settings are written instead. API key values are never written; only the key source and presence status are shown.
-    /// </summary>
-    /// <param name="output">The writer that receives the rendered settings report.</param>
-    /// <param name="project">The resolved project configuration whose settings are rendered.</param>
-    /// <param name="fileConfigs">
-    /// The resolved per-file configurations to render, each under a file heading whose path is shown relative to <paramref name="workingDirectory"/> when possible.
-    /// </param>
-    /// <param name="baselineFallback">
-    /// The file configuration rendered when <paramref name="fileConfigs"/> is empty; may be <see langword="null"/>, in which case no file section is written.
-    /// </param>
-    /// <param name="workingDirectory">
-    /// The base directory used to format the display paths of <paramref name="fileConfigs"/>.
-    /// </param>
+    /// <include file="InspectionRenderer.rescribe.xml" path="doc/members/member[@id='be187d8c2cf940c0']/documentation/*" />
     public static void RenderSettings(
         TextWriter output,
         ResolvedProjectConfig project,
@@ -67,6 +45,9 @@ public static class InspectionRenderer
             "  cache_dir:",
             ConfigParsingHelpers.FormatDisplayPath(project.CacheDir.Value, project.WorkspaceRoot),
             project.CacheDir.Origin.Format());
+        WriteKeyValue(output, "  sidecar_dir:",
+            project.SidecarDir is { } dir ? ConfigParsingHelpers.FormatDisplayPath(dir.Value, project.WorkspaceRoot) : "(adjacent)",
+            project.SidecarDir?.Origin.Format() ?? ConfigOrigin.Default.Format());
 
         output.WriteLine();
         output.WriteLine("LLM settings:");

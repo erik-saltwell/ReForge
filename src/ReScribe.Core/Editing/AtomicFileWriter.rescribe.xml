@@ -1,0 +1,44 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="560a9d22d0084c88" name="T:ReScribe.Core.Editing.AtomicFileWriter">
+      <signature>class ReScribe.Core.Editing.AtomicFileWriter</signature>
+      <documentation>
+        <summary>
+        Provides static helpers that detect a text file's encoding from its byte order mark and write text to a file atomically by writing to a temporary sibling file and then moving it over the target.
+        </summary>
+      </documentation>
+    </member>
+    <member id="2c6f24d164b34d66" name="M:ReScribe.Core.Editing.AtomicFileWriter.DetectEncoding(System.String)">
+      <signature>public static System.Text.Encoding ReScribe.Core.Editing.AtomicFileWriter.DetectEncoding(string filePath)</signature>
+      <documentation>
+        <summary>
+        Detects the text encoding of the file at <paramref name="filePath"/> from its leading byte order mark (BOM). Returns UTF-8 without a BOM when the file does not exist or no recognized BOM is present. Throws <see cref="ArgumentNullException"/> or <see cref="ArgumentException"/> if <paramref name="filePath"/> is <see langword="null"/>, empty, or whitespace-only.
+        </summary>
+        <param name="filePath">
+        The path of the file to inspect. Must not be <see langword="null"/>, empty, or whitespace-only.
+        </param>
+        <returns>
+        An <see cref="System.Text.Encoding"/> matching the recognized BOM (UTF-32, UTF-8 with BOM, or UTF-16 in either byte order), or UTF-8 without BOM when no BOM is recognized or the file does not exist.
+        </returns>
+      </documentation>
+    </member>
+    <member id="afedfba1f1054973" name="M:ReScribe.Core.Editing.AtomicFileWriter.WriteAtomicAsync(System.String,System.String,System.Text.Encoding,System.Threading.CancellationToken)">
+      <signature>public static System.Threading.Tasks.Task ReScribe.Core.Editing.AtomicFileWriter.WriteAtomicAsync(string targetPath, string content, System.Text.Encoding? encoding = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))</signature>
+      <documentation>
+        <summary>
+        Writes <paramref name="content"/> to <paramref name="targetPath"/> by first writing a temporary sibling file and then moving it over the target, replacing any existing file. Throws <see cref="ArgumentNullException"/> if <paramref name="content"/> is <see langword="null"/>, or <see cref="ArgumentException"/> if <paramref name="targetPath"/> is <see langword="null"/>, empty, or whitespace-only. Throws <see cref="InvalidOperationException"/> if the directory of the resolved target path cannot be determined.
+        </summary>
+        <param name="targetPath">
+        The path of the file to write. Relative paths are resolved to full paths, and missing parent directories are created.
+        </param>
+        <param name="content">The text to write to the file.</param>
+        <param name="encoding">
+        The encoding used to write the text. When <see langword="null"/>, the encoding is detected from the existing file's byte order mark, defaulting to UTF-8 without a BOM when no file exists or no BOM is recognized.
+        </param>
+        <param name="cancellationToken">
+        The token to monitor for cancellation requests during the write and flush operations.
+        </param>
+      </documentation>
+    </member>
+  </members>
+</doc>

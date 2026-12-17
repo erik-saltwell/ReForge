@@ -1,64 +1,30 @@
 namespace ReScribe.Core.Pipeline;
 
-/// <summary>
-/// Defines a sink for pipeline progress, receiving stage announcements via <see cref="ReportStage"/>, per-member completion counts via <see cref="ReportMemberProgress"/>, and a completion signal via <see cref="Finish"/>.
-/// </summary>
+/// <include file="IProgressReporter.rescribe.xml" path="doc/members/member[@id='35b88b8b95084cae']/documentation/*" />
 public interface IProgressReporter
 {
-    /// <summary>
-    /// Reports that the pipeline has entered the stage identified by <paramref name="message"/>. The contract for how the message is surfaced is defined by the implementation.
-    /// </summary>
-    /// <param name="message">The human-readable description of the stage being started.</param>
+    /// <include file="IProgressReporter.rescribe.xml" path="doc/members/member[@id='cb331c21ea0d4b99']/documentation/*" />
     void ReportStage(string message);
 
-    /// <summary>
-    /// Reports progress for the member identified by <paramref name="memberDocId"/> as part of a pipeline run, indicating how many members have been completed out of the total.
-    /// </summary>
-    /// <param name="completed">
-    /// The number of members completed so far in the current run, including the member identified by <paramref name="memberDocId"/>.
-    /// </param>
-    /// <param name="total">The total number of members in the current run.</param>
-    /// <param name="memberDocId">The documentation ID of the member whose progress is being reported.</param>
-    /// <param name="fromCache">
-    /// <see langword="true"/> if the member's documentation was satisfied from cached output; otherwise, <see langword="false"/>.
-    /// </param>
+    /// <include file="IProgressReporter.rescribe.xml" path="doc/members/member[@id='7436a689392b4923']/documentation/*" />
     void ReportMemberProgress(int completed, int total, string memberDocId, bool fromCache);
 
-    /// <summary>
-    /// Signals that the pipeline run has completed, allowing the reporter to finalize its progress output.
-    /// </summary>
+    /// <include file="IProgressReporter.rescribe.xml" path="doc/members/member[@id='dfa864c87b594b33']/documentation/*" />
     void Finish();
 }
 
-/// <summary>
-/// A no-op implementation of <see cref="IProgressReporter"/> that discards stage, member progress, and finish notifications. Use <see cref="Instance"/> to obtain a shared instance.
-/// </summary>
+/// <include file="IProgressReporter.rescribe.xml" path="doc/members/member[@id='f2d3726d81dd4914']/documentation/*" />
 public sealed class NullProgressReporter : IProgressReporter
 {
-    /// <summary>
-    /// Gets a shared <see cref="NullProgressReporter"/> instance that discards all progress reports.
-    /// </summary>
+    /// <include file="IProgressReporter.rescribe.xml" path="doc/members/member[@id='1a0ffa7f06964118']/documentation/*" />
     public static NullProgressReporter Instance { get; } = new();
 
-    /// <summary>
-    /// No-op implementation of progress reporting that discards <paramref name="message"/> without producing any output or side effects.
-    /// </summary>
-    /// <param name="message">The stage description supplied by the caller; ignored by this implementation.</param>
+    /// <include file="IProgressReporter.rescribe.xml" path="doc/members/member[@id='20381df21e014c77']/documentation/*" />
     public void ReportStage(string message) { }
 
-    /// <summary>
-    /// Discards progress notifications for a member, performing no observable action regardless of <paramref name="completed"/>, <paramref name="total"/>, <paramref name="memberDocId"/>, or <paramref name="fromCache"/>.
-    /// </summary>
-    /// <param name="completed">The number of members reported as processed so far. Ignored.</param>
-    /// <param name="total">The total number of members in the run. Ignored.</param>
-    /// <param name="memberDocId">The documentation identifier of the member being reported. Ignored.</param>
-    /// <param name="fromCache">
-    /// A value indicating whether the member's result was obtained from a cache. Ignored.
-    /// </param>
+    /// <include file="IProgressReporter.rescribe.xml" path="doc/members/member[@id='80445688468340bb']/documentation/*" />
     public void ReportMemberProgress(int completed, int total, string memberDocId, bool fromCache) { }
 
-    /// <summary>
-    /// Does nothing; completes progress reporting without emitting any output or raising any exception.
-    /// </summary>
+    /// <include file="IProgressReporter.rescribe.xml" path="doc/members/member[@id='d6392da5921d4b9a']/documentation/*" />
     public void Finish() { }
 }

@@ -1,0 +1,47 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="8070aae6214d482e" name="T:ReScribe.Core.Pipeline.CleanRunResult">
+      <signature>record ReScribe.Core.Pipeline.CleanRunResult(string CacheDirectory, bool CacheExisted, bool IncludedStats)</signature>
+      <documentation>
+        <summary>
+        Represents the outcome of a cache clean run, including the cache location and whether the cache existed and statistics were included.
+        </summary>
+        <param name="CacheDirectory"><para>The path of the cache directory targeted by the clean run.</para></param>
+        <param name="CacheExisted"><para>
+        <see langword="true"/> if the cache directory existed when the clean run was performed; otherwise, <see langword="false"/>.
+        </para></param>
+        <param name="IncludedStats"><para>
+        <see langword="true"/> if statistics were included in the clean run result; otherwise, <see langword="false"/>.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="7dce07f880b747c1" name="T:ReScribe.Core.Pipeline.CleanRunner">
+      <signature>class ReScribe.Core.Pipeline.CleanRunner</signature>
+      <documentation>
+        <summary>
+        Cleans an existing SQLite cache directory through <c>RunAsync</c>, reporting whether the cache existed and whether stats were included. The method resolves <c>cacheDirectory</c> to a full path and does not create a cache when none exists there. Throws <see cref="ArgumentNullException"/> if the directory is <see langword="null"/>, or <see cref="ArgumentException"/> if it is empty or whitespace.
+        </summary>
+      </documentation>
+    </member>
+    <member id="ad0f7a6049e44ae1" name="M:ReScribe.Core.Pipeline.CleanRunner.RunAsync(System.String,System.Boolean,System.Threading.CancellationToken)">
+      <signature>public System.Threading.Tasks.Task&lt;ReScribe.Core.Pipeline.CleanRunResult&gt; ReScribe.Core.Pipeline.CleanRunner.RunAsync(string cacheDirectory, bool includeStats = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken))</signature>
+      <documentation>
+        <summary>
+        Clears cached analysis data in the cache at <paramref name="cacheDirectory"/> when it exists, optionally including usage statistics and tracking data, and reports whether the cache was present. Throws <see cref="ArgumentException"/> if <paramref name="cacheDirectory"/> is <see langword="null"/>, empty, or white space.
+        </summary>
+        <param name="cacheDirectory">
+        The cache directory to clean. It is resolved to a full path, which is reported in the returned result.
+        </param>
+        <param name="includeStats">
+        <see langword="true"/> to also delete usage statistics and tracking data; otherwise, <see langword="false"/> to preserve them. Applied only when the cache exists.
+        </param>
+        <param name="cancellationToken">
+        A token to cancel the clean operation while it is opening the store or executing cleanup commands.
+        </param>
+        <returns>
+        A <see cref="CleanRunResult"/> containing the full cache directory path, whether the cache existed, and whether statistics were included.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

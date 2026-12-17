@@ -8,7 +8,7 @@ Code changes faster than comments. A parameter gets renamed, a guard gets loosen
 
 ReScribe automates routine XML documentation maintenance while treating existing behavioral claims as contracts:
 
-- **Automate the safe work:** generate missing XML documentation, update structural tags, and remove prohibited sections in place—verified against Roslyn so executable C# tokens, formatting, and unmanaged tags stay byte-identical.
+- **Automate the safe work:** generate missing XML documentation, update structural tags, and remove prohibited sections in version-controlled sidecars. Roslyn checks that edits preserve executable C# tokens and directives.
 - **Flag contract conflicts instead of burying them:** when code contradicts an existing behavioral claim, ReScribe refuses to silently overwrite the comment and reports an `RS1001` finding with evidence and a stable ID so you can decide whether the code or the documentation is wrong.
 - **Stay fast and economical:** content-hashed SQLite caching, bottom-up call-graph ordering, and single-project loading keep warm file-scoped runs (such as pre-commit hooks) down to a couple of seconds.
 
@@ -53,40 +53,48 @@ public static class PriceCalculator
 }
 ```
 
-Running `rescribe update --output-format full` generates concise, contract-focused docs for `SplitEvenly`, leaves `ApplyDiscount`'s contradicted comment untouched, and exits with code `1`:
+Running `rescribe update --output-format full` migrates the existing documentation and generates the missing contract for `SplitEvenly`. ReScribe preserves the disputed claim on `ApplyDiscount` and reports `RS1001` for review. The command exits with code `1` and lists the files it wrote.
 
-```text
-Applied edits:
-  src/PriceCalculator.cs: added <summary> on M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32) [safe]
-  src/PriceCalculator.cs: added <param> on M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32) [safe]
-  src/PriceCalculator.cs: added <param> on M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32) [safe]
-  src/PriceCalculator.cs: added <returns> on M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32) [safe]
+The declaration in `src/PriceCalculator.cs` now points to a single entry.
 
-src/PriceCalculator.cs(6,9): RS1001 [f-e6c5bd16]: Contradicted claim in summary: Throws ArgumentOutOfRangeException if discountPercent is negative or exceeds 100.
-  member: M:Demo.PriceCalculator.ApplyDiscount(System.Decimal,System.Decimal)
-  section: summary
-  claim: Throws ArgumentOutOfRangeException if discountPercent is negative or exceeds 100.
-  observed: Negative discountPercent is clamped to 0 and values above 100 are clamped to 100; no ArgumentOutOfRangeException is thrown.
-  evidence: The only guard is Math.Clamp(discountPercent, 0m, 100m), which clamps out-of-range values silently and throws nothing. No validation guard or throw exists in the member, and the documented Math.Clamp contract throws only ArgumentException when max is less than min, which cannot happen with 0 and 100.
-  recommendation: uncertain
-       5 | {
-  >    6 |     /// <summary>
-       7 |     /// Applies a percentage discount to <paramref name="price"/>.
-
-Updated 1 file (4 edits applied). Remaining 1 finding.
+```csharp
+/// <include file="PriceCalculator.rescribe.xml" path="doc/members/member[@id='43be3dcbdce84b27']/documentation/*" />
+public static decimal[] SplitEvenly(decimal total, int parts)
 ```
 
-The generated diff on `src/PriceCalculator.cs`:
+The corresponding entry in `src/PriceCalculator.rescribe.xml` gives readers the signature and the contract together.
 
-```diff
-+    /// <summary>
-+    /// Splits <paramref name="total"/> into <paramref name="parts"/> shares, each truncated toward zero to two decimal places, with any rounding remainder added to the first share so the shares sum to <paramref name="total"/>. Throws <see cref="ArgumentOutOfRangeException"/> if <paramref name="parts"/> is less than or equal to zero.
-+    /// </summary>
-+    /// <param name="total">The amount to split.</param>
-+    /// <param name="parts">The number of shares to produce. Must be greater than zero.</param>
-+    /// <returns>An array of length <paramref name="parts"/> whose elements sum to <paramref name="total"/>.</returns>
-     public static decimal[] SplitEvenly(decimal total, int parts)
+```xml
+<member id="43be3dcbdce84b27" name="M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32)">
+  <signature>public static decimal[] Demo.PriceCalculator.SplitEvenly(decimal total, int parts)</signature>
+  <documentation>
+    <summary>Splits the total into shares truncated toward zero to two decimal places. The first share receives the remainder.</summary>
+    <param name="total">The amount to split.</param>
+    <param name="parts">The number of shares. Must be positive.</param>
+    <returns>Shares in allocation order.</returns>
+  </documentation>
+</member>
 ```
+
+## Working with sidecars
+
+Run `rescribe update` to migrate a project. Use `rescribe update --ignore all` to move existing documentation without requesting prose changes. Review and commit the C# files, the new `*.rescribe.xml` files and any changed project files together. `check` and `verify` read the contracts without migrating files. All three commands accept an individual sidecar path.
+
+- **Editing.** Change the XML inside `documentation`. ReScribe keeps the entry ID stable through a member rename and refreshes the signature and symbol name on the next update. For `<inheritdoc/>`, follow the optional `inherits` value to the matching member name. The compiler selects the documentation elements only.
+- **Coverage.** Migration includes existing XML on less visible declarations in selected source files. Visibility and section policies govern analysis and generation. Generated declarations and ordinary comments are excluded. Unrelated external includes stay intact. Fix malformed XML or split shared declarations before migrating them.
+- **Ownership.** Keep each generated link with its entry. When moving a file or switching layouts, move the XML and adjust relative include paths together. After deleting a declaration, review and remove its entry. ReScribe reports missing, copied or unreferenced links instead of guessing their owners. It can reconnect an interrupted migration when the original inline XML still matches.
+- **Location.** By default, `src/Foo.cs` uses `src/Foo.rescribe.xml`. To use `api docs/src/Foo.rescribe.xml`, place this setting at the top of `rescribe.toml`, before any tables. The mirrored paths are relative to the configuration directory.
+
+```toml
+sidecar_dir = "api docs"
+```
+
+### Compiler and editor behavior
+
+On first use, ReScribe adds an `AdditionalFiles` glob to the owning project so an XML-only edit triggers incremental compilation. Enable `<GenerateDocumentationFile>true</GenerateDocumentationFile>` in the consuming project to emit library documentation. ReScribe leaves that setting and warning policies unchanged. An already open editor may need a project reload to show updated prose.
+
+On types with primary constructors, ReScribe keeps `param` and `typeparam` tags around individual includes so the compiler can emit positional record property summaries. Their prose lives in XML, wrapped in `<para>` where needed. Keep those wrappers when editing.
+Roslyn can issue `CS1734` when an included comment refers to a primary constructor parameter. For positional records, `rescribe update` converts `<paramref name="Value"/>` to `<see cref="Value"/>` when Roslyn confirms that the parameter generates that property. This applies to migrated, existing and newly generated documentation. Ordinary method parameters, unresolved names and explicitly declared properties keep their original references. The compiler can still report warnings for those references.
 
 ## Installation
 
@@ -110,7 +118,7 @@ dotnet tool install --local ReScribe
 
 With a local manifest, invoke commands as `dotnet rescribe ...` instead of `rescribe ...`.
 
-If you use a coding agent (Claude Code, Cursor, Codex, or another `.agents/skills`-compatible harness), install the bundled `rescribe-review` skill so your agent can walk you through contract conflicts:
+If you use a coding agent (Claude Code, Cursor, Codex, or another `.agents/skills`-compatible harness), install the two bundled skills for discovering contracts and resolving conflicts.
 
 ```sh
 rescribe install-skill            # user-level (~/.agents/skills + detected ~/.claude, ~/.cursor, ~/.codex)
@@ -183,9 +191,13 @@ endpoint = "http://localhost:11434/v1"
 
 ## Review & Automation Workflows
 
+### Reading contracts with an agent
+
+The `rescribe-contracts` skill starts with `rg --files -g '*.rescribe.xml'`, checks the full signature for each candidate overload and follows inheritance before consulting implementation code. From C#, resolve the include relative to the source file and look up its exact ID. Ask the agent to cite the member and sidecar it used.
+
 ### Agent-Assisted Review (`rescribe-review`)
 
-The bundled `rescribe-review` skill (installed via `rescribe install-skill`, or `rescribe install-skill --path DIR` for a custom agent skills directory) is the primary way to work through `RS1001` conflicts. It automatically scopes to staged C# files when anything is staged, verifies ReScribe's findings against the actual code, and never resolves a contract conflict without your explicit decision (fix code, update docs, simplify an overly detailed comment, or run `rescribe accept`).
+The bundled `rescribe-review` skill (installed via `rescribe install-skill`, or `rescribe install-skill --path DIR` for a custom agent skills directory) is the primary way to work through `RS1001` conflicts. It automatically scopes to staged C# files and sidecars when anything is staged, verifies ReScribe's findings against the actual code, and never resolves a contract conflict without your explicit decision (fix code, update docs, simplify an overly detailed comment, or run `rescribe accept`).
 
 ### Committed Affirmations
 
@@ -193,13 +205,13 @@ The bundled `rescribe-review` skill (installed via `rescribe install-skill`, or 
 
 ### Git Pre-Commit Hook
 
-This repository includes a ready-to-use hook at [.githooks/pre-commit](https://github.com/erik-saltwell/ReForge/blob/main/.githooks/pre-commit). It runs `rescribe update --force-exclude` on staged `.cs` files, re-stages safe edits on fully-staged files, and blocks commits on `RS1001` conflicts or operational errors. To enable a `.githooks/` directory in your repo:
+This repository includes a ready-to-use hook at [.githooks/pre-commit](https://github.com/erik-saltwell/ReForge/blob/main/.githooks/pre-commit). It requires Python 3. It runs `rescribe update --force-exclude` on staged C# files and sidecars and uses the JSON `written_files` list to stage related changes. Findings, operational errors and pre-existing unstaged changes on affected paths require manual review. Enable the hook with the following command.
 
 ```sh
 git config core.hooksPath .githooks
 ```
 
-For quick ad-hoc checks on staged C# files without a hook, run `rescribe update --staged` or `rescribe check --staged`.
+For quick ad-hoc checks on staged C# files and sidecars without a hook, run `rescribe update --staged` or `rescribe check --staged`.
 
 ### GitHub Actions CI
 
@@ -298,7 +310,7 @@ rescribe_section_summary = optional
 | `rescribe auth set\|status\|clear` | Manages ReScribe's user credentials file (`~/.config/rescribe/credentials.toml` or `%APPDATA%\rescribe\credentials.toml`). |
 | `rescribe stats` | Displays local cache hit rate, runs, affirmations, and manual-edit statistics. |
 | `rescribe clean [--all]` | Clears cached analysis entries (`--all` also resets local usage statistics). |
-| `rescribe install-skill [--project \| --path DIR]` | Installs or updates the bundled `rescribe-review` coding-agent skill. |
+| `rescribe install-skill [--project \| --path DIR]` | Installs or updates the bundled `rescribe-contracts` and `rescribe-review` skills. |
 
 Common analysis flags (`check`, `update`, `verify`): `--staged`, `--project PATH`, `--exclude GLOB`, `--force-exclude`, `--show-files`, `--show-settings`, `--min-visibility LEVEL`, `--require/--optional/--remove/--ignore SECTION`, `--config PATH`, `--isolated`, `--provider NAME`, `--model NAME`, `--no-cache`, `--force`, `--cache-dir PATH`, `--output-format concise|full|json`, `-q`, `-v`, `--no-progress`, `--color auto|always|never`, `--exit-zero`, and (`update` only) `--allow-unsafe`.
 

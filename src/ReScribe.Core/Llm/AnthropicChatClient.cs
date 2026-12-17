@@ -6,9 +6,7 @@ using Microsoft.Extensions.AI;
 
 namespace ReScribe.Core.Llm;
 
-/// <summary>
-/// Sends chat requests to the Anthropic Messages API and returns the parsed assistant response. Uses <paramref name="model"/>-independent per-request model selection via <see cref="Microsoft.Extensions.AI.ChatOptions.ModelId"/> when provided, and supports JSON schema-constrained output with a fallback that embeds the schema in the system prompt when native constrained decoding is rejected. Streaming is not supported and throws <see cref="NotSupportedException"/>.
-/// </summary>
+/// <include file="AnthropicChatClient.rescribe.xml" path="doc/members/member[@id='2ac7352f3d1640c6']/documentation/*" />
 public sealed class AnthropicChatClient : IChatClient
 {
     private const string DefaultEndpoint = "https://api.anthropic.com/v1/messages";
@@ -22,20 +20,7 @@ public sealed class AnthropicChatClient : IChatClient
     private readonly string _messagesUrl;
     private readonly string _apiKey;
 
-    /// <summary>
-    /// Creates a chat client that posts to the Anthropic Messages API using <paramref name="model"/> and the trimmed <paramref name="apiKey"/>. The request URL is derived from <paramref name="endpoint"/>, defaulting to the public Anthropic messages endpoint when it is <see langword="null"/>.
-    /// </summary>
-    /// <param name="model">The model identifier sent with each request.</param>
-    /// <param name="endpoint">
-    /// The base endpoint or full messages URL; a value not already ending in <c>/messages</c> has <c>/v1/messages</c> appended, and <see langword="null"/> selects the default Anthropic endpoint.
-    /// </param>
-    /// <param name="apiKey">The API key, with leading and trailing whitespace removed.</param>
-    /// <param name="timeout">
-    /// The request timeout applied only when <paramref name="httpClient"/> is <see langword="null"/> and an internal client is created.
-    /// </param>
-    /// <param name="httpClient">
-    /// An optional HTTP client to use for requests; when <see langword="null"/>, the client creates and owns its own instance.
-    /// </param>
+    /// <include file="AnthropicChatClient.rescribe.xml" path="doc/members/member[@id='0f390e3ca02c41bc']/documentation/*" />
     public AnthropicChatClient(
         string model,
         Uri? endpoint,
@@ -63,19 +48,7 @@ public sealed class AnthropicChatClient : IChatClient
         }
     }
 
-    /// <summary>
-    /// Sends <paramref name="messages"/> to the Anthropic Messages API and returns the parsed assistant reply. If the first request fails with HTTP 400 and mentions max_tokens, it is resent with the max token limit reduced to 4096; if it still fails with HTTP 400 while a JSON schema is requested, it is resent without native structured output. Throws <see cref="LlmFailureException"/> for any non-success response after these attempts.
-    /// </summary>
-    /// <param name="messages">
-    /// The chat messages to send. System messages are sent as system content, and all other messages are sent as conversation turns.
-    /// </param>
-    /// <param name="options">
-    /// Optional request settings. <c>ModelId</c> overrides the configured model, <c>MaxOutputTokens</c> sets the positive token limit (otherwise 16384 is used), and a JSON <c>ResponseFormat</c> with a schema requests schema-constrained output.
-    /// </param>
-    /// <param name="cancellationToken">The token used to cancel the HTTP requests.</param>
-    /// <returns>
-    /// The parsed chat response containing the assistant text, model identifier, finish reason, and token usage when reported by the provider.
-    /// </returns>
+    /// <include file="AnthropicChatClient.rescribe.xml" path="doc/members/member[@id='ba364bfffd1d4c31']/documentation/*" />
     public async Task<ChatResponse> GetResponseAsync(
         IEnumerable<ChatMessage> messages,
         ChatOptions? options = null,
@@ -118,28 +91,18 @@ public sealed class AnthropicChatClient : IChatClient
         }
     }
 
-    /// <summary>
-    /// Always throws <see cref="System.NotSupportedException"/> because streaming responses are not supported; use the non-streaming completion method instead.
-    /// </summary>
-    /// <param name="messages">The chat messages to send. Not used because the call always throws.</param>
-    /// <param name="options">The chat options for the request. Not used because the call always throws.</param>
-    /// <param name="cancellationToken">
-    /// The token to monitor for cancellation requests. Not used because the call always throws.
-    /// </param>
-    /// <returns>Never returns; the method always throws <see cref="System.NotSupportedException"/>.</returns>
+    /// <include file="AnthropicChatClient.rescribe.xml" path="doc/members/member[@id='758c101b03b441dd']/documentation/*" />
     public IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(
         IEnumerable<ChatMessage> messages,
         ChatOptions? options = null,
         CancellationToken cancellationToken = default) =>
         throw new NotSupportedException("ReScribe uses non-streaming structured JSON completions.");
 
-    /// <inheritdoc/>
+    /// <include file="AnthropicChatClient.rescribe.xml" path="doc/members/member[@id='7db740ebd10249e8']/documentation/*" />
     public object? GetService(Type serviceType, object? serviceKey = null) =>
         serviceType == typeof(AnthropicChatClient) ? this : null;
 
-    /// <summary>
-    /// Releases the <see cref="System.Net.Http.HttpClient"/> created by this instance when it was not supplied by the caller; otherwise leaves the supplied client undisposed.
-    /// </summary>
+    /// <include file="AnthropicChatClient.rescribe.xml" path="doc/members/member[@id='41d190bd119e40c6']/documentation/*" />
     public void Dispose()
     {
         if (_ownsHttpClient)

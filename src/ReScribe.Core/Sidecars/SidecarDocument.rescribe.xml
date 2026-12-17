@@ -1,0 +1,10 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="fa7eb154e3e74f3f" name="T:ReScribe.Core.Sidecars.SidecarDocument">
+      <signature>class ReScribe.Core.Sidecars.SidecarDocument</signature>
+      <documentation>
+        <summary>Pairs physical documentation trivia with its virtual inline representation.</summary>
+      </documentation>
+    </member>
+  </members>
+</doc>

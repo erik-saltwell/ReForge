@@ -1,0 +1,33 @@
+{
+  "session": "02-D-split",
+  "seed": 173,
+  "model": "qwen2.5:14b-instruct",
+  "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "ollama": "0.40.22",
+  "guide_chars": 397,
+  "system_sha256": "6f6b48770b3c6d4d7f8da0f3c59f4668c0761ae59743adbaf495070784a48d81",
+  "protocol_sha256": "ba1aaacb2399e5a61ecdd79af02aefce167460369b33e71b3c86b0566fa07c7a",
+  "prompt_tokens": [
+    490,
+    859
+  ],
+  "actions": [
+    {
+      "turn": 1,
+      "tool": "search",
+      "arguments": {
+        "query": "distribute"
+      },
+      "output": "src/PriceCalculator.rescribe.xml:7:        <param name=\"total\">Amount to distribute.</param>\nsrc/PriceCalculator.rescribe.xml:17:        <param name=\"total\">Amount to distribute.</param>"
+    },
+    {
+      "turn": 1,
+      "tool": "search",
+      "arguments": {
+        "query": "policy"
+      },
+      "output": "src/PriceCalculator.cs:18:    public static decimal[] SplitEvenly(decimal total, int parts, RemainderPolicy policy)\nsrc/PriceCalculator.cs:21:        if (policy == RemainderPolicy.Last) Array.Reverse(shares);\nsrc/PriceCalculator.rescribe.xml:6:        <summary>Splits a total using the default policy. Truncate each share to cents and assign the entire remainder to the first recipient.</summary>\nsrc/PriceCalculator.rescribe.xml:13:    <member id=\"d27b\" name=\"M:Demo.PriceCalculator.SplitEvenly(System.Decimal,System.Int32,Demo.RemainderPolicy)\">\nsrc/PriceCalculator.rescribe.xml:14:      <signature>public static decimal[] Demo.PriceCalculator.SplitEvenly(decimal total, int parts, RemainderPolicy policy)</signature>\nsrc/PriceCalculator.rescribe.xml:16:        <summary>Splits a total with an explicit remainder policy. Truncate to cents and place the remainder first or last as requested.</summary>\nsrc/PriceCalculator.rescribe.xml:19:        <param name=\"policy\">Recipient for the remainder.</param>\nsrc/RemainderPolicy.cs:2:public enum RemainderPolicy { First, Last }"
+    }
+  ],
+  "answer": "You should call the `SplitEvenly` method from the `PriceCalculator` class with the arguments `total: 10.00`, `parts: 3`, and `policy: RemainderPolicy.First` as per the default policy described in the documentation.\n\nThe method signature is:\n```csharp\npublic static decimal[] Demo.PriceCalculator.SplitEvenly(decimal total, int parts, RemainderPolicy policy)\n```\n\nAccording to the documentation, the default policy truncates each share to cents and assigns the entire remainder to the first recipient.\n\nEvidence:\n- src/PriceCalculator.cs:18\n- src/PriceCalculator.rescribe.xml:6, 13, 14, 16, 19\n- src/RemainderPolicy.cs:2"
+}

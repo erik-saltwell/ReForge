@@ -1,0 +1,33 @@
+{
+  "session": "21-Dp-split",
+  "seed": 173,
+  "model": "qwen2.5:14b-instruct",
+  "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "ollama": "0.40.22",
+  "guide_chars": 405,
+  "system_sha256": "e74a5aca1434f7375ce0c7f62a41f3e90fe9cd3e3fb794932f17e1bdb832dfdd",
+  "protocol_sha256": "ba1aaacb2399e5a61ecdd79af02aefce167460369b33e71b3c86b0566fa07c7a",
+  "prompt_tokens": [
+    492,
+    643
+  ],
+  "actions": [
+    {
+      "turn": 1,
+      "tool": "search",
+      "arguments": {
+        "query": "default policy"
+      },
+      "output": "docs/PriceCalculator.rescribe.xml:6:        <summary>Splits a total using the default policy. Truncate each share to cents and assign the entire remainder to the first recipient.</summary>"
+    },
+    {
+      "turn": 1,
+      "tool": "search",
+      "arguments": {
+        "query": "distribute"
+      },
+      "output": "docs/PriceCalculator.rescribe.xml:7:        <param name=\"total\">Amount to distribute.</param>\ndocs/PriceCalculator.rescribe.xml:17:        <param name=\"total\">Amount to distribute.</param>"
+    }
+  ],
+  "answer": "You should call the `SplitTotal` API from the `PriceCalculator` contract. The arguments you should supply are:\n- `total`: 10.00\n\nAccording to the documentation, the default policy truncates each share to cents and assigns the entire remainder to the first recipient. Therefore, each person will receive approximately 3.33, 3.33, and 3.34 respectively.\n\nEvidence:\n- docs/PriceCalculator.rescribe.xml:6-7: Summary and parameter description for `SplitTotal` API."
+}

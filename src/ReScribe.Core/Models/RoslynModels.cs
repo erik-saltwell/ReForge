@@ -3,17 +3,13 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace ReScribe.Core.Models;
 
-/// <summary>
-/// Represents an existing managed XML documentation element, including its identifier, owning <see cref="DocSection"/>, source <see cref="TextSpan"/>, raw XML text, and content hash.
-/// </summary>
-/// <param name="ElementId">Identifier of the managed XML documentation element.</param>
-/// <param name="Section">The <see cref="DocSection"/> that the element belongs to.</param>
-/// <param name="TargetName">
-/// Name of the documented target associated with the element, or <see langword="null"/> when none applies.
-/// </param>
-/// <param name="Span">The <see cref="TextSpan"/> locating the element in its source text.</param>
-/// <param name="RawXml">The original XML text of the element.</param>
-/// <param name="ContentHash">Hash value identifying the element's content.</param>
+/// <include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='7101b2f178fb4b1c']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="ElementId"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='7101b2f178fb4b1c']/documentation/param[@name='ElementId']/*" /></param>
+/// <param name="Section"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='7101b2f178fb4b1c']/documentation/param[@name='Section']/*" /></param>
+/// <param name="TargetName"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='7101b2f178fb4b1c']/documentation/param[@name='TargetName']/*" /></param>
+/// <param name="Span"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='7101b2f178fb4b1c']/documentation/param[@name='Span']/*" /></param>
+/// <param name="RawXml"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='7101b2f178fb4b1c']/documentation/param[@name='RawXml']/*" /></param>
+/// <param name="ContentHash"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='7101b2f178fb4b1c']/documentation/param[@name='ContentHash']/*" /></param>
 public sealed record ManagedDocElement(
     string ElementId,
     DocSection Section,
@@ -22,55 +18,33 @@ public sealed record ManagedDocElement(
     string RawXml,
     string ContentHash);
 
-/// <summary>
-/// Identifies the category of a structural validation issue found in generated or existing XML documentation, such as a missing required section, a prohibited section, malformed XML, or an ambiguous or unresolved <c>inheritdoc</c> reference.
-/// </summary>
+/// <include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='15f38d79100c479e']/documentation/*" />
 public enum StructuralFindingKind
 {
-    /// <summary>Indicates that a required XML documentation section is absent from the documented member.</summary>
+    /// <include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='dd43da3610fc4dfa']/documentation/*" />
     MissingRequiredSection,
-    /// <summary>
-    /// Indicates that a documentation section is present on a member for which the applicable policy prohibits it.
-    /// </summary>
+    /// <include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='68c5964111ab404d']/documentation/*" />
     ProhibitedSectionPresent,
-    /// <summary>
-    /// Identifies a structural finding indicating that the documented member carries an obsolete tag or uses an obsolete XML documentation element that should be removed or replaced.
-    /// </summary>
+    /// <include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='4900a7306059410b']/documentation/*" />
     ObsoleteTag,
-    /// <summary>
-    /// Identifies a structural finding where the generated XML documentation for a member is not well-formed XML.
-    /// </summary>
+    /// <include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='a947d8e0f0664c99']/documentation/*" />
     MalformedXml,
-    /// <summary>
-    /// Indicates that a member's <c>inheritdoc</c> reference is ambiguous because it cannot be resolved to a single base member contract.
-    /// </summary>
+    /// <include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='ad6fff2c16504f2e']/documentation/*" />
     AmbiguousInheritDoc,
-    /// <summary>
-    /// Identifies a structural finding where an <c>inheritdoc</c> reference cannot be resolved to an inherited base member contract.
-    /// </summary>
+    /// <include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='19b73fe7c74b45da']/documentation/*" />
     UnresolvedInheritDoc,
-    /// <summary>
-    /// Identifies a structural finding reported when more than one partial declaration of the same member carries a <c>&lt;summary&gt;</c> element.
-    /// </summary>
+    /// <include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='adc10e5bd5c94815']/documentation/*" />
     DuplicatePartialSummary
 }
 
-/// <summary>
-/// Represents a structural documentation issue detected for a member, identified by its diagnostic ID and classified by <paramref name="Kind"/>.
-/// </summary>
-/// <param name="DiagnosticId">Identifier of the diagnostic rule that produced the finding.</param>
-/// <param name="Kind">Category of structural issue the finding reports.</param>
-/// <param name="Section">
-/// Documentation section the finding applies to, or <see langword="null"/> when the finding is not tied to a specific section.
-/// </param>
-/// <param name="TargetName">
-/// Name of the member or element the finding concerns, or <see langword="null"/> when no name applies.
-/// </param>
-/// <param name="ElementId">
-/// Identifier of the XML documentation element the finding concerns, or <see langword="null"/> when no element applies.
-/// </param>
-/// <param name="Message">Human-readable description of the finding.</param>
-/// <param name="Location">Source position span where the finding was detected.</param>
+/// <include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='ca7f6d235a2744f0']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="DiagnosticId"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='ca7f6d235a2744f0']/documentation/param[@name='DiagnosticId']/*" /></param>
+/// <param name="Kind"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='ca7f6d235a2744f0']/documentation/param[@name='Kind']/*" /></param>
+/// <param name="Section"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='ca7f6d235a2744f0']/documentation/param[@name='Section']/*" /></param>
+/// <param name="TargetName"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='ca7f6d235a2744f0']/documentation/param[@name='TargetName']/*" /></param>
+/// <param name="ElementId"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='ca7f6d235a2744f0']/documentation/param[@name='ElementId']/*" /></param>
+/// <param name="Message"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='ca7f6d235a2744f0']/documentation/param[@name='Message']/*" /></param>
+/// <param name="Location"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='ca7f6d235a2744f0']/documentation/param[@name='Location']/*" /></param>
 public sealed record StructuralFinding(
     string DiagnosticId,
     StructuralFindingKind Kind,
@@ -80,30 +54,18 @@ public sealed record StructuralFinding(
     string Message,
     LinePositionSpan Location);
 
-/// <summary>
-/// Represents a documentation target member resolved from source, including its Roslyn identity, declaration syntax, source location, effective configuration, and the managed documentation and structural analysis state used to generate its XML documentation.
-/// </summary>
-/// <param name="DocId">The Roslyn documentation comment identifier of the target member.</param>
-/// <param name="FilePath">The path of the source file that declares the target member.</param>
-/// <param name="DocumentId">
-/// The Roslyn document identifier of the source file that declares the target member.
-/// </param>
-/// <param name="DeclarationNode">The syntax node that declares the target member.</param>
-/// <param name="Symbol">The semantic symbol of the target member.</param>
-/// <param name="Location">
-/// The line and character span of the target member's declaration within its source file.
-/// </param>
-/// <param name="EffectiveConfig">The resolved file-level configuration applied to the target member.</param>
-/// <param name="ManagedElements">The existing XML documentation elements managed for the target member.</param>
-/// <param name="StructuralFindings">
-/// The deterministic structural findings reported for the target member's documentation.
-/// </param>
-/// <param name="HasMalformedXml">
-/// Indicates whether the target member's existing XML documentation is malformed.
-/// </param>
-/// <param name="HasIncludeDirective">
-/// Indicates whether the target member's existing XML documentation contains an include directive.
-/// </param>
+/// <include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='6077ab38c9c946a9']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="DocId"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='6077ab38c9c946a9']/documentation/param[@name='DocId']/*" /></param>
+/// <param name="FilePath"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='6077ab38c9c946a9']/documentation/param[@name='FilePath']/*" /></param>
+/// <param name="DocumentId"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='6077ab38c9c946a9']/documentation/param[@name='DocumentId']/*" /></param>
+/// <param name="DeclarationNode"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='6077ab38c9c946a9']/documentation/param[@name='DeclarationNode']/*" /></param>
+/// <param name="Symbol"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='6077ab38c9c946a9']/documentation/param[@name='Symbol']/*" /></param>
+/// <param name="Location"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='6077ab38c9c946a9']/documentation/param[@name='Location']/*" /></param>
+/// <param name="EffectiveConfig"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='6077ab38c9c946a9']/documentation/param[@name='EffectiveConfig']/*" /></param>
+/// <param name="ManagedElements"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='6077ab38c9c946a9']/documentation/param[@name='ManagedElements']/*" /></param>
+/// <param name="StructuralFindings"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='6077ab38c9c946a9']/documentation/param[@name='StructuralFindings']/*" /></param>
+/// <param name="HasMalformedXml"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='6077ab38c9c946a9']/documentation/param[@name='HasMalformedXml']/*" /></param>
+/// <param name="HasIncludeDirective"><include file="RoslynModels.rescribe.xml" path="doc/members/member[@id='6077ab38c9c946a9']/documentation/param[@name='HasIncludeDirective']/*" /></param>
 public sealed record TargetMember(
     string DocId,
     string FilePath,

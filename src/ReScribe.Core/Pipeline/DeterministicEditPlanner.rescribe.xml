@@ -1,0 +1,44 @@
+<doc owner="ReScribe">
+  <members>
+    <member id="9c6c9949f93a4305" name="T:ReScribe.Core.Pipeline.DeterministicPlanResult">
+      <signature>record ReScribe.Core.Pipeline.DeterministicPlanResult(System.Collections.Generic.IReadOnlyList&lt;ReScribe.Core.Editing.ApprovedSpanEdit&gt; Edits, System.Collections.Generic.IReadOnlySet&lt;ReScribe.Core.Models.StructuralFinding&gt; ResolvedFindings, bool FullyHandledDeterministically)</signature>
+      <documentation>
+        <summary>
+        Represents the outcome of a deterministic planning pass, containing the approved span edits, the structural findings resolved by those edits, and whether all findings were handled without model involvement.
+        </summary>
+        <param name="Edits"><para>The approved span edits to apply, in the order supplied.</para></param>
+        <param name="ResolvedFindings"><para>
+        The structural findings addressed deterministically by <see cref="Edits"/>.
+        </para></param>
+        <param name="FullyHandledDeterministically"><para>
+        <see langword="true"/> if no findings remain for non-deterministic handling; otherwise <see langword="false"/>.
+        </para></param>
+      </documentation>
+    </member>
+    <member id="beabd89ae2c74b51" name="T:ReScribe.Core.Pipeline.DeterministicEditPlanner">
+      <signature>class ReScribe.Core.Pipeline.DeterministicEditPlanner</signature>
+      <documentation>
+        <summary>
+        Plans deterministic, non-LLM documentation edits for a <see cref="TargetMember"/> by removing prohibited or obsolete XML doc sections and inserting an <c>&lt;inheritdoc/&gt;</c> tag when a single documented inheritance target applies. Returns a <see cref="DeterministicPlanResult"/> containing the approved edits, the resolved structural findings, and whether the member needs no further semantic processing. Throws <see cref="ArgumentNullException"/> if <paramref name="member"/> or <paramref name="compilation"/> is <see langword="null"/>.
+        </summary>
+      </documentation>
+    </member>
+    <member id="ca55a69c40b54b89" name="M:ReScribe.Core.Pipeline.DeterministicEditPlanner.Plan(ReScribe.Core.Models.TargetMember,Microsoft.CodeAnalysis.Compilation)">
+      <signature>public ReScribe.Core.Pipeline.DeterministicPlanResult ReScribe.Core.Pipeline.DeterministicEditPlanner.Plan(ReScribe.Core.Models.TargetMember member, Microsoft.CodeAnalysis.Compilation compilation)</signature>
+      <documentation>
+        <summary>
+        Computes the deterministic documentation edits for <paramref name="member"/> that need no model involvement, including removing sections configured with the remove policy and obsolete structural tags, and inserting an <c>inheritdoc</c> element when a single documented inheritance target applies. Throws <see cref="ArgumentNullException"/> if <paramref name="member"/> or <paramref name="compilation"/> is <see langword="null"/>.
+        </summary>
+        <param name="member">
+        The target member whose documentation is planned. A member with malformed XML documentation yields no edits and is reported as fully handled.
+        </param>
+        <param name="compilation">
+        The compilation used to resolve inheritance targets for undocumented overrides and interface implementations.
+        </param>
+        <returns>
+        The planned approved span edits, the structural findings they resolve, and whether the member is fully handled without non-deterministic processing.
+        </returns>
+      </documentation>
+    </member>
+  </members>
+</doc>

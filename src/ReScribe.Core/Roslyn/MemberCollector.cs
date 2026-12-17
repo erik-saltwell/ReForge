@@ -6,39 +6,18 @@ using ReScribe.Core.Workspace;
 
 namespace ReScribe.Core.Roslyn;
 
-/// <summary>
-/// Collects documentation targets for the declarations in workspace documents, applying generated-code exclusion, partial-declaration role filtering, and the minimum visibility from each document's resolved configuration. Each collected target carries its XML documentation inspection results.
-/// </summary>
+/// <include file="MemberCollector.rescribe.xml" path="doc/members/member[@id='bd77848be5234261']/documentation/*" />
 public sealed class MemberCollector
 {
     private readonly XmlDocInspector _xmlDocInspector;
 
-    /// <summary>
-    /// Creates a collector that inspects member XML documentation using <paramref name="xmlDocInspector"/>, or a default <see cref="XmlDocInspector"/> when it is <see langword="null"/>.
-    /// </summary>
-    /// <param name="xmlDocInspector">
-    /// The inspector used to examine XML documentation, or <see langword="null"/> to use a default <see cref="XmlDocInspector"/> instance.
-    /// </param>
+    /// <include file="MemberCollector.rescribe.xml" path="doc/members/member[@id='711bac6ce4ac47b5']/documentation/*" />
     public MemberCollector(XmlDocInspector? xmlDocInspector = null)
     {
         _xmlDocInspector = xmlDocInspector ?? new XmlDocInspector();
     }
 
-    /// <summary>
-    /// Collects documentation targets for the eligible member declarations across all target documents in <paramref name="workspace"/>, resolving each file's configuration through <paramref name="configResolver"/> and preserving document and member discovery order. Throws <see cref="ArgumentNullException"/> if <paramref name="workspace"/> or <paramref name="configResolver"/> is <see langword="null"/>.
-    /// </summary>
-    /// <param name="workspace">
-    /// The loaded workspace whose target documents are inspected. Must not be <see langword="null"/>.
-    /// </param>
-    /// <param name="configResolver">
-    /// The resolver used to obtain the effective configuration for each target document's file path. Must not be <see langword="null"/>.
-    /// </param>
-    /// <param name="cancellationToken">
-    /// The token observed while collecting targets from each document; cancellation is propagated as an <see cref="System.OperationCanceledException"/>.
-    /// </param>
-    /// <returns>
-    /// The documentation targets for the eligible members of all target documents, in document order, or an empty list if the workspace contains no target documents.
-    /// </returns>
+    /// <include file="MemberCollector.rescribe.xml" path="doc/members/member[@id='700847818f0b45cf']/documentation/*" />
     public IReadOnlyList<TargetMember> CollectFromWorkspace(
         LoadedWorkspace workspace,
         ConfigResolver configResolver,
@@ -108,27 +87,7 @@ public sealed class MemberCollector
         return results;
     }
 
-    /// <summary>
-    /// Collects documentation targets for the eligible member declarations in <paramref name="syntaxTree"/>, excluding compiler-generated, non-canonical partial, and below-minimum-visibility declarations. Returns an empty result for auto-generated trees, and duplicate partial summaries are reported as structural findings on their target. Throws <see cref="System.OperationCanceledException"/> if <paramref name="cancellationToken"/> is canceled during enumeration.
-    /// </summary>
-    /// <param name="documentId">The Roslyn document identifier recorded on each returned target.</param>
-    /// <param name="filePath">The source file path recorded on each returned target.</param>
-    /// <param name="syntaxTree">The syntax tree whose declarations are enumerated.</param>
-    /// <param name="semanticModel">
-    /// The semantic model used to resolve declared symbols and generated-code status within the tree.
-    /// </param>
-    /// <param name="compilation">
-    /// The compilation used to evaluate partial declaration roles and inspect existing XML documentation.
-    /// </param>
-    /// <param name="effectiveConfig">
-    /// The resolved configuration applied to each returned target; members below its minimum visibility are excluded.
-    /// </param>
-    /// <param name="cancellationToken">
-    /// The token observed while retrieving the tree root and enumerating declarations.
-    /// </param>
-    /// <returns>
-    /// The targets for the eligible member declarations in the syntax tree, or an empty list if the tree is auto-generated.
-    /// </returns>
+    /// <include file="MemberCollector.rescribe.xml" path="doc/members/member[@id='1cc7a608cc4b4fd6']/documentation/*" />
     public IReadOnlyList<TargetMember> CollectFromDocument(
         DocumentId documentId,
         string filePath,
@@ -235,7 +194,7 @@ public sealed class MemberCollector
         return targets;
     }
 
-    private static IEnumerable<SyntaxNode> EnumerateDeclarationNodes(SyntaxNode root)
+    internal static IEnumerable<SyntaxNode> EnumerateDeclarationNodes(SyntaxNode root)
     {
         foreach (var node in root.DescendantNodes())
         {

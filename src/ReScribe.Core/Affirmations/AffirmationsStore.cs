@@ -7,33 +7,23 @@ using Tomlyn.Model;
 
 namespace ReScribe.Core.Affirmations;
 
-/// <summary>
-/// Represents an affirmation that a stated <paramref name="Claim"/> about a member holds for the code identified by <paramref name="CodeHash"/>, with an optional justification.
-/// </summary>
-/// <param name="Member">The identifier of the member the affirmation applies to.</param>
-/// <param name="Claim">The statement asserted about the member.</param>
-/// <param name="CodeHash">The hash of the member's code that the claim was affirmed against.</param>
-/// <param name="Reason">
-/// The optional justification for the claim, or <see langword="null"/> when none is provided.
-/// </param>
+/// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='a2298bd72e934dc8']/documentation/*[not(self::param or self::typeparam)]" />
+/// <param name="Member"><include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='a2298bd72e934dc8']/documentation/param[@name='Member']/*" /></param>
+/// <param name="Claim"><include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='a2298bd72e934dc8']/documentation/param[@name='Claim']/*" /></param>
+/// <param name="CodeHash"><include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='a2298bd72e934dc8']/documentation/param[@name='CodeHash']/*" /></param>
+/// <param name="Reason"><include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='a2298bd72e934dc8']/documentation/param[@name='Reason']/*" /></param>
 public sealed record AffirmationEntry(
     string Member,
     string Claim,
     string CodeHash,
     string? Reason = null);
 
-/// <summary>
-/// Represents an affirmations file at a caller-supplied path (conventionally <c>.rescribe/affirmations.toml</c>; see <see cref="ResolveFilePath"/>), loading, parsing, validating, querying, mutating, and saving <see cref="AffirmationEntry"/> records that tie a member's claim to the hash of its code. Entries are kept sorted by member and then claim, and loading or parsing throws <see cref="ConfigurationException"/> for a missing or unsupported <c>schema_version</c>, unknown keys, or malformed entries.
-/// </summary>
+/// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='eb5a38e291d84890']/documentation/*" />
 public sealed class AffirmationsStore
 {
-    /// <summary>
-    /// Specifies the schema version number of the affirmations store format that this version of <see cref="AffirmationsStore"/> reads and writes.
-    /// </summary>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='702a9e950cae411f']/documentation/*" />
     public const int CurrentSchemaVersion = 1;
-    /// <summary>
-    /// Relative path, from a repository root, of the TOML file that stores affirmations for <see cref="AffirmationsStore"/>.
-    /// </summary>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='f4eaaf430a0b4a6b']/documentation/*" />
     public const string RelativePath = ".rescribe/affirmations.toml";
 
     private readonly string _filePath;
@@ -46,33 +36,16 @@ public sealed class AffirmationsStore
         SortInPlace();
     }
 
-    /// <summary>
-    /// Gets the full path of the file that <see cref="AffirmationsStore"/> persists its entries to, as normalized by <see cref="System.IO.Path.GetFullPath(string)"/> when the store was created.
-    /// </summary>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='23af709e8fe64ad9']/documentation/*" />
     public string FilePath => _filePath;
 
-    /// <summary>
-    /// Indicates whether the file at the full path captured at construction currently exists on disk. Returns <see langword="false"/> if the path is invalid or the caller lacks read permission to it.
-    /// </summary>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='a8a220825e9d4dfd']/documentation/*" />
     public bool ExistsOnDisk => File.Exists(_filePath);
 
-    /// <summary>
-    /// Returns a read-only view of the affirmation entries held by this store, in the order maintained by the store.
-    /// </summary>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='4dc2ad21d5014e10']/documentation/*" />
     public IReadOnlyList<AffirmationEntry> Entries => _entries;
 
-    /// <summary>
-    /// Resolves the absolute path of the affirmations TOML file located in a <c>.rescribe</c> directory beneath the config anchor directory, or beneath <paramref name="workspaceRoot"/> when the anchor is <see langword="null"/> or whitespace. The method does not verify that the file or directory exists.
-    /// </summary>
-    /// <param name="configAnchorDirectory">
-    /// Preferred base directory for resolving the file path. When <see langword="null"/>, empty, or whitespace-only, <paramref name="workspaceRoot"/> is used instead.
-    /// </param>
-    /// <param name="workspaceRoot">
-    /// Fallback base directory used when <paramref name="configAnchorDirectory"/> is not usable.
-    /// </param>
-    /// <returns>
-    /// The full path of the <c>affirmations.toml</c> file within the <c>.rescribe</c> subdirectory of the resolved base directory.
-    /// </returns>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='d653b11ec6a64942']/documentation/*" />
     public static string ResolveFilePath(string? configAnchorDirectory, string workspaceRoot)
     {
         var anchor = !string.IsNullOrWhiteSpace(configAnchorDirectory)
@@ -81,13 +54,7 @@ public sealed class AffirmationsStore
         return Path.Combine(Path.GetFullPath(anchor), ".rescribe", "affirmations.toml");
     }
 
-    /// <summary>
-    /// Reads the affirmations file at <paramref name="filePath"/> as UTF-8 and parses it into a store, or returns an empty store bound to the full path when the file does not exist. Throws <see cref="ConfigurationException"/> if the file content cannot be parsed as a valid affirmations file.
-    /// </summary>
-    /// <param name="filePath">
-    /// The path of the affirmations file to load. Relative paths are resolved to their full path, which is stored on the returned store.
-    /// </param>
-    /// <returns>The store parsed from the file contents, or an empty store if the file does not exist.</returns>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='7b65a6e0f46f4482']/documentation/*" />
     public static AffirmationsStore Load(string filePath)
     {
         var fullPath = Path.GetFullPath(filePath);
@@ -100,16 +67,7 @@ public sealed class AffirmationsStore
         return Parse(content, fullPath);
     }
 
-    /// <summary>
-    /// Parses the TOML text of an affirmations file into an <see cref="AffirmationsStore"/> whose entries are sorted by member and then by claim using ordinal comparison. Throws <see cref="ConfigurationException"/> if the content is empty or malformed TOML, <c>schema_version</c> is missing or not <see cref="CurrentSchemaVersion"/>, an unknown top-level or <c>[[affirmation]]</c> key is present, or an affirmation entry lacks a non-empty <c>member</c>, <c>claim</c>, or <c>code_hash</c>, or has a non-string <c>reason</c>.
-    /// </summary>
-    /// <param name="tomlContent">
-    /// The TOML text to parse. Each <c>[[affirmation]]</c> entry has its <c>code_hash</c> normalized and its <c>claim</c> whitespace-normalized, and a blank <c>reason</c> is stored as <see langword="null"/>.
-    /// </param>
-    /// <param name="filePath">
-    /// The path of the source file, used in error messages and stored as the full path of the resulting store.
-    /// </param>
-    /// <returns>A new <see cref="AffirmationsStore"/> containing the parsed entries and the full file path.</returns>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='3b6d1d2ae50945a0']/documentation/*" />
     public static AffirmationsStore Parse(string tomlContent, string filePath)
     {
         TomlTable table;
@@ -193,31 +151,11 @@ public sealed class AffirmationsStore
         return new AffirmationsStore(filePath, entries);
     }
 
-    /// <summary>
-    /// Returns <see langword="true"/> if the store contains at least one affirmation entry whose member identifier matches <paramref name="memberDocId"/> using ordinal, case-sensitive comparison.
-    /// </summary>
-    /// <param name="memberDocId">
-    /// The member documentation identifier to match against each entry's member identifier.
-    /// </param>
-    /// <returns>
-    /// <see langword="true"/> if at least one stored entry has a member identifier equal to <paramref name="memberDocId"/>; otherwise, <see langword="false"/>.
-    /// </returns>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='49957931b2d24be9']/documentation/*" />
     public bool HasAnyForMember(string memberDocId) =>
         _entries.Any(e => string.Equals(e.Member, memberDocId, StringComparison.Ordinal));
 
-    /// <summary>
-    /// Returns <see langword="true"/> when a stored affirmation exists for <paramref name="memberDocId"/> whose normalized claim text matches <paramref name="claimText"/> and whose normalized code hash matches <paramref name="currentCodeHash"/>. Returns <see langword="false"/> when <paramref name="claimText"/> is <see langword="null"/>, empty, or whitespace-only.
-    /// </summary>
-    /// <param name="memberDocId">
-    /// The documentation identifier of the member to check; matched by ordinal comparison.
-    /// </param>
-    /// <param name="claimText">The claim to look up; compared after whitespace normalization.</param>
-    /// <param name="currentCodeHash">
-    /// The current hash of the member's code; compared after normalization to the <c>sha256:</c> form, ignoring case and surrounding whitespace.
-    /// </param>
-    /// <returns>
-    /// <see langword="true"/> if a matching affirmation is stored; otherwise, <see langword="false"/>.
-    /// </returns>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='35c4736198214646']/documentation/*" />
     public bool IsAffirmed(string memberDocId, string? claimText, string currentCodeHash)
     {
         if (string.IsNullOrWhiteSpace(claimText))
@@ -241,18 +179,7 @@ public sealed class AffirmationsStore
         return false;
     }
 
-    /// <summary>
-    /// Returns the reasons of previously affirmed claims for <paramref name="memberDocId"/> whose recorded code hash differs from <paramref name="currentCodeHash"/>, one per line, or <see langword="null"/> if none qualify. Hashes are compared after normalization, and entries without a reason are excluded.
-    /// </summary>
-    /// <param name="memberDocId">
-    /// The documentation identifier of the member whose affirmation entries are evaluated, compared by ordinal equality.
-    /// </param>
-    /// <param name="currentCodeHash">
-    /// The current hash of the member's code, normalized before comparison against each entry's recorded hash.
-    /// </param>
-    /// <returns>
-    /// A newline-separated list of entries formatted as <c>Previously affirmed claim "{claim}": {reason}</c>, or <see langword="null"/> when no stale entry with a non-whitespace reason exists.
-    /// </returns>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='94b427c0f9a24273']/documentation/*" />
     public string? GetExpiredAffirmationReason(string memberDocId, string currentCodeHash)
     {
         var normalizedHash = NormalizeCodeHash(currentCodeHash);
@@ -279,12 +206,7 @@ public sealed class AffirmationsStore
         return reasons.Count == 0 ? null : string.Join("\n", reasons);
     }
 
-    /// <summary>
-    /// Inserts <paramref name="entry"/> into the store or replaces the existing entry with the same member and normalized claim text, storing a canonical copy with a normalized code hash, trimmed reason, and normalized claim text, then keeps the entries sorted. Throws <see cref="ArgumentNullException"/> if <paramref name="entry"/> is <see langword="null"/>.
-    /// </summary>
-    /// <param name="entry">
-    /// The affirmation to add or replace. Its code hash is normalized to the <c>sha256:</c> form, its reason is trimmed and stored as <see langword="null"/> when empty or whitespace-only, and its claim is normalized before matching by member and claim.
-    /// </param>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='60631793970a49ff']/documentation/*" />
     public void Upsert(AffirmationEntry entry)
     {
         ArgumentNullException.ThrowIfNull(entry);
@@ -310,13 +232,7 @@ public sealed class AffirmationsStore
         SortInPlace();
     }
 
-    /// <summary>
-    /// Removes every affirmation entry whose <c>Member</c> value makes <paramref name="memberStillExists"/> return <see langword="false"/>, and keeps the remaining entries. Throws <see cref="ArgumentNullException"/> if <paramref name="memberStillExists"/> is <see langword="null"/>.
-    /// </summary>
-    /// <param name="memberStillExists">
-    /// Predicate invoked with each entry's member name. Entries for which it returns <see langword="false"/> are removed.
-    /// </param>
-    /// <returns>The number of entries removed.</returns>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='886ab3cb7eda4f57']/documentation/*" />
     public int PruneDeadMembers(Func<string, bool> memberStillExists)
     {
         ArgumentNullException.ThrowIfNull(memberStillExists);
@@ -325,10 +241,7 @@ public sealed class AffirmationsStore
         return before - _entries.Count;
     }
 
-    /// <summary>
-    /// Serializes the stored affirmations, sorted by member and then claim using ordinal comparison, as a TOML document with a <c>schema_version</c> header followed by one <c>[[affirmation]]</c> table per entry. Each member, claim, and normalized code hash is written as an escaped TOML string, and <c>reason</c> is written only when it is not null, empty, or whitespace-only.
-    /// </summary>
-    /// <returns>The TOML document text, using <c>\n</c> line endings.</returns>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='e1a09030951e497c']/documentation/*" />
     public string FormatToml()
     {
         SortInPlace();
@@ -351,12 +264,7 @@ public sealed class AffirmationsStore
         return sb.ToString();
     }
 
-    /// <summary>
-    /// Writes the current affirmations to the store's file as TOML, creating the parent directory if it does not exist and replacing any existing file atomically.
-    /// </summary>
-    /// <param name="cancellationToken">
-    /// The token to monitor for cancellation requests during the write operation.
-    /// </param>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='97ef8d6da3214693']/documentation/*" />
     public async Task SaveAsync(CancellationToken cancellationToken = default)
     {
         var dir = Path.GetDirectoryName(_filePath);
@@ -370,11 +278,7 @@ public sealed class AffirmationsStore
             .ConfigureAwait(false);
     }
 
-    /// <summary>
-    /// Trims leading and trailing whitespace from <paramref name="rawHash"/>, lowercases the hash value using invariant culture, and ensures the result begins with the <c>sha256:</c> prefix, treating an existing prefix case-insensitively.
-    /// </summary>
-    /// <param name="rawHash">The hash value to normalize, with or without a <c>sha256:</c> prefix.</param>
-    /// <returns>The normalized hash in the form <c>sha256:</c> followed by the lowercase hash value.</returns>
+    /// <include file="AffirmationsStore.rescribe.xml" path="doc/members/member[@id='99b13f91a5314021']/documentation/*" />
     public static string NormalizeCodeHash(string rawHash)
     {
         var trimmed = rawHash.Trim();
